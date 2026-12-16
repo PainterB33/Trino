@@ -1,9 +1,14 @@
+from pathlib import Path
+
+import pandas as pd
 import typer
+from huggingface_hub import hf_hub_download
 
 from trino_ml import doctor as doctor_mod
 from trino_ml import paths
 from trino_ml.config import build_labels, load_configs
-from trino_ml.data import birdset, manifest
+from trino_ml.data import audit as audit_mod
+from trino_ml.data import birdset, manifest, splits
 from trino_ml.settings import Settings
 
 app = typer.Typer(help="Trino ML pipeline: data, training and export commands.")
@@ -50,6 +55,43 @@ def manifest_cmd(force: bool = False) -> None:
     settings = Settings()
     species = load_configs().species
     manifest.run_manifest(settings, paths.raw_dir(), species.min_recordings, force=force)
+
+
+@data_app.command("splits")
+def splits_cmd(force: bool = False) -> None:
+    """Build splits.csv (leakage-free, seed 42), update species_counts.csv,
+    upload both to trino-data/manifests/ and run the audit."""
+    settings = Settings()
+    configs = load_configs()
+    try:
+        splits.run_splits(settings, configs.species, paths.raw_dir() / "manifests", force=force)
+    except splits.SpeciesMismatchError as exc:
+        typer.echo(f"[FAIL] {exc}")
+        raise typer.Exit(code=1) from exc
+
+
+@app.command("audit-splits")
+def audit_splits_cmd(
+    splits_path: str | None = None,
+    audio_dir: str | None = None,
+) -> None:
+    """Audit splits.csv for leakage. Defaults to the copy in trino-data."""
+    if splits_path is None:
+        settings = Settings()
+        if not settings.hf_data_repo:
+            typer.echo("[FAIL] HF_DATA_REPO is not defined; pass a local splits.csv")
+            raise typer.Exit(code=1)
+        local = hf_hub_download(
+            repo_id=settings.hf_data_repo,
+            filename="manifests/splits.csv",
+            repo_type="dataset",
+            token=settings.hf_token,
+        )
+        splits_path = local
+    df = pd.read_csv(splits_path)
+    report = audit_mod.audit_splits(df, audio_dir=Path(audio_dir) if audio_dir else None)
+    audit_mod.print_report(report)
+    raise typer.Exit(code=0 if report["ok"] else 1)
 
 
 if __name__ == "__main__":
