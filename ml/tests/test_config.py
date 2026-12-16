@@ -42,12 +42,12 @@ def test_merge_drops_codes_and_keeps_label() -> None:
 
 
 def test_invalid_ebird_code_rejected() -> None:
-    with pytest.raises(ValueError, match="código eBird inválido"):
+    with pytest.raises(ValueError, match="invalid eBird code"):
         _species(album_codes=["BAD CODE!"])
 
 
 def test_duplicate_codes_rejected() -> None:
-    with pytest.raises(ValueError, match="duplicados"):
+    with pytest.raises(ValueError, match="duplicate codes"):
         _species(album_codes=["aaaaa", "aaaaa"])
 
 
@@ -70,7 +70,7 @@ def test_load_configs_valid(tmp_path: Path) -> None:
             "sources.yaml": {"birdset": {"repo": "x/y"}, "esc50": {}, "musan": {}},
         },
     )
-    # audio.yaml incompleto debe fallar: faltan campos requeridos
+    # An incomplete audio.yaml must fail: required fields are missing
     with pytest.raises(ValidationError):
         load_configs(configs)
 

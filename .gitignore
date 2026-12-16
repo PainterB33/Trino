@@ -9,7 +9,7 @@ venv/
 .mypy_cache/
 
 # Trino data and runs (never committed; Colab and Hugging Face hold them)
-# Anclados a la raíz para no ignorar ml/src/trino_ml/data/ ni ml/data_manifests/.
+# Anchored to the root so they do not ignore ml/src/trino_ml/data/ or ml/data_manifests/.
 /data/
 /runs/
 /golden/

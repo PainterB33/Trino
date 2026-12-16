@@ -23,7 +23,7 @@ def _row(**overrides) -> dict:
         "detected_events": [[0.0, 1.0]],
         "event_cluster": [0],
         "peaks": [0.5],
-        "recordist": "Alguien",
+        "recordist": "Someone",
         "order": "o",
         "species_group": "sg",
         "genus": "g",
@@ -63,7 +63,7 @@ def test_filters_nd_and_missing_author() -> None:
             ),
             _row(filepath="XC3.ogg", ebird_code="aaaaa", recordist=None),
             _row(filepath="XC4.ogg", ebird_code="aaaaa", recordist="   "),
-            _row(filepath="XC5.ogg", ebird_code="bbbbb", recordist="Otro"),
+            _row(filepath="XC5.ogg", ebird_code="bbbbb", recordist="Other"),
         ]
     )
     manifest, counts, stats = build_manifest(df)

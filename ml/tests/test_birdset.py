@@ -17,7 +17,7 @@ def test_full_files_cover_all_splits() -> None:
     assert len(trains) == 13
     assert len(tests) == 8
     assert len(test5s) == 1
-    # El parquet _old no se descarga
+    # The _old parquet file is not downloaded
     assert not any("_old" in f for f in files)
 
 

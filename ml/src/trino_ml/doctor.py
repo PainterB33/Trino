@@ -1,4 +1,4 @@
-"""Diagnóstico del entorno: `trino-ml doctor`."""
+"""Environment diagnostics: `trino-ml doctor`."""
 
 import platform
 import shutil
@@ -25,16 +25,16 @@ class Check:
 def check_python() -> Check:
     version = platform.python_version()
     ok = sys.version_info >= (3, 10)
-    return Check("python", ok, f"{version} (se requiere >=3.10)")
+    return Check("python", ok, f"{version} (requires >=3.10)")
 
 
 def check_torch() -> Check:
     try:
         import torch
     except ImportError:
-        return Check("torch", False, "no instalado (instala el extra 'train')")
+        return Check("torch", False, "not installed (install the 'train' extra)")
     cuda = torch.cuda.is_available()
-    detail = f"{torch.__version__}, CUDA={'disponible' if cuda else 'no disponible'}"
+    detail = f"{torch.__version__}, CUDA={'available' if cuda else 'not available'}"
     return Check("torch", True, detail)
 
 
@@ -42,21 +42,21 @@ def check_disk(path: Path | None = None) -> Check:
     target = path or Path("/content" if Path("/content").exists() else Path.cwd())
     free_gb = shutil.disk_usage(target).free / 1e9
     ok = free_gb >= MIN_DISK_FREE_GB
-    return Check("disco", ok, f"{free_gb:.1f} GB libres en {target}")
+    return Check("disk", ok, f"{free_gb:.1f} GB free at {target}")
 
 
 def check_hf_token(settings: Settings) -> Check:
     if settings.hf_token:
-        return Check("hf_token", True, "definido (valor oculto)")
-    return Check("hf_token", False, "HF_TOKEN no está definido")
+        return Check("hf_token", True, "defined (value hidden)")
+    return Check("hf_token", False, "HF_TOKEN is not defined")
 
 
 def check_hf_repo(api: HfApi, repo_id: str, repo_type: str, label: str) -> Check:
     try:
         api.repo_info(repo_id, repo_type=repo_type)
-    except Exception as exc:  # noqa: BLE001 - se reporta cualquier fallo de red/auth
+    except Exception as exc:  # noqa: BLE001 - any network/auth failure is reported
         return Check(label, False, f"{repo_id}: {exc}")
-    return Check(label, True, f"{repo_id} accesible")
+    return Check(label, True, f"{repo_id} accessible")
 
 
 def check_birdset(api: HfApi) -> Check:
@@ -64,7 +64,7 @@ def check_birdset(api: HfApi) -> Check:
         api.repo_info(BIRDSET_REPO, repo_type="dataset")
     except Exception as exc:  # noqa: BLE001
         return Check("birdset", False, f"{BIRDSET_REPO}: {exc}")
-    return Check("birdset", True, f"{BIRDSET_REPO} accesible")
+    return Check("birdset", True, f"{BIRDSET_REPO} accessible")
 
 
 def run_checks(
@@ -86,7 +86,7 @@ def run_checks(
             check_hf_repo(api, settings.hf_runs_repo, settings.hf_runs_repo_type, "hf_runs_repo")
         )
     else:
-        reason = "faltan HF_TOKEN o los repos HF_DATA_REPO/HF_RUNS_REPO"
+        reason = "missing HF_TOKEN or HF_DATA_REPO/HF_RUNS_REPO"
         checks.append(Check("hf_data_repo", False, reason))
         checks.append(Check("hf_runs_repo", False, reason))
 
@@ -97,7 +97,7 @@ def run_checks(
 def print_report(checks: list[Check]) -> bool:
     all_ok = True
     for check in checks:
-        mark = "OK" if check.ok else "FALLÓ"
+        mark = "OK" if check.ok else "FAIL"
         if not check.ok:
             all_ok = False
         print(f"[{mark}] {check.name}: {check.detail}")
@@ -105,11 +105,11 @@ def print_report(checks: list[Check]) -> bool:
 
 
 def main() -> int:
-    # Carga configs para que un YAML inválido también se detecte aquí.
+    # Load configs so an invalid YAML is also caught here.
     try:
         load_configs(CONFIG_DIR)
     except Exception as exc:  # noqa: BLE001
-        print(f"[FALLÓ] configs: {exc}")
+        print(f"[FAIL] configs: {exc}")
         return 1
     checks = run_checks()
     return 0 if print_report(checks) else 1

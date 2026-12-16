@@ -1,43 +1,43 @@
-# Data Card · Trino (versión preliminar)
+# Data Card · Trino (preliminary version)
 
-> Estado: en construcción durante F0. La versión completa con todas las cifras
-> finales se entrega en T0.12. Esta versión anticipada documenta la exclusión
-> de `yebela1` decidida en T0.5.
+> Status: being built during F0. The final version with all figures is
+> delivered at T0.12. This early version documents the `yebela1` exclusion
+> decided at T0.5.
 
-## Origen de los datos
+## Data sources
 
-- **BirdSet, configuración NES** (Hugging Face, `DBD-research-group/BirdSet`,
-  rama `data`, revisión `806ed2cda4ddcbe6efa194ccafff930aa0e557ce`):
-  grabaciones focales de xeno-canto de la región Colombia–Costa Rica, con
-  licencia y autor por grabación. Licencia del dataset: CC-BY-NC-4.0.
-  Cómo se carga: `docs/decisions/birdset-loading.md`.
-- **ESC-50** (GitHub, `karolpiczak/ESC-50`) y **MUSAN** (OpenSLR SLR17 /
-  espejo `FluidInference/musan`): negativos, se incorporan en T0.9.
+- **BirdSet, NES configuration** (Hugging Face, `DBD-research-group/BirdSet`,
+  `data` branch, revision `806ed2cda4ddcbe6efa194ccafff930aa0e557ce`):
+  focal xeno-canto recordings from the Colombia–Costa Rica region, with
+  license and author per recording. Dataset license: CC-BY-NC-4.0.
+  Loading details: `docs/decisions/birdset-loading.md`.
+- **ESC-50** (GitHub, `karolpiczak/ESC-50`) and **MUSAN** (OpenSLR SLR17 /
+  `FluidInference/musan` mirror): negatives, added at T0.9.
 
-## Procesamiento aplicado
+## Processing applied
 
-- Se omiten las grabaciones con licencia ND (no hubo ninguna en NES train) y
-  las grabaciones sin autor (`recordist` vacío: 185 filas, de las cuales 184
-  son de `yebela1`).
-- Particiones sin fuga por autor/grabación (semilla 42): T0.7.
-- Ventanas de 5 s centradas en eventos detectados: T0.8.
+- Recordings with an ND license are skipped (none in NES train) and
+  recordings without an author (empty `recordist`: 185 rows, of which 184
+  belong to `yebela1`).
+- Leakage-free splits by author/recording (seed 42): T0.7.
+- 5 s windows centered on detected events: T0.8.
 
-## Exclusión de `yebela1` (decisión de Thomas, T0.5)
+## `yebela1` exclusion (Thomas's decision, T0.5)
 
-`yebela1` (Yellow-bellied Elaenia) tenía 195 grabaciones en la metadata de
-NES, pero 184 no tienen autor registrado en BirdSet. Tras el filtro de
-grabaciones sin autor quedan solo 11, por debajo de `min_recordings: 80`.
+`yebela1` (Yellow-bellied Elaenia) had 195 recordings in the NES metadata,
+but 184 have no author recorded in BirdSet. After the no-author filter only
+11 remain, below `min_recordings: 80`.
 
-Decisión: **la especie queda fuera del álbum**. N = 61, no 62 como sugería el
-Anexo A de la guía de desarrollo (que cuenta grabaciones sin filtrar). Se
-optó por no extender el proyecto para recuperar autores vía la API de
-xeno-canto. `yebela1` figura en `out_of_album_codes` y puede evaluarse como
-«otra ave» informativa.
+Decision: **the species is left out of the album**. N = 61, not 62 as the
+development guide's Annex A suggested (which counts unfiltered recordings).
+The project was not extended to recover authors via the xeno-canto API.
+`yebela1` is listed in `out_of_album_codes` and may be used as an
+informative "other bird".
 
-## Cifras (a fecha de T0.5, sobre metadata de train NES)
+## Figures (as of T0.5, over the NES train metadata)
 
-- Grabaciones de entrada: 16.116
-- Descartadas por licencia ND: 0
-- Descartadas por falta de autor: 185
-- Grabaciones conservadas: 15.931
-- Especies con datos tras filtros: 89 (incluidas fuera de álbum y ampliación)
+- Input recordings: 16,116
+- Discarded for ND license: 0
+- Discarded for missing author: 185
+- Kept recordings: 15,931
+- Species with data after filters: 89 (including out-of-album and expansion)

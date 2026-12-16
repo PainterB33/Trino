@@ -1,12 +1,12 @@
-# Selección de especies del álbum (RN-01).
-# N = 61 confirmado en T0.5: yebela1 quedó fuera porque 184 de sus 195
-# grabaciones de BirdSet NES no tienen autor en la metadata (decisión de
-# Thomas, ver docs/DATA_CARD.md y docs/decisions/birdset-loading.md).
+# Album species selection (RN-01).
+# N = 61 confirmed at T0.5: yebela1 was dropped because 184 of its 195
+# BirdSet NES recordings have no author in the metadata (Thomas's decision,
+# see docs/DATA_CARD.md and docs/decisions/birdset-loading.md).
 min_recordings: 80
 expansion_min_recordings: 40
 
-# Fusiones decididas en T0.6. Vacío hasta entonces.
-# Cada entrada: {keep: <codigo que queda>, drop: [<codigos que se absorben>]}
+# Merges decided at T0.6. Empty until then.
+# Each entry: {keep: <code that stays>, drop: [<codes absorbed>]}
 merge: []
 
 album_codes:
@@ -72,7 +72,7 @@ album_codes:
   - rotbec
   - yefgra1
 
-# Ampliación (Anexo A): solo si sobra tiempo y con aprobación de Thomas.
+# Expansion (guide Annex A): only with spare time and Thomas's approval.
 expansion_codes:
   - brnjay
   - mastit1
@@ -91,9 +91,9 @@ expansion_codes:
   - higmot1
   - blctan1
 
-# Fuera del álbum.
-# yebela1: excluida en T0.5 por decisión de Thomas — 184 de sus 195 grabaciones
-# de BirdSet NES no tienen autor en la metadata (quedan 11, bajo min_recordings).
+# Outside the album.
+# yebela1: excluded at T0.5 by Thomas's decision — 184 of its 195 BirdSet NES
+# recordings have no author in the metadata (11 remain, below min_recordings).
 out_of_album_codes:
   - yebela1
   - hofwoo1

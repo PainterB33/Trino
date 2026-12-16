@@ -1,5 +1,5 @@
-"""Construye manifest_raw.parquet y species_counts.csv desde la metadata de
-BirdSet NES y los sube a trino-data/manifests/."""
+"""Builds manifest_raw.parquet and species_counts.csv from the BirdSet NES
+metadata and uploads them to trino-data/manifests/."""
 
 import re
 from pathlib import Path
@@ -13,7 +13,7 @@ METADATA_TRAIN = "NES/NES_metadata_train.parquet"
 
 
 def is_nd_license(license_str: object) -> bool:
-    """True si la licencia Creative Commons es NoDerivatives (ND)."""
+    """True if the Creative Commons license is NoDerivatives (ND)."""
     if not isinstance(license_str, str) or not license_str.strip():
         return False
     tokens = re.split(r"[/\-]", license_str.lower())
@@ -39,7 +39,7 @@ def _as_list(value: object) -> list | None:
 
 
 def _as_pairs(value: object) -> list | None:
-    """detected_events: lista de [inicio, fin] en segundos, o None."""
+    """detected_events: list of [start, end] in seconds, or None."""
     if value is None:
         return None
     pairs = []
@@ -56,7 +56,10 @@ def _as_ints(value: object) -> list | None:
 
 
 def build_manifest(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    """Filtra y proyecta la metadata cruda. Devuelve (manifest, counts, stats)."""
+    """Filters and projects the raw metadata.
+
+    Returns (manifest, counts, stats).
+    """
     work = df.copy()
     work["_nd"] = work["license"].map(is_nd_license)
     work["_no_author"] = work["recordist"].isna() | (
@@ -113,11 +116,11 @@ def run_manifest(
     min_recordings: int,
     force: bool = False,
 ) -> dict:
-    """Lee la metadata de BirdSet, construye los archivos y los sube a HF."""
+    """Read the BirdSet metadata, build the files and upload them to HF."""
     metadata_path = raw_dir / "birdset" / METADATA_TRAIN
     if not metadata_path.exists():
         raise FileNotFoundError(
-            f"No existe {metadata_path}; ejecuta antes 'trino-ml data fetch-birdset'."
+            f"{metadata_path} does not exist; run 'trino-ml data fetch-birdset' first."
         )
     df = pd.read_parquet(metadata_path)
     manifest, counts, stats = build_manifest(df)
@@ -131,7 +134,7 @@ def run_manifest(
 
     data_repo = settings.hf_data_repo
     if not data_repo:
-        raise ValueError("HF_DATA_REPO no está definido")
+        raise ValueError("HF_DATA_REPO is not defined")
     uploads = [
         (manifest_path, "manifests/manifest_raw.parquet"),
         (counts_path, "manifests/species_counts.csv"),
@@ -142,8 +145,8 @@ def run_manifest(
         if store.file_exists(data_repo, path_in_repo, "dataset", settings)
     ]
     if existing and not force:
-        print(f"Ya existe en {data_repo}: {', '.join(existing)}. Se omite la subida.")
-        print("(usa --force para volver a subir)")
+        print(f"Already in {data_repo}: {', '.join(existing)}. Upload skipped.")
+        print("(use --force to upload again)")
     else:
         for local, path_in_repo in uploads:
             store.upload_file(
@@ -154,18 +157,18 @@ def run_manifest(
                 settings,
                 commit_message=f"data: update {path_in_repo}",
             )
-            print(f"Subido: {data_repo}/{path_in_repo}")
+            print(f"Uploaded: {data_repo}/{path_in_repo}")
 
     eligible = counts[counts["n_recordings"] >= min_recordings]
     print(
-        f"Filas: {stats['input_rows']} -> {stats['kept_rows']} "
-        f"(descartadas ND={stats['discarded_nd']}, sin autor={stats['discarded_no_author']})"
+        f"Rows: {stats['input_rows']} -> {stats['kept_rows']} "
+        f"(discarded ND={stats['discarded_nd']}, no author={stats['discarded_no_author']})"
     )
-    print(f"Especies con datos: {stats['n_species']}")
-    print(f"Especies con >={min_recordings} grabaciones: {len(eligible)}")
+    print(f"Species with data: {stats['n_species']}")
+    print(f"Species with >={min_recordings} recordings: {len(eligible)}")
     for _, row in eligible.iterrows():
         print(
-            f"  {row['ebird_code']}: {row['n_recordings']} grabaciones, "
-            f"{row['n_recordists']} autores"
+            f"  {row['ebird_code']}: {row['n_recordings']} recordings, "
+            f"{row['n_recordists']} authors"
         )
     return stats

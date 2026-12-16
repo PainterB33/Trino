@@ -1,5 +1,6 @@
-"""Resolución de rutas de trabajo. En Colab son /content/...; se pueden pisar
-con TRINO_RAW_DIR, TRINO_COMPACT_DIR y TRINO_DATA_DIR (ver .env.example)."""
+"""Working-directory resolution. In Colab these are /content/...; they can be
+overridden with TRINO_RAW_DIR, TRINO_COMPACT_DIR and TRINO_DATA_DIR
+(see .env.example)."""
 
 import os
 from pathlib import Path

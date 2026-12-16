@@ -1,21 +1,21 @@
-# Parámetros de audio fijos (referencia R2 de la guía de desarrollo).
-# Se congelan en T1.6; hasta entonces solo pueden ajustarse con orden de Thomas.
+# Fixed audio parameters (reference R2 of the development guide).
+# Frozen at T1.6; until then they only change with Thomas's approval.
 sample_rate: 32000          # Hz, mono
 window_seconds: 5
 window_samples: 160000      # 5 s * 32000 Hz
-live_hop_seconds: 1         # salto entre inferencias en la app
+live_hop_seconds: 1         # hop between inferences in the app
 
 n_fft: 1024
-hop_length: 320             # 501 cuadros en 5 s
+hop_length: 320             # 501 frames in 5 s
 n_mels: 128
 fmin_hz: 100
 fmax_hz: 15000
 
-log_floor: 1.0e-10          # piso del log10
-normalize_per_window: true  # estandarización por ventana (media y desviación)
+log_floor: 1.0e-10          # log10 floor
+normalize_per_window: true  # per-window standardization (mean and std)
 
-num_species_outputs: null   # N+1 logits; N sale de species.yaml, nunca a fuego
-no_bird_label: no_bird      # última etiqueta siempre
+num_species_outputs: null   # N+1 logits; N comes from species.yaml, never hardcoded
+no_bird_label: no_bird      # always the last label
 
 precision: float32
 seed: 42

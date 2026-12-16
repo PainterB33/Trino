@@ -1,4 +1,4 @@
-"""Subida y consulta de archivos en los repos privados de Hugging Face."""
+"""Upload and lookup of files in the private Hugging Face repos."""
 
 from pathlib import Path
 

@@ -1,1 +1,1 @@
-"""Pipeline de datos de Trino: descarga, manifiestos, particiones y ventanas."""
+"""Trino data pipeline: download, manifests, splits and windows."""

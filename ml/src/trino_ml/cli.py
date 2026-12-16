@@ -18,35 +18,35 @@ def main() -> None:
 
 @app.command()
 def labels() -> None:
-    """Imprime las etiquetas del modelo y N (nunca hardcodeado)."""
+    """Print the model labels and N (never hardcoded)."""
     species = load_configs().species
     model_labels = build_labels(species)
     for label in model_labels:
         typer.echo(label)
-    typer.echo(f"N = {len(model_labels) - 1} especies + {model_labels[-1]}")
+    typer.echo(f"N = {len(model_labels) - 1} species + {model_labels[-1]}")
 
 
 @app.command()
 def doctor() -> None:
-    """Diagnostica el entorno: Python, torch/GPU, disco, HF_TOKEN y repos."""
+    """Diagnose the environment: Python, torch/GPU, disk, HF_TOKEN and repos."""
     raise typer.Exit(code=doctor_mod.main())
 
 
 @data_app.command("fetch-birdset")
 def fetch_birdset_cmd(smoke: bool = False) -> None:
-    """Descarga la configuración NES de BirdSet a /content/raw/birdset."""
+    """Download the BirdSet NES configuration to /content/raw/birdset."""
     configs = load_configs()
     dest = birdset.fetch_birdset(
         paths.raw_dir(), configs.sources.birdset.revision or "", smoke=smoke
     )
     size_gb = birdset.dir_size_gb(dest)
-    mode = "smoke" if smoke else "completo"
+    mode = "smoke" if smoke else "full"
     typer.echo(f"fetch-birdset ({mode}): {dest} — {size_gb:.2f} GB")
 
 
 @data_app.command("manifest")
 def manifest_cmd(force: bool = False) -> None:
-    """Construye manifest_raw.parquet y species_counts.csv y los sube a trino-data."""
+    """Build manifest_raw.parquet and species_counts.csv and upload to trino-data."""
     settings = Settings()
     species = load_configs().species
     manifest.run_manifest(settings, paths.raw_dir(), species.min_recordings, force=force)

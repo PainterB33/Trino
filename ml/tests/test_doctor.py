@@ -32,7 +32,7 @@ def test_all_checks_pass_with_mocked_api(tmp_path: Path) -> None:
     checks = doctor.run_checks(settings=_settings(), api=FakeApi(), disk_path=tmp_path)
     assert all(check.ok for check in checks)
     names = {check.name for check in checks}
-    expected = {"python", "torch", "disco", "hf_token", "hf_data_repo", "hf_runs_repo", "birdset"}
+    expected = {"python", "torch", "disk", "hf_token", "hf_data_repo", "hf_runs_repo", "birdset"}
     assert expected <= names
 
 
@@ -42,7 +42,7 @@ def test_missing_token_fails_token_and_repo_checks() -> None:
     assert not by_name["hf_token"].ok
     assert not by_name["hf_data_repo"].ok
     assert not by_name["hf_runs_repo"].ok
-    # El token nunca se imprime
+    # The token is never printed
     assert "secret" not in " ".join(check.detail for check in checks)
 
 
@@ -69,6 +69,6 @@ def test_birdset_failure_is_reported() -> None:
 
 
 def test_print_report_returns_false_on_failure(capsys) -> None:
-    checks = [doctor.Check("x", False, "motivo")]
+    checks = [doctor.Check("x", False, "reason")]
     assert doctor.print_report(checks) is False
-    assert "FALLÓ" in capsys.readouterr().out
+    assert "FAIL" in capsys.readouterr().out

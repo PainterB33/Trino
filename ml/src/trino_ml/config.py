@@ -1,4 +1,4 @@
-"""Carga y validación de los YAML de ml/configs con pydantic."""
+"""Loading and validation of the ml/configs YAML files with pydantic."""
 
 from pathlib import Path
 from typing import Any
@@ -32,9 +32,9 @@ class SpeciesConfig(BaseModel):
 
         for code in codes:
             if not re.fullmatch(EBIRD_CODE_PATTERN, code):
-                raise ValueError(f"código eBird inválido: {code!r}")
+                raise ValueError(f"invalid eBird code: {code!r}")
         if len(set(codes)) != len(codes):
-            raise ValueError("hay códigos duplicados en la lista")
+            raise ValueError("duplicate codes in the list")
         return codes
 
     @field_validator("merge")
@@ -42,7 +42,7 @@ class SpeciesConfig(BaseModel):
     def _validate_merge(cls, rules: list[MergeRule]) -> list[MergeRule]:
         dropped = [code for rule in rules for code in rule.drop]
         if len(dropped) != len(set(dropped)):
-            raise ValueError("un código aparece en drop de más de una regla de merge")
+            raise ValueError("a code appears in drop of more than one merge rule")
         return rules
 
     @property
@@ -83,10 +83,10 @@ class AudioConfig(BaseModel):
     @classmethod
     def _validate_budget(cls, budget: dict[str, float]) -> dict[str, float]:
         if budget.get("total", 0) <= 0:
-            raise ValueError("dataset_budget_gb.total debe ser positivo")
+            raise ValueError("dataset_budget_gb.total must be positive")
         parts = budget.get("birds", 0) + budget.get("negatives", 0) + budget.get("field", 0)
         if parts > budget["total"]:
-            raise ValueError("la suma de las partes supera el total del presupuesto")
+            raise ValueError("the parts add up to more than the total budget")
         return budget
 
 
@@ -117,7 +117,7 @@ def _load_yaml(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as fh:
         data = yaml.safe_load(fh)
     if not isinstance(data, dict):
-        raise ValueError(f"{path} no contiene un mapa YAML")
+        raise ValueError(f"{path} does not contain a YAML mapping")
     return data
 
 
@@ -131,5 +131,5 @@ def load_configs(config_dir: Path | None = None) -> Configs:
 
 
 def build_labels(species: SpeciesConfig) -> list[str]:
-    """Etiquetas del modelo: especies en orden alfabético y no_bird al final."""
+    """Model labels: species codes in alphabetical order, no_bird last."""
     return species.labels

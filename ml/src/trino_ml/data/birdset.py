@@ -1,9 +1,9 @@
-"""Descarga de BirdSet (configuración NES) desde Hugging Face.
+"""BirdSet download (NES configuration) from Hugging Face.
 
-El dataset de HF solo trae un script de carga (BirdSet.py) que los datasets
-modernos ya no ejecutan, así que descargamos los archivos directamente de la
-rama `data` del repo, igual que hace el script: shards tar.gz de audio más los
-parquet de metadatos. Ver docs/decisions/birdset-loading.md.
+The HF dataset only ships a loading script (BirdSet.py) that modern `datasets`
+versions no longer execute, so we download the files directly from the repo's
+`data` branch, the same way the script does: audio tar.gz shards plus the
+metadata parquet files. See docs/decisions/birdset-loading.md.
 """
 
 from pathlib import Path
@@ -11,7 +11,7 @@ from pathlib import Path
 from huggingface_hub import hf_hub_download
 
 NES_DIR = "NES"
-# Reparto de shards según BirdSet.py (rama data del repo).
+# Shard layout per BirdSet.py (data branch of the repo).
 NES_TRAIN_SHARDS = 13
 NES_TEST_SHARDS = 8
 NES_TEST5S_SHARDS = 1
@@ -27,7 +27,7 @@ def _shard_names(prefix: str, count: int) -> list[str]:
 
 
 def nes_files(smoke: bool = False) -> list[str]:
-    """Archivos de la configuración NES a descargar, en orden."""
+    """NES files to download, in order."""
     files = [f"{NES_DIR}/{name}" for name in NES_METADATA]
     if smoke:
         return files + [f"{NES_DIR}/NES_train_shard_0001.tar.gz"]
@@ -40,9 +40,9 @@ def nes_files(smoke: bool = False) -> list[str]:
 
 
 def fetch_birdset(raw_dir: Path, revision: str, smoke: bool = False) -> Path:
-    """Descarga los archivos NES a raw_dir/birdset. Devuelve esa carpeta."""
+    """Download the NES files into raw_dir/birdset. Returns that folder."""
     if not revision:
-        raise ValueError("birdset.revision no está fijada en sources.yaml")
+        raise ValueError("birdset.revision is not pinned in sources.yaml")
     dest = raw_dir / "birdset"
     dest.mkdir(parents=True, exist_ok=True)
     for filename in nes_files(smoke=smoke):
