@@ -22,7 +22,7 @@ HOP_LONG_EVENT_S = 2.5
 MERGE_GAP_S = 5.0
 MAX_WINDOWS_PER_RECORDING = 2
 SMOKE_MAX_RECORDINGS = 200
-EST_BYTES_PER_WINDOW = 150_000  # conservative FLAC estimate for cap planning
+EST_BYTES_PER_WINDOW = 180_000  # measured ~172 KB/window on BirdSet NES (T0.8)
 AUDIO_SUFFIXES = {".ogg", ".flac", ".wav"}
 
 
@@ -130,6 +130,27 @@ def allocate_caps(candidate_counts: dict[str, int], budget_windows: int) -> dict
 def shard_paths(raw_dir: Path) -> list[Path]:
     birdset_dir = raw_dir / "birdset" / "NES"
     return sorted(birdset_dir.glob("NES_train_shard_*.tar.gz"))
+
+
+def member_names(shard: Path, cache_dir: Path) -> set[str]:
+    """Audio member basenames of a shard, cached on disk.
+
+    Scanning a .tar.gz requires decompressing it sequentially, so the listing
+    is saved once and reused by every later run.
+    """
+    cache = cache_dir / f"{shard.name}.files.txt"
+    if cache.exists():
+        return set(cache.read_text(encoding="utf-8").split())
+    names: set[str] = set()
+    with tarfile.open(shard, "r:gz") as tar:
+        for member in tar:
+            if member.isfile():
+                name = Path(member.name).name
+                if Path(name).suffix.lower() in AUDIO_SUFFIXES:
+                    names.add(name)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache.write_text("\n".join(sorted(names)), encoding="utf-8")
+    return names
 
 
 def iter_ogg_members(shard: Path, wanted: set[str] | None = None):
@@ -267,24 +288,38 @@ def run_windows_birds(
                 row = json.loads(line)
                 prior_rows[row["window_id"]] = row
     done_stems = {f.stem.rsplit("_w", 1)[0] for f in audio_dir.glob("*.flac")}
+    done_names = {n for n in needed if Path(n).stem in done_stems}
+    todo = needed - done_names if not smoke else needed
     if (done_stems or prior_rows) and not smoke:
         print(
-            f"Resuming: {len(done_stems)} recordings done, "
+            f"Resuming: {len(done_names)} recordings done, "
             f"{len(prior_rows)} windows already recorded"
         )
 
+    # Safety protocol: verify every needed id exists BEFORE processing, using
+    # cached shard listings (fast after the first scan). Fail in seconds.
+    listings: dict[Path, set[str]] = {}
+    for shard in shards:
+        listings[shard] = member_names(shard, out_dir / "shardlists")
+    all_members = set().union(*listings.values()) if listings else set()
+    missing_upfront = needed - all_members
+    if missing_upfront and not smoke:
+        raise RuntimeError(
+            f"{len(missing_upfront)} recording_ids not found in the shards "
+            f"(e.g. {sorted(missing_upfront)[:5]}); check the BirdSet download."
+        )
+    shard_todos = {s: todo & names for s, names in listings.items()}
+
     rows: list[dict] = []
-    seen: set[str] = set()
+    seen: set[str] = set(done_names)  # done recordings are known to exist
     processed = 0
     skipped_audio = 0
     rows_file = rows_path.open("a", encoding="utf-8") if not smoke else None
-    for shard_i, shard in enumerate(shards, 1):
-        print(f"Shard {shard_i}/{len(shards)}: {shard.name}")
-        for name, tmp_path in iter_ogg_members(shard, wanted=needed):
+    pending_shards = [s for s in shards if shard_todos.get(s)]
+    for shard_i, shard in enumerate(pending_shards, 1):
+        print(f"Shard {shard_i}/{len(pending_shards)}: {shard.name}")
+        for name, tmp_path in iter_ogg_members(shard, wanted=shard_todos[shard]):
             seen.add(name)
-            if Path(name).stem in done_stems and not smoke:
-                tmp_path.unlink(missing_ok=True)
-                continue
             try:
                 audio, sr = sf.read(str(tmp_path), dtype="float32", always_2d=False)
             except Exception:
@@ -364,6 +399,27 @@ def run_windows_birds(
         df = df[~df["window_id"].isin(drop["window_id"])]
     if deleted:
         print(f"Removed {deleted} windows over the per-species caps")
+
+    # Safety net: if the real size still exceeds the budget, drop the
+    # lowest-RMS windows proportionally per species until it fits.
+    max_bytes = max_gb * 1e9
+
+    def _audio_bytes() -> int:
+        return sum(f.stat().st_size for f in audio_dir.glob("*.flac"))
+
+    while _audio_bytes() > max_bytes:
+        excess_frac = (_audio_bytes() - max_bytes) / max_bytes
+        drop_ids = []
+        for _, group in df.groupby("ebird_code"):
+            n_drop = max(1, int(math.ceil(len(group) * excess_frac)))
+            drop_ids.extend(group.nsmallest(n_drop, "rms")["window_id"].tolist())
+        if not drop_ids:
+            break
+        drop_set = set(drop_ids)
+        for window_id in drop_ids:
+            (audio_dir / f"{window_id}.flac").unlink(missing_ok=True)
+        df = df[~df["window_id"].isin(drop_set)]
+        print(f"Budget trim: removed {len(drop_ids)} windows, {_audio_bytes() / 1e9:.2f} GB")
 
     # Write windows.parquet and report.
     out = df[
