@@ -133,7 +133,7 @@ def test_run_windows_birds_end_to_end(tmp_path, monkeypatch) -> None:
     out = w.run_windows_birds(settings, FakeSpecies(), raw, tmp_path / "compact", smoke=True)
     assert out["smoke"]
     audio_dir = tmp_path / "compact" / "birds_smoke" / "audio"
-    flacs = list(audio_dir.glob("*.flac"))
+    flacs = list(audio_dir.rglob("*.flac"))
     assert flacs, "no FLAC files written"
     info = sf.info(str(flacs[0]))
     assert info.samplerate == SR

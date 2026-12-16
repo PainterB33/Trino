@@ -224,11 +224,28 @@ def run_windows_birds(
     parquet_path = out_dir / "windows.parquet"
 
     data_repo = settings.hf_data_repo
-    already = data_repo and store.file_exists(
-        data_repo, "birds/windows.parquet", "dataset", settings
-    )
-    if already and not force and not smoke:
-        print(f"birds/windows.parquet already exists in {data_repo}; nothing to do.")
+    already = False
+    if data_repo and not smoke:
+        api = store.api_for(settings)
+        parquet_remote = store.file_exists(data_repo, "birds/windows.parquet", "dataset", settings)
+        audio_remote = 0
+        if parquet_remote:
+            try:
+                audio_remote = sum(
+                    1
+                    for item in api.list_repo_tree(
+                        data_repo,
+                        path_in_repo="birds/audio",
+                        repo_type="dataset",
+                        recursive=True,
+                    )
+                    if item.type == "file"
+                )
+            except Exception:
+                audio_remote = 0
+        already = parquet_remote and audio_remote > 0
+    if already and not force:
+        print(f"birds/ already exists in {data_repo}; nothing to do.")
         print("(use --force to rebuild)")
         return {"skipped": True}
 
@@ -239,7 +256,22 @@ def run_windows_birds(
     rec_by_file = {Path(r).name: r for r in recordings["recording_id"]}
     needed = set(rec_by_file)
     meta_by_file = {Path(row["recording_id"]).name: row for _, row in recordings.iterrows()}
+    stem_to_label = {
+        Path(r).stem: code
+        for r, code in zip(recordings["recording_id"], recordings["ebird_code"], strict=True)
+    }
     print(f"Recordings to process: {len(needed)} (smoke={smoke})")
+
+    # HF allows max 10k files per directory: audio is stored per species.
+    # Migrate flat FLAC files from earlier runs into label subdirectories.
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    for flat in audio_dir.glob("*.flac"):
+        rec_stem = flat.stem.rsplit("_w", 1)[0]
+        label = stem_to_label.get(rec_stem)
+        if label:
+            dest_dir = audio_dir / label
+            dest_dir.mkdir(exist_ok=True)
+            flat.rename(dest_dir / flat.name)
 
     # Estimate and allocate per-species caps before writing anything.
     est_counts = estimate_windows(recordings)
@@ -287,7 +319,7 @@ def run_windows_birds(
             if line.strip():
                 row = json.loads(line)
                 prior_rows[row["window_id"]] = row
-    done_stems = {f.stem.rsplit("_w", 1)[0] for f in audio_dir.glob("*.flac")}
+    done_stems = {f.stem.rsplit("_w", 1)[0] for f in audio_dir.rglob("*.flac")}
     done_names = {n for n in needed if Path(n).stem in done_stems}
     todo = needed - done_names if not smoke else needed
     if (done_stems or prior_rows) and not smoke:
@@ -339,11 +371,13 @@ def run_windows_birds(
             n_samples = int(WINDOW_S * sr)
             secondary = meta.get("ebird_codes_secondary")
             secondary = [str(c) for c in secondary] if isinstance(secondary, list) else None
+            dest_dir = audio_dir / meta["ebird_code"]
+            dest_dir.mkdir(parents=True, exist_ok=True)
             for win in candidate_windows(audio, sr, events, duration):
                 window_id = f"{Path(name).stem}_w{int(round(win['start_s'] * 1000)):07d}"
                 segment = audio[int(win["start_s"] * sr) : int(win["start_s"] * sr) + n_samples]
                 sf.write(
-                    str(audio_dir / f"{window_id}.flac"),
+                    str(dest_dir / f"{window_id}.flac"),
                     segment,
                     sr,
                     format="FLAC",
@@ -394,7 +428,7 @@ def run_windows_birds(
         keep = group.nlargest(cap, "rms")["window_id"]
         drop = group[~group["window_id"].isin(keep)]
         for window_id in drop["window_id"]:
-            (audio_dir / f"{window_id}.flac").unlink(missing_ok=True)
+            (audio_dir / group["ebird_code"].iloc[0] / f"{window_id}.flac").unlink(missing_ok=True)
         deleted += len(drop)
         df = df[~df["window_id"].isin(drop["window_id"])]
     if deleted:
@@ -405,7 +439,7 @@ def run_windows_birds(
     max_bytes = max_gb * 1e9
 
     def _audio_bytes() -> int:
-        return sum(f.stat().st_size for f in audio_dir.glob("*.flac"))
+        return sum(f.stat().st_size for f in audio_dir.rglob("*.flac"))
 
     while _audio_bytes() > max_bytes:
         excess_frac = (_audio_bytes() - max_bytes) / max_bytes
@@ -416,8 +450,9 @@ def run_windows_birds(
         if not drop_ids:
             break
         drop_set = set(drop_ids)
+        label_by_id = df.set_index("window_id")["ebird_code"]
         for window_id in drop_ids:
-            (audio_dir / f"{window_id}.flac").unlink(missing_ok=True)
+            (audio_dir / label_by_id[window_id] / f"{window_id}.flac").unlink(missing_ok=True)
         df = df[~df["window_id"].isin(drop_set)]
         print(f"Budget trim: removed {len(drop_ids)} windows, {_audio_bytes() / 1e9:.2f} GB")
 
@@ -438,12 +473,12 @@ def run_windows_birds(
 
     # Delete FLAC files whose windows were dropped by the caps.
     kept_ids = set(out["window_id"])
-    for f in audio_dir.glob("*.flac"):
+    for f in audio_dir.rglob("*.flac"):
         if f.stem not in kept_ids:
             f.unlink()
     out.to_parquet(parquet_path, index=False)
 
-    total_bytes = sum(f.stat().st_size for f in audio_dir.glob("*.flac"))
+    total_bytes = sum(f.stat().st_size for f in audio_dir.rglob("*.flac"))
 
     print(f"Windows written: {len(out)} across {out['label'].nunique()} species")
     print(f"Audio size: {total_bytes / 1e9:.2f} GB (budget {max_gb} GB)")

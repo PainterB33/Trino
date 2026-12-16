@@ -13,3 +13,12 @@ from the repo.
 Each notebook is created by the first task that needs it. Steps are numbered,
 each runs a single `trino-ml` command, and data commands support `--smoke` for a
 quick end-to-end check before the full run.
+
+Colab safety rules (learned the hard way):
+
+- Always run the setup cell (`%cd /content` before `rm -rf /content/trino`) so
+  the shell never deletes its own working directory.
+- Never choose "Disconnect and delete runtime" while `/content/raw` or
+  `/content/compact` hold resumable progress; re-run setup cells instead.
+- Run `--smoke` before any long job, and keep long jobs resumable via
+  checkpoints on disk.
