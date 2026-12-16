@@ -1,5 +1,7 @@
-# Selección de especies del álbum (RN-01) y lista del Anexo A de la guía.
-# N = len(album_codes efectivo tras merge) - confirmado en T0.7.
+# Selección de especies del álbum (RN-01).
+# N = 61 confirmado en T0.5: yebela1 quedó fuera porque 184 de sus 195
+# grabaciones de BirdSet NES no tienen autor en la metadata (decisión de
+# Thomas, ver docs/DATA_CARD.md y docs/decisions/birdset-loading.md).
 min_recordings: 80
 expansion_min_recordings: 40
 
@@ -39,7 +41,6 @@ album_codes:
   - ruboro1
   - rcatan1
   - gycwor1
-  - yebela1
   - ccbfin
   - tenwar
   - bugtan
@@ -90,8 +91,11 @@ expansion_codes:
   - higmot1
   - blctan1
 
-# Fuera del álbum (<40 ejemplos): sirven como "otras aves" informativas.
+# Fuera del álbum.
+# yebela1: excluida en T0.5 por decisión de Thomas — 184 de sus 195 grabaciones
+# de BirdSet NES no tienen autor en la metadata (quedan 11, bajo min_recordings).
 out_of_album_codes:
+  - yebela1
   - hofwoo1
   - flrtan1
   - grhcha1

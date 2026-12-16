@@ -4,7 +4,7 @@ birdset:
   repo: DBD-research-group/BirdSet   # Hugging Face, dataset
   repo_type: dataset
   config: NES
-  revision: null                     # sha del commit; se fija en T0.5
+  revision: "806ed2cda4ddcbe6efa194ccafff930aa0e557ce"  # head de la rama data, fijado en T0.5
 
 esc50:
   repo: karolpiczak/ESC-50           # GitHub

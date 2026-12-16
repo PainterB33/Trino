@@ -9,9 +9,10 @@ venv/
 .mypy_cache/
 
 # Trino data and runs (never committed; Colab and Hugging Face hold them)
-data/
-runs/
-golden/
+# Anclados a la raíz para no ignorar ml/src/trino_ml/data/ ni ml/data_manifests/.
+/data/
+/runs/
+/golden/
 *.pt
 *.flac
 *.ogg
