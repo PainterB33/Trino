@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import soundfile as sf
+from huggingface_hub.hf_api import RepoFile
 
 from trino_ml import store
 from trino_ml.config import SpeciesConfig
@@ -239,7 +240,7 @@ def run_windows_birds(
                         repo_type="dataset",
                         recursive=True,
                     )
-                    if item.type == "file"
+                    if isinstance(item, RepoFile)
                 )
             except Exception:
                 audio_remote = 0
@@ -502,6 +503,35 @@ def run_windows_birds(
         )
         print(f"Uploaded: {data_repo}/birds/windows.parquet")
         api = store.api_for(settings)
+        # Prune remote files that are no longer in windows.parquet (e.g. after
+        # a --force rebuild with different caps); upload_folder never deletes.
+        try:
+            remote_files = [
+                item.path
+                for item in api.list_repo_tree(
+                    data_repo,
+                    path_in_repo="birds/audio",
+                    repo_type="dataset",
+                    recursive=True,
+                )
+                if isinstance(item, RepoFile)
+            ]
+            expected = {
+                f"birds/audio/{label}/{wid}.flac"
+                for label, wid in zip(out["label"], out["window_id"], strict=True)
+            }
+            stale = [p for p in remote_files if p not in expected]
+            for i in range(0, len(stale), 2000):
+                api.delete_files(
+                    data_repo,
+                    stale[i : i + 2000],
+                    repo_type="dataset",
+                    commit_message="data: remove stale bird audio windows",
+                )
+            if stale:
+                print(f"Removed {len(stale)} stale remote files under birds/audio/")
+        except Exception as e:
+            print(f"Warning: could not prune remote audio ({e})")
         api.upload_folder(
             folder_path=str(audio_dir),
             path_in_repo="birds/audio",
