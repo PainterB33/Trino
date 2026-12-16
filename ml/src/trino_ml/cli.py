@@ -8,7 +8,7 @@ from trino_ml import doctor as doctor_mod
 from trino_ml import paths
 from trino_ml.config import build_labels, load_configs
 from trino_ml.data import audit as audit_mod
-from trino_ml.data import birdset, manifest, splits
+from trino_ml.data import birdset, manifest, splits, windows
 from trino_ml.settings import Settings
 
 app = typer.Typer(help="Trino ML pipeline: data, training and export commands.")
@@ -68,6 +68,30 @@ def splits_cmd(force: bool = False) -> None:
     except splits.SpeciesMismatchError as exc:
         typer.echo(f"[FAIL] {exc}")
         raise typer.Exit(code=1) from exc
+
+
+@data_app.command("windows")
+def windows_cmd(
+    kind: str = "birds",
+    smoke: bool = False,
+    max_gb: float = 2.4,
+    force: bool = False,
+) -> None:
+    """Cut 5 s windows (birds: FLAC under trino-data/birds/)."""
+    if kind != "birds":
+        typer.echo(f"[FAIL] kind={kind!r} is not implemented yet (only 'birds')")
+        raise typer.Exit(code=1)
+    settings = Settings()
+    species = load_configs().species
+    windows.run_windows_birds(
+        settings,
+        species,
+        paths.raw_dir(),
+        paths.compact_dir(),
+        max_gb=max_gb,
+        smoke=smoke,
+        force=force,
+    )
 
 
 @app.command("audit-splits")
