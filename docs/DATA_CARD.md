@@ -34,6 +34,19 @@ The project was not extended to recover authors via the xeno-canto API.
 `yebela1` is listed in `out_of_album_codes` and may be used as an
 informative "other bird".
 
+## Splits (T0.7, confirmed)
+
+- `splits.csv` and `species_counts.csv` live in `trino-data/manifests/` and a
+  copy is committed in `ml/data_manifests/`.
+- Seed 42, grouped by author+place+duration (~70/15/15):
+  train 11,156 / val 2,402 / test 2,373 recordings (15,931 total).
+- Audit (`trino-ml audit-splits`): 0 recordings in more than one split.
+- **N = 61 confirmed** (album species after RN-01, `yebela1` excluded).
+- No album species needed the per-recording fallback. Species that did fall
+  back (all outside the album): blctan1, bucmot2, buvhum1, crfpar, flrtan1,
+  grhcha1, higmot1, hofwoo1, pregrs2, rebpig1, rehbar1, runwre1, scrtan1,
+  stvhum2, wegspa1, whcpar, yebela1, yeceup1.
+
 ## Figures (as of T0.5, over the NES train metadata)
 
 - Input recordings: 16,116
