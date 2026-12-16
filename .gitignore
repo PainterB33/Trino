@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Trino data and runs (never committed; Colab and Hugging Face hold them)
+data/
+runs/
+golden/
+*.pt
+*.flac
+*.ogg
+*.wav
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+google-services.json
+keystore*
+*.keystore
+local.properties
+~/.trino/
+
+# Notebooks outputs are stripped by nbstripout anyway
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

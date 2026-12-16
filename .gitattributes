@@ -1,0 +1,15 @@
+# Normalize line endings
+* text=auto eol=lf
+
+# Notebooks are JSON; keep them diffable
+*.ipynb text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.webp binary
+*.flac binary
+*.ogg binary
+*.wav binary
+*.onnx binary
+*.zip binary
