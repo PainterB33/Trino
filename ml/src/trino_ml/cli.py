@@ -8,7 +8,7 @@ from trino_ml import doctor as doctor_mod
 from trino_ml import paths
 from trino_ml.config import build_labels, load_configs
 from trino_ml.data import audit as audit_mod
-from trino_ml.data import birdset, manifest, negatives, splits, windows
+from trino_ml.data import birdset, field, manifest, negatives, splits, windows
 from trino_ml.settings import Settings
 
 app = typer.Typer(help="Trino ML pipeline: data, training and export commands.")
@@ -119,6 +119,24 @@ def negatives_cmd(
         smoke=smoke,
         force=force,
         list_only=list_only,
+    )
+
+
+@data_app.command("field")
+def field_cmd(
+    smoke: bool = False,
+    max_gb: float = 0.3,
+    force: bool = False,
+) -> None:
+    """Build field soundscape segments (BirdSet test_5s) under trino-data/field/."""
+    settings = Settings()
+    field.run_field(
+        settings,
+        paths.raw_dir(),
+        paths.compact_dir(),
+        max_gb=max_gb,
+        smoke=smoke,
+        force=force,
     )
 
 

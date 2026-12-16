@@ -143,10 +143,15 @@ def _sanitize_stem(text: str) -> str:
 class _RowWriter:
     """Appends window rows to a JSONL sidecar and tracks done source files."""
 
-    def __init__(self, out_dir: Path):
+    def __init__(
+        self,
+        out_dir: Path,
+        rows_name: str = "windows_rows.jsonl",
+        done_name: str = "done_sources.txt",
+    ):
         out_dir.mkdir(parents=True, exist_ok=True)
-        self.rows_path = out_dir / "windows_rows.jsonl"
-        self.done_path = out_dir / "done_sources.txt"
+        self.rows_path = out_dir / rows_name
+        self.done_path = out_dir / done_name
         self.fh = self.rows_path.open("a", encoding="utf-8")
         self.done: set[str] = set()
         if self.done_path.exists():
@@ -157,7 +162,9 @@ class _RowWriter:
             for line in self.rows_path.read_text(encoding="utf-8").splitlines():
                 if line.strip():
                     row = json.loads(line)
-                    self.prior_rows[row["window_id"]] = row
+                    key = row.get("window_id") or row.get("segment_id")
+                    if key is not None:
+                        self.prior_rows[key] = row
 
     def write_row(self, row: dict) -> None:
         self.fh.write(json.dumps(row) + "\n")

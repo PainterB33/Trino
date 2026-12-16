@@ -20,6 +20,7 @@ NES_METADATA = [
     "NES_metadata_test.parquet",
     "NES_metadata_test_5s.parquet",
 ]
+NES_TEST5S_SHARD = "NES_test5s_shard_0001.tar.gz"
 
 
 def _shard_names(prefix: str, count: int) -> list[str]:
@@ -54,6 +55,35 @@ def fetch_birdset(raw_dir: Path, revision: str, smoke: bool = False) -> Path:
             local_dir=str(dest),
         )
     return dest
+
+
+def field_files() -> list[str]:
+    """Files needed for the field soundscapes (test_5s): metadata + audio."""
+    return [f"{NES_DIR}/{NES_METADATA[2]}", f"{NES_DIR}/{NES_TEST5S_SHARD}"]
+
+
+def fetch_field(raw_dir: Path, revision: str) -> tuple[Path, Path]:
+    """Download the test_5s metadata parquet and audio shard.
+
+    Returns (metadata_parquet, shard_tarball) under raw_dir/birdset/NES/.
+    """
+    if not revision:
+        raise ValueError("birdset.revision is not pinned in sources.yaml")
+    dest = raw_dir / "birdset"
+    dest.mkdir(parents=True, exist_ok=True)
+    paths = [
+        Path(
+            hf_hub_download(
+                repo_id="DBD-research-group/BirdSet",
+                filename=filename,
+                repo_type="dataset",
+                revision=revision,
+                local_dir=str(dest),
+            )
+        )
+        for filename in field_files()
+    ]
+    return paths[0], paths[1]
 
 
 def dir_size_gb(path: Path) -> float:
