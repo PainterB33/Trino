@@ -132,14 +132,19 @@ def shard_paths(raw_dir: Path) -> list[Path]:
     return sorted(birdset_dir.glob("NES_train_shard_*.tar.gz"))
 
 
-def iter_ogg_members(shard: Path):
-    """Yield (basename, extracted_path) for each audio member of a shard."""
+def iter_ogg_members(shard: Path, wanted: set[str] | None = None):
+    """Yield (basename, extracted_path) for each wanted audio member of a shard.
+
+    Members not in `wanted` are skipped without extracting them.
+    """
     with tarfile.open(shard, "r:gz") as tar:
         for member in tar:
             if not member.isfile():
                 continue
             name = Path(member.name).name
             if Path(name).suffix.lower() not in AUDIO_SUFFIXES:
+                continue
+            if wanted is not None and name not in wanted:
                 continue
             extracted = tar.extractfile(member)
             if extracted is None:
@@ -226,21 +231,30 @@ def run_windows_birds(
     )
 
     audio_dir.mkdir(parents=True, exist_ok=True)
-    shards = shard_paths(raw_dir)
-    if not shards:
-        # Audio not downloaded yet: fetch it with the T0.5 code.
-        from trino_ml.config import load_configs
-        from trino_ml.data import birdset
+    from trino_ml.config import load_configs
+    from trino_ml.data import birdset
 
-        revision = load_configs().sources.birdset.revision or ""
-        print("Audio shards not found; downloading BirdSet NES (~16 GB)...")
-        birdset.fetch_birdset(raw_dir, revision, smoke=smoke)
-        shards = shard_paths(raw_dir)
+    revision = load_configs().sources.birdset.revision or ""
+    shards = shard_paths(raw_dir)
+    expected = birdset.NES_TRAIN_SHARDS
     if smoke:
+        if not shards:
+            print("Audio shards not found; downloading BirdSet NES smoke (~1 GB)...")
+            birdset.fetch_birdset(raw_dir, revision, smoke=True)
+            shards = shard_paths(raw_dir)
         shards = shards[:1]
-    if not shards:
+    elif len(shards) < expected:
+        # Missing shards: hf_hub_download skips the ones already present.
+        print(
+            f"Found {len(shards)}/{expected} audio shards; "
+            "downloading the missing ones (~16 GB total)..."
+        )
+        birdset.fetch_birdset(raw_dir, revision, smoke=False)
+        shards = shard_paths(raw_dir)
+    if len(shards) < (1 if smoke else expected):
         raise FileNotFoundError(
-            f"No BirdSet shards under {raw_dir}/birdset/NES; run fetch-birdset first."
+            f"Expected {expected} train shards under {raw_dir}/birdset/NES, "
+            f"found {len(shards)}; run 'trino-ml data fetch-birdset' first."
         )
 
     # Resume support: FLAC files and a JSONL sidecar survive interruptions.
@@ -264,11 +278,9 @@ def run_windows_birds(
     processed = 0
     skipped_audio = 0
     rows_file = rows_path.open("a", encoding="utf-8") if not smoke else None
-    for shard in shards:
-        for name, tmp_path in iter_ogg_members(shard):
-            if name not in needed:
-                tmp_path.unlink(missing_ok=True)
-                continue
+    for shard_i, shard in enumerate(shards, 1):
+        print(f"Shard {shard_i}/{len(shards)}: {shard.name}")
+        for name, tmp_path in iter_ogg_members(shard, wanted=needed):
             seen.add(name)
             if Path(name).stem in done_stems and not smoke:
                 tmp_path.unlink(missing_ok=True)
@@ -315,6 +327,8 @@ def run_windows_birds(
                 if rows_file is not None:
                     rows_file.write(json.dumps(row) + "\n")
             processed += 1
+            if processed % 500 == 0:
+                print(f"  progress: {processed} recordings, {len(rows)} windows")
             if smoke and processed >= SMOKE_MAX_RECORDINGS:
                 break
         if smoke and processed >= SMOKE_MAX_RECORDINGS:
