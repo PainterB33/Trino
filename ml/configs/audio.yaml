@@ -1,0 +1,30 @@
+# Parámetros de audio fijos (referencia R2 de la guía de desarrollo).
+# Se congelan en T1.6; hasta entonces solo pueden ajustarse con orden de Thomas.
+sample_rate: 32000          # Hz, mono
+window_seconds: 5
+window_samples: 160000      # 5 s * 32000 Hz
+live_hop_seconds: 1         # salto entre inferencias en la app
+
+n_fft: 1024
+hop_length: 320             # 501 cuadros en 5 s
+n_mels: 128
+fmin_hz: 100
+fmax_hz: 15000
+
+log_floor: 1.0e-10          # piso del log10
+normalize_per_window: true  # estandarización por ventana (media y desviación)
+
+num_species_outputs: null   # N+1 logits; N sale de species.yaml, nunca a fuego
+no_bird_label: no_bird      # última etiqueta siempre
+
+precision: float32
+seed: 42
+
+dataset_budget_gb:
+  birds: 2.4
+  negatives: 0.3
+  field: 0.3
+  total: 3.0
+
+max_model_mb: 30
+max_apk_mb: 150

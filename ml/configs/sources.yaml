@@ -1,0 +1,19 @@
+# Orígenes de datos (referencia R4). Las revisiones exactas se fijan en
+# T0.5 (BirdSet) y T0.9 (ESC-50 y MUSAN); quedan en null hasta entonces.
+birdset:
+  repo: DBD-research-group/BirdSet   # Hugging Face, dataset
+  repo_type: dataset
+  config: NES
+  revision: null                     # sha del commit; se fija en T0.5
+
+esc50:
+  repo: karolpiczak/ESC-50           # GitHub
+  host: github
+  revision: null                     # versión fijada en T0.9
+
+musan:
+  hf_mirror: FluidInference/musan    # Hugging Face, solo carpetas music/ y speech/
+  hf_mirror_type: dataset
+  fallback: OpenSLR SLR17            # archivo completo, solo si el espejo falla
+  folders: [music, speech]
+  revision: null                     # se fija en T0.9

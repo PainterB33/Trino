@@ -1,0 +1,105 @@
+# Selección de especies del álbum (RN-01) y lista del Anexo A de la guía.
+# N = len(album_codes efectivo tras merge) - confirmado en T0.7.
+min_recordings: 80
+expansion_min_recordings: 40
+
+# Fusiones decididas en T0.6. Vacío hasta entonces.
+# Cada entrada: {keep: <codigo que queda>, drop: [<codigos que se absorben>]}
+merge: []
+
+album_codes:
+  - houwre
+  - melwar1
+  - rucspa1
+  - grekis
+  - roahaw
+  - banana
+  - trokin
+  - compau
+  - ducfly
+  - obnthr1
+  - whtdov
+  - bobfly1
+  - socfly1
+  - squcuc1
+  - oliwoo1
+  - azaspi1
+  - wewpew
+  - grtgra
+  - butsal1
+  - littin1
+  - laufal1
+  - sltred
+  - trsowl
+  - acowoo
+  - clcrob
+  - andsol1
+  - linwoo1
+  - grnjay
+  - ruboro1
+  - rcatan1
+  - gycwor1
+  - yebela1
+  - ccbfin
+  - tenwar
+  - bugtan
+  - rucwar1
+  - rinkin1
+  - yelwar
+  - rumfly1
+  - cotfly1
+  - sibtan2
+  - whiwre1
+  - compot1
+  - yehcar1
+  - strsal1
+  - goftyr1
+  - yetvir
+  - rucwar
+  - rtlhum
+  - yebori1
+  - gryhaw2
+  - rawwre1
+  - rubwre1
+  - melbla1
+  - plawre1
+  - orcpar
+  - whfpar1
+  - blhsal1
+  - sthwoo1
+  - colcha1
+  - rotbec
+  - yefgra1
+
+# Ampliación (Anexo A): solo si sobra tiempo y con aprobación de Thomas.
+expansion_codes:
+  - brnjay
+  - mastit1
+  - monoro1
+  - blcjay1
+  - kebtou1
+  - andeme1
+  - lotman1
+  - orfpar
+  - yeteup1
+  - brwpar1
+  - rebpig1
+  - scrtan1
+  - bucmot2
+  - rehbar1
+  - higmot1
+  - blctan1
+
+# Fuera del álbum (<40 ejemplos): sirven como "otras aves" informativas.
+out_of_album_codes:
+  - hofwoo1
+  - flrtan1
+  - grhcha1
+  - wegspa1
+  - whcpar
+  - yeceup1
+  - pregrs2
+  - runwre1
+  - buvhum1
+  - crfpar
+  - stvhum2
