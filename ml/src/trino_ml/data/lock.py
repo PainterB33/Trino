@@ -119,7 +119,7 @@ def collect_lock(settings: Settings) -> dict:
     if not manifests_sha:
         raise RuntimeError(f"{repo}/manifests/ has none of the expected files.")
 
-    repo_commit = store.api_for(settings).dataset_info(repo, repo_type="dataset").sha
+    repo_commit = store.api_for(settings).dataset_info(repo).sha
     total_bytes = sum(bucket["bytes"] for bucket in summary.values())
     if total_bytes > MAX_TOTAL_BYTES:
         raise RuntimeError(
