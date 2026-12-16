@@ -9,11 +9,14 @@ birdset:
 esc50:
   repo: karolpiczak/ESC-50           # GitHub
   host: github
-  revision: null                     # version pinned at T0.9
+  revision: "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6"  # master HEAD, pinned at T0.9
 
 musan:
-  hf_mirror: FluidInference/musan    # Hugging Face, only music/ and speech/ folders
+  hf_mirror: FluidInference/musan    # Hugging Face mirror; verified at T0.9:
+                                     # it has NO audio under music/ or speech/
+                                     # (only LICENSE/ANNOTATIONS), so plan B applies.
   hf_mirror_type: dataset
-  fallback: OpenSLR SLR17            # full archive, only if the mirror fails
-  folders: [music, speech]
-  revision: null                     # pinned at T0.9
+  openslr_url: https://www.openslr.org/resources/17/musan.tar.gz  # SLR17, plan B
+  folders: [music, speech]           # noise/ is never extracted
+  revision: null                     # OpenSLR publishes no VCS revision; the
+                                     # archive is pinned by URL (T0.9)

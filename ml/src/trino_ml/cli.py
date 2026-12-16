@@ -8,7 +8,7 @@ from trino_ml import doctor as doctor_mod
 from trino_ml import paths
 from trino_ml.config import build_labels, load_configs
 from trino_ml.data import audit as audit_mod
-from trino_ml.data import birdset, manifest, splits, windows
+from trino_ml.data import birdset, manifest, negatives, splits, windows
 from trino_ml.settings import Settings
 
 app = typer.Typer(help="Trino ML pipeline: data, training and export commands.")
@@ -19,6 +19,14 @@ app.add_typer(data_app, name="data")
 @app.callback()
 def main() -> None:
     """Trino ML pipeline entry point."""
+    # Under `!trino-ml ...` in Colab stdout is a pipe (block-buffered);
+    # line buffering keeps progress prints visible while jobs run.
+    import contextlib
+    import sys
+
+    for stream in (sys.stdout, sys.stderr):
+        with contextlib.suppress(Exception):
+            stream.reconfigure(line_buffering=True)
 
 
 @app.command()
@@ -91,6 +99,26 @@ def windows_cmd(
         max_gb=max_gb,
         smoke=smoke,
         force=force,
+    )
+
+
+@data_app.command("negatives")
+def negatives_cmd(
+    smoke: bool = False,
+    max_gb: float = 0.3,
+    force: bool = False,
+    list_only: bool = typer.Option(False, "--list", help="Dry-run: show sources and sizes."),
+) -> None:
+    """Build no_bird windows (ESC-50 + MUSAN) under trino-data/negatives/."""
+    settings = Settings()
+    negatives.run_negatives(
+        settings,
+        paths.raw_dir(),
+        paths.compact_dir(),
+        max_gb=max_gb,
+        smoke=smoke,
+        force=force,
+        list_only=list_only,
     )
 
 

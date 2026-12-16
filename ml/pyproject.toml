@@ -7,7 +7,7 @@ name = "trino-ml"
 version = "0.1.0"
 description = "Data pipeline, training and export for Trino, an offline bird-song recognition app"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "PolyForm Noncommercial 1.0.0" }
 authors = [{ name = "PainterB33" }]
 dependencies = [
@@ -20,6 +20,7 @@ dependencies = [
     "typer>=0.15,<1.0",
     "huggingface-hub>=1.33,<2",
     "soundfile>=0.12,<1.0",
+    "scipy>=1.14,<2",
     "scikit-learn>=1.6,<1.8",
 ]
 
