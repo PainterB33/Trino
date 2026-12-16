@@ -442,6 +442,10 @@ def _flac_rel(row: pd.Series) -> str:
     return f"musan/{row['category'].removeprefix('musan_')}/{row['window_id']}.flac"
 
 
+def _rel_map(df: pd.DataFrame) -> dict[str, str]:
+    return {row["window_id"]: _flac_rel(row) for _, row in df.iterrows()}
+
+
 def _trim_to_budget(df: pd.DataFrame, out_dir: Path, max_bytes: int) -> pd.DataFrame:
     """Drop lowest-RMS windows proportionally per category until under budget."""
     audio_root = out_dir / "audio"
@@ -458,9 +462,9 @@ def _trim_to_budget(df: pd.DataFrame, out_dir: Path, max_bytes: int) -> pd.DataF
         if not drop_ids:
             break
         drop_set = set(drop_ids)
-        id_to_rel = df.set_index("window_id")
+        rel = _rel_map(df)
         for window_id in drop_ids:
-            (audio_root / _flac_rel(id_to_rel.loc[window_id])).unlink(missing_ok=True)
+            (audio_root / rel[window_id]).unlink(missing_ok=True)
         df = df[~df["window_id"].isin(drop_set)]
         print(f"Budget trim: removed {len(drop_ids)} windows, {total() / 1e9:.2f} GB")
     return df
@@ -469,6 +473,7 @@ def _trim_to_budget(df: pd.DataFrame, out_dir: Path, max_bytes: int) -> pd.DataF
 def _cap_musan_categories(df: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
     """Keep at most ~MUSAN_TARGET_PER_CATEGORY musan windows per category."""
     audio_root = out_dir / "audio"
+    rel = _rel_map(df)
     for category in ("musan_music", "musan_speech"):
         group = df[df["category"] == category]
         if len(group) <= MUSAN_TARGET_PER_CATEGORY:
@@ -476,8 +481,7 @@ def _cap_musan_categories(df: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
         keep = group.nlargest(MUSAN_TARGET_PER_CATEGORY, "rms")["window_id"]
         drop = group[~group["window_id"].isin(keep)]
         for window_id in drop["window_id"]:
-            row = df.set_index("window_id").loc[window_id]
-            (audio_root / _flac_rel(row)).unlink(missing_ok=True)
+            (audio_root / rel[window_id]).unlink(missing_ok=True)
         df = df[~df["window_id"].isin(drop["window_id"])]
         print(f"MUSAN cap: kept {len(keep)} of {len(group)} {category} windows")
     return df

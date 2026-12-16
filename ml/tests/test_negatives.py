@@ -184,3 +184,57 @@ def test_process_musan_streaming(tmp_path: Path):
     # Resume: nothing reprocessed.
     n2 = negatives.process_musan(tar_path, out_dir, seed=42)
     assert n2 == 0
+
+
+def _flac(path: Path) -> None:
+    sf.write(
+        str(path),
+        np.zeros(int(negatives.WINDOW_S * negatives.SAMPLE_RATE), dtype=np.float32),
+        negatives.SAMPLE_RATE,
+        format="FLAC",
+        subtype="PCM_16",
+    )
+
+
+def test_cap_musan_categories_deletes_flacs(tmp_path: Path):
+    audio = tmp_path / "audio" / "musan" / "music"
+    audio.mkdir(parents=True)
+    rows = []
+    for i in range(negatives.MUSAN_TARGET_PER_CATEGORY + 5):
+        wid = f"musan_music_ab12_{i:03d}_track"
+        _flac(audio / f"{wid}.flac")
+        rows.append(
+            {
+                "window_id": wid,
+                "category": "musan_music",
+                "source": "musan",
+                "split": "train",
+                "rms": float(i),
+            }
+        )
+    df = pd.DataFrame(rows)
+    out = negatives._cap_musan_categories(df, tmp_path)
+    assert len(out) == negatives.MUSAN_TARGET_PER_CATEGORY
+    assert len(list(audio.glob("*.flac"))) == negatives.MUSAN_TARGET_PER_CATEGORY
+
+
+def test_trim_to_budget_deletes_flacs(tmp_path: Path):
+    audio = tmp_path / "audio" / "esc50"
+    audio.mkdir(parents=True)
+    rows = []
+    for i in range(10):
+        wid = f"esc50_{i:03d}"
+        _flac(audio / f"{wid}.flac")
+        rows.append(
+            {
+                "window_id": wid,
+                "category": "rain",
+                "source": "esc50",
+                "split": "train",
+                "rms": float(i),
+            }
+        )
+    df = pd.DataFrame(rows)
+    out = negatives._trim_to_budget(df, tmp_path, max_bytes=1)
+    assert len(out) == 0
+    assert list(audio.glob("*.flac")) == []
