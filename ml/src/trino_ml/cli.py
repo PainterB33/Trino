@@ -8,7 +8,7 @@ from trino_ml import doctor as doctor_mod
 from trino_ml import paths
 from trino_ml.config import build_labels, load_configs
 from trino_ml.data import audit as audit_mod
-from trino_ml.data import birdset, field, manifest, negatives, splits, windows
+from trino_ml.data import birdset, field, lock, manifest, negatives, splits, windows
 from trino_ml.settings import Settings
 
 app = typer.Typer(help="Trino ML pipeline: data, training and export commands.")
@@ -138,6 +138,30 @@ def field_cmd(
         smoke=smoke,
         force=force,
     )
+
+
+@data_app.command("lock")
+def lock_cmd() -> None:
+    """Seal trino-data: write dataset_lock.json (counts, sizes, manifest
+    hashes, repo commit sha) and upload it to the repo root."""
+    settings = Settings()
+    lock.run_lock(settings, paths.compact_dir())
+
+
+@data_app.command("pull")
+def pull_cmd() -> None:
+    """Download trino-data to /content/data and verify it against the lock."""
+    settings = Settings()
+    report = lock.run_pull(settings, paths.data_dir())
+    raise typer.Exit(code=0 if report["ok"] else 1)
+
+
+@data_app.command("status")
+def status_cmd() -> None:
+    """Compare the remote trino-data tree against dataset_lock.json."""
+    settings = Settings()
+    report = lock.run_status(settings)
+    raise typer.Exit(code=0 if report["ok"] else 1)
 
 
 @app.command("audit-splits")
