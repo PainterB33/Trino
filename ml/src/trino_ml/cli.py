@@ -230,28 +230,65 @@ def train_cmd(
     runs_dir: str | None = typer.Option(None, "--runs-dir"),
     force: bool = typer.Option(False, "--force", help="Retrain even if metrics.json exists."),
     smoke: bool = typer.Option(False, "--smoke", help="Tiny run to check the pipeline."),
+    max_minutes: float | None = typer.Option(
+        None, "--max-minutes", help="Save and exit cleanly after this many minutes."
+    ),
+    num_workers: int = typer.Option(4, "--num-workers", help="DataLoader workers."),
 ) -> None:
     """Train a model and publish runs/{run_id}/ to trino-runs (R5)."""
-    if model != "baseline":
-        typer.echo(f"[FAIL] --model {model!r} is not implemented yet (T1.5 adds cnn/effnet)")
-        raise typer.Exit(code=1)
-    from trino_ml.train import baseline as baseline_mod
-
     settings = Settings()
     configs = load_configs()
-    summary = baseline_mod.run_baseline(
+    runs_root = Path(runs_dir) if runs_dir else paths.runs_dir()
+
+    if model == "baseline":
+        from trino_ml.train import baseline as baseline_mod
+
+        summary = baseline_mod.run_baseline(
+            settings,
+            configs,
+            paths.data_dir(),
+            runs_root,
+            run_id,
+            force=force,
+            smoke=smoke,
+        )
+        if summary.get("skipped"):
+            raise typer.Exit(code=0)
+        typer.echo(
+            f"train done: run_id={summary['run_id']} best_C={summary['best_C']} "
+            f"top1={summary['top1']:.4f} top3={summary['top3']:.4f} "
+            f"f1={summary['f1_macro']:.4f}"
+        )
+        return
+
+    if model not in ("cnn", "effnet"):
+        typer.echo(f"[FAIL] --model {model!r} is not implemented (baseline | cnn | effnet)")
+        raise typer.Exit(code=1)
+
+    from trino_ml.train import trainer
+
+    summary = trainer.run_training(
         settings,
         configs,
         paths.data_dir(),
-        Path(runs_dir) if runs_dir else paths.runs_dir(),
+        runs_root,
         run_id,
-        force=force,
+        model,
+        max_minutes=max_minutes,
         smoke=smoke,
+        force=force,
+        num_workers=num_workers,
     )
     if summary.get("skipped"):
         raise typer.Exit(code=0)
+    if summary.get("stopped") == "max_minutes":
+        typer.echo(
+            f"train paused: run_id={run_id} hit --max-minutes; "
+            "re-run the same command to resume from last.pt"
+        )
+        return
     typer.echo(
-        f"train done: run_id={summary['run_id']} best_C={summary['best_C']} "
+        f"train done: run_id={summary['run_id']} "
         f"top1={summary['top1']:.4f} top3={summary['top3']:.4f} "
         f"f1={summary['f1_macro']:.4f}"
     )

@@ -111,7 +111,7 @@ def extract_features(
     return np.concatenate(feats), np.concatenate(labels)
 
 
-def _git_commit(repo_root: Path) -> str:
+def git_commit(repo_root: Path) -> str:
     try:
         return subprocess.run(
             ["git", "rev-parse", "HEAD"],
@@ -124,7 +124,7 @@ def _git_commit(repo_root: Path) -> str:
         return "unknown"
 
 
-def _env_txt() -> str:
+def env_txt() -> str:
     try:
         return subprocess.run(
             [sys.executable, "-m", "pip", "freeze"],
@@ -136,7 +136,7 @@ def _env_txt() -> str:
         return "pip freeze failed"
 
 
-def _ensure_data(settings: Settings, data_dir: Path) -> None:
+def ensure_data(settings: Settings, data_dir: Path) -> None:
     if (data_dir / "birds" / "windows.parquet").exists():
         return
     from trino_ml.data import lock
@@ -164,7 +164,7 @@ def run_baseline(
     labels = build_labels(configs.species)
     max_windows = SMOKE_WINDOWS if smoke else None
 
-    _ensure_data(settings, data_dir)
+    ensure_data(settings, data_dir)
     print("checking trino-runs for an existing run ...", flush=True)
 
     repo_id = settings.hf_runs_repo
@@ -278,9 +278,9 @@ def run_baseline(
         ),
         encoding="utf-8",
     )
-    (run_dir / "env.txt").write_text(_env_txt(), encoding="utf-8")
+    (run_dir / "env.txt").write_text(env_txt(), encoding="utf-8")
     (run_dir / "git_commit.txt").write_text(
-        _git_commit(Path(__file__).resolve().parents[4]) + "\n", encoding="utf-8"
+        git_commit(Path(__file__).resolve().parents[4]) + "\n", encoding="utf-8"
     )
     metrics_payload = {
         "model": "baseline",
