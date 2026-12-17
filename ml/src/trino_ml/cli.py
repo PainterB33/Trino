@@ -163,6 +163,66 @@ def status_cmd() -> None:
     raise typer.Exit(code=0 if report["ok"] else 1)
 
 
+@data_app.command("check-loader")
+def check_loader_cmd(
+    data_dir: str | None = None,
+    batches: int = 2,
+    batch_size: int = 8,
+    split: str = "train",
+) -> None:
+    """Load batches from the compact dataset and print shapes, classes and
+    value ranges. Sanity check before training (T1.3)."""
+    import torch
+    from torch.utils.data import DataLoader
+
+    from trino_ml.data.dataset import BalancedEpochSampler, WindowDataset
+
+    configs = load_configs()
+    root = Path(data_dir) if data_dir else paths.data_dir()
+    dataset = WindowDataset(
+        root,
+        labels=build_labels(configs.species),
+        split=split,
+        purpose="train",
+        include_negatives=configs.train.dataset.include_negatives,
+        synthetic_prob=configs.train.dataset.synthetic_prob,
+        seed=configs.audio.seed,
+        sample_rate=configs.audio.sample_rate,
+        window_samples=configs.audio.window_samples,
+    )
+    typer.echo(
+        f"check-loader: {len(dataset)} windows, {dataset.n_classes} classes "
+        f"(split={split}, data_dir={root})"
+    )
+    for label, count in dataset.class_counts().items():
+        typer.echo(f"  {label}: {count}")
+
+    sampler = BalancedEpochSampler(
+        dataset,
+        samples_per_epoch=configs.train.dataset.samples_per_epoch,
+        max_per_recording=configs.train.dataset.max_windows_per_recording,
+        seed=configs.audio.seed,
+        synthetic_prob=configs.train.dataset.synthetic_prob,
+    )
+    loader = DataLoader(
+        dataset,
+        batch_size=batch_size,
+        sampler=sampler,
+        num_workers=0,
+    )
+    for i, (waveform, targets) in enumerate(loader):
+        if i >= batches:
+            break
+        typer.echo(
+            f"batch {i}: waveform {tuple(waveform.shape)} {waveform.dtype} "
+            f"min={waveform.min().item():.4f} max={waveform.max().item():.4f} "
+            f"targets={targets.tolist()}"
+        )
+        if not torch.isfinite(waveform).all():
+            typer.echo("[FAIL] batch contains non-finite values")
+            raise typer.Exit(code=1)
+
+
 @app.command("spike-export")
 def spike_export_cmd(out: str | None = None) -> None:
     """Export spike_model.onnx, spike_input.wav and spike_expected.json."""

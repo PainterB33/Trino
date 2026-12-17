@@ -1,0 +1,17 @@
+# Training-time dataset and augmentation settings (reference R5).
+# Experiment configs (exp_NN_*.yaml, T1.6) override single keys on top of
+# this file; audio.yaml stays frozen from T1.6 on.
+dataset:
+  samples_per_epoch: null        # null -> number of windows in the split
+  max_windows_per_recording: 4   # cap of windows per recording per epoch
+  synthetic_prob: 0.1            # fraction of no_bird draws that are synthetic
+  include_negatives: true
+
+augment:
+  time_shift: true      # random circular shift (+-2 s)
+  gain: true            # random gain +-6 dB
+  additive_noise: true  # ESC-50 train windows at SNR 10-30 dB
+  lowpass: true         # random low-pass, cutoff 6-16 kHz (all classes, R4)
+  eq_tilt: true         # random spectral tilt
+  speaker: true         # 200 Hz-8 kHz band + short synthetic reverb
+  spec_augment: true    # applied on the log-mel after the front-end

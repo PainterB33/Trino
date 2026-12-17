@@ -107,10 +107,33 @@ class SourcesConfig(BaseModel):
     musan: SourceConfig
 
 
+class DatasetConfig(BaseModel):
+    samples_per_epoch: int | None = Field(default=None, gt=0)
+    max_windows_per_recording: int = Field(gt=0)
+    synthetic_prob: float = Field(ge=0, le=1)
+    include_negatives: bool
+
+
+class AugmentConfig(BaseModel):
+    time_shift: bool
+    gain: bool
+    additive_noise: bool
+    lowpass: bool
+    eq_tilt: bool
+    speaker: bool
+    spec_augment: bool
+
+
+class TrainConfig(BaseModel):
+    dataset: DatasetConfig
+    augment: AugmentConfig
+
+
 class Configs(BaseModel):
     audio: AudioConfig
     species: SpeciesConfig
     sources: SourcesConfig
+    train: TrainConfig
 
 
 def _load_yaml(path: Path) -> dict[str, Any]:
@@ -127,6 +150,7 @@ def load_configs(config_dir: Path | None = None) -> Configs:
         audio=AudioConfig.model_validate(_load_yaml(directory / "audio.yaml")),
         species=SpeciesConfig.model_validate(_load_yaml(directory / "species.yaml")),
         sources=SourcesConfig.model_validate(_load_yaml(directory / "sources.yaml")),
+        train=TrainConfig.model_validate(_load_yaml(directory / "train.yaml")),
     )
 
 
