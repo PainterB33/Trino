@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "repo": "PainterB33/trino-data",
+  "repo_commit": "3dd90e10f0dd2b3e95860cfde0836e4f1bfec14e",
+  "created_utc": "2026-12-16T23:55:34+00:00",
+  "birdset_revision": "806ed2cda4ddcbe6efa194ccafff930aa0e557ce",
+  "total_bytes": 2803643661,
+  "folders": {
+    "birds": {
+      "files": 13334,
+      "bytes": 2272310347,
+      "rows": 13333
+    },
+    "negatives": {
+      "files": 1770,
+      "bytes": 288182921,
+      "rows": 1768
+    },
+    "field": {
+      "files": 1617,
+      "bytes": 240635753,
+      "rows": 1615
+    },
+    "manifests": {
+      "files": 4,
+      "bytes": 2512136
+    }
+  },
+  "manifests_sha256": {
+    "manifests/manifest_raw.parquet": "4cf8e2f12b2944bf24b8b87e19b306078ad5b130db966b99e1f9587b9d1e047d",
+    "manifests/splits.csv": "5f44dd18c5a11ab7eb52f33e872db84d2fec8f6b0dab7c7a778b51c99ab14256",
+    "manifests/species_counts.csv": "1c1e263b240dc7b26d6925a2ce3f419e99541b43fe6d50d861898a172f95a98f",
+    "manifests/field_support.csv": "9137b730e58907af473d135f98666c186f987f657d5dbf639e5fe0c1ec8af9a1"
+  }
+}
