@@ -15,6 +15,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import shutil
 import time
 from pathlib import Path
 
@@ -205,8 +206,10 @@ def _evaluate(
             if max_batches is not None and i >= max_batches:
                 break
             waveform = waveform.to(device)
+            # The front-end stays in fp32: spectral power exceeds fp16 range
+            # and would produce inf -> NaN. Only the head runs under AMP.
+            mel = model.frontend(waveform)
             with torch.autocast(device_type=device.type, enabled=device.type == "cuda"):
-                mel = model.frontend(waveform)
                 logits = model.forward_mel(mel)
             probs = torch.softmax(logits.float(), dim=1).cpu().numpy()
             probs_all.append(probs)
@@ -267,6 +270,9 @@ def run_training(
     if metrics_done and not force:
         print(f"runs/{run_id}/metrics.json already exists; skipping (use --force to redo)")
         return {"run_id": run_id, "skipped": True}
+    if force and run_dir.exists():
+        shutil.rmtree(run_dir)
+        run_dir.mkdir(parents=True, exist_ok=True)
 
     # --- resume from last.pt (local copy first, then trino-runs) ---
     ckpt_path = run_dir / "last.pt"
@@ -299,6 +305,19 @@ def run_training(
             best_f1 = float(ckpt.get("best_f1", -1.0))
             best_metrics = ckpt.get("best_metrics")
             history = list(ckpt.get("history", []))
+            finite = all(
+                torch.isfinite(t).all().item()
+                for t in ckpt["model_state"].values()
+                if t.is_floating_point()
+            )
+            if not finite:
+                print(
+                    f"warning: runs/{run_id}/last.pt has non-finite weights; "
+                    "discarding it and training from scratch",
+                    flush=True,
+                )
+                ckpt = None
+                start_epoch, best_f1, best_metrics, history = 0, -1.0, None, []
             print(
                 f"resuming {run_id} from epoch {start_epoch} (best_f1={best_f1:.4f})",
                 flush=True,
@@ -397,12 +416,20 @@ def run_training(
                 sample_rate=audio_cfg.sample_rate,
             )
             optimizer.zero_grad(set_to_none=True)
+            # Front-end + SpecAugment in fp32 (spectral power overflows
+            # fp16); only forward_mel runs under AMP.
+            mel = model.frontend(waveform)
+            if configs.train.augment.spec_augment:
+                mel = spec_augment(mel, aug_gen)
             with torch.autocast(device_type=device.type, enabled=device.type == "cuda"):
-                mel = model.frontend(waveform)
-                if configs.train.augment.spec_augment:
-                    mel = spec_augment(mel, aug_gen)
                 logits = model.forward_mel(mel)
                 loss = loss_fn(logits, targets)
+            if not torch.isfinite(loss):
+                print(
+                    f"warning: non-finite loss at epoch {epoch} step {step}; skipping batch",
+                    flush=True,
+                )
+                continue
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
             nn.utils.clip_grad_norm_(model.parameters(), GRAD_CLIP)
@@ -419,8 +446,20 @@ def run_training(
                 stopped_reason = "max_minutes"
                 break
         train_loss = total_loss / max(1, seen)
+        if seen == 0 or not math.isfinite(train_loss):
+            raise RuntimeError(
+                f"epoch {epoch}: every batch produced a non-finite loss; "
+                "aborting before saving a poisoned checkpoint. This usually "
+                "means numerical overflow (e.g. fp16 in the front-end) or "
+                "corrupt input data."
+            )
 
         probs, y_val = _evaluate(model, val_loader, device, val_cap)
+        if not np.isfinite(probs).all():
+            raise RuntimeError(
+                f"epoch {epoch}: validation produced non-finite "
+                "probabilities; aborting before saving a poisoned checkpoint."
+            )
         metrics = classification_metrics(y_val, probs)
         epoch_seconds = time.time() - epoch_t0
         writer.writerow(

@@ -221,3 +221,81 @@ def test_run_training_resumes_from_last_pt(env) -> None:
     lines = (run_dir / "log.csv").read_text().strip().splitlines()
     # header + 3 epochs total across both calls (no duplicated rows)
     assert len(lines) == 1 + 3
+
+
+def test_run_training_discards_nan_checkpoint(env, capsys) -> None:
+    configs, settings, data_dir, runs_root = env
+    run_id = "cnn-nan"
+    run_dir = runs_root / run_id
+
+    stopped = run_training(
+        settings,
+        configs,
+        data_dir,
+        runs_root,
+        run_id,
+        "cnn",
+        max_epochs=3,
+        patience=10,
+        max_minutes=0.0,
+        pretrained=False,
+        device=torch.device("cpu"),
+        num_workers=0,
+    )
+    assert stopped["stopped"] == "max_minutes"
+
+    ckpt_path = run_dir / "last.pt"
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    for tensor in ckpt["model_state"].values():
+        if tensor.is_floating_point():
+            tensor.fill_(float("nan"))
+            break
+    torch.save(ckpt, ckpt_path)
+
+    done = run_training(
+        settings,
+        configs,
+        data_dir,
+        runs_root,
+        run_id,
+        "cnn",
+        max_epochs=2,
+        patience=10,
+        pretrained=False,
+        device=torch.device("cpu"),
+        num_workers=0,
+    )
+    assert "non-finite weights" in capsys.readouterr().out
+    assert done["skipped"] is False
+    metrics = json.loads((run_dir / "metrics.json").read_text())
+    # NaN checkpoint discarded: all 2 epochs ran from scratch, not resumed
+    assert metrics["epochs_done"] == 2
+    lines = (run_dir / "log.csv").read_text().strip().splitlines()
+    assert len(lines) == 1 + 1 + 2
+
+
+def test_run_training_aborts_on_nonfinite_loss(env, monkeypatch) -> None:
+    configs, settings, data_dir, runs_root = env
+    run_id = "cnn-nanloss"
+
+    class _NanLoss(torch.nn.Module):
+        def forward(self, logits, targets):
+            return torch.full((), float("nan"), device=logits.device)
+
+    monkeypatch.setattr(torch.nn, "CrossEntropyLoss", lambda **kw: _NanLoss())
+    with pytest.raises(RuntimeError, match="non-finite loss"):
+        run_training(
+            settings,
+            configs,
+            data_dir,
+            runs_root,
+            run_id,
+            "cnn",
+            smoke=True,
+            pretrained=False,
+            device=torch.device("cpu"),
+            num_workers=0,
+        )
+    # aborted before any checkpoint was written
+    assert not (runs_root / run_id / "last.pt").exists()
+    assert not (runs_root / run_id / "metrics.json").exists()

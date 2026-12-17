@@ -233,7 +233,7 @@ def train_cmd(
     max_minutes: float | None = typer.Option(
         None, "--max-minutes", help="Save and exit cleanly after this many minutes."
     ),
-    num_workers: int = typer.Option(4, "--num-workers", help="DataLoader workers."),
+    num_workers: int = typer.Option(2, "--num-workers", help="DataLoader workers."),
 ) -> None:
     """Train a model and publish runs/{run_id}/ to trino-runs (R5)."""
     settings = Settings()
