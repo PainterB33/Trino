@@ -1,0 +1,109 @@
+# Album species selection (RN-01).
+# N = 61 confirmed at T0.5: yebela1 was dropped because 184 of its 195
+# BirdSet NES recordings have no author in the metadata (Thomas's decision,
+# see docs/DATA_CARD.md and docs/decisions/birdset-loading.md).
+min_recordings: 80
+expansion_min_recordings: 40
+
+# Merges decided at T0.6. Empty until then.
+# Each entry: {keep: <code that stays>, drop: [<codes absorbed>]}
+merge: []
+
+album_codes:
+  - houwre
+  - melwar1
+  - rucspa1
+  - grekis
+  - roahaw
+  - banana
+  - trokin
+  - compau
+  - ducfly
+  - obnthr1
+  - whtdov
+  - bobfly1
+  - socfly1
+  - squcuc1
+  - oliwoo1
+  - azaspi1
+  - wewpew
+  - grtgra
+  - butsal1
+  - littin1
+  - laufal1
+  - sltred
+  - trsowl
+  - acowoo
+  - clcrob
+  - andsol1
+  - linwoo1
+  - grnjay
+  - ruboro1
+  - rcatan1
+  - gycwor1
+  - ccbfin
+  - tenwar
+  - bugtan
+  - rucwar1
+  - rinkin1
+  - yelwar
+  - rumfly1
+  - cotfly1
+  - sibtan2
+  - whiwre1
+  - compot1
+  - yehcar1
+  - strsal1
+  - goftyr1
+  - yetvir
+  - rucwar
+  - rtlhum
+  - yebori1
+  - gryhaw2
+  - rawwre1
+  - rubwre1
+  - melbla1
+  - plawre1
+  - orcpar
+  - whfpar1
+  - blhsal1
+  - sthwoo1
+  - colcha1
+  - rotbec
+  - yefgra1
+
+# Expansion (guide Annex A): only with spare time and Thomas's approval.
+expansion_codes:
+  - brnjay
+  - mastit1
+  - monoro1
+  - blcjay1
+  - kebtou1
+  - andeme1
+  - lotman1
+  - orfpar
+  - yeteup1
+  - brwpar1
+  - rebpig1
+  - scrtan1
+  - bucmot2
+  - rehbar1
+  - higmot1
+  - blctan1
+
+# Outside the album.
+# yebela1: excluded at T0.5 by Thomas's decision — 184 of its 195 BirdSet NES
+# recordings have no author in the metadata (11 remain, below min_recordings).
+out_of_album_codes:
+  - yebela1
+  - hofwoo1
+  - flrtan1
+  - grhcha1
+  - wegspa1
+  - whcpar
+  - yeceup1
+  - pregrs2
+  - runwre1
+  - buvhum1
+  - crfpar
+  - stvhum2

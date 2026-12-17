@@ -1,0 +1,193 @@
+from pathlib import Path
+
+import pandas as pd
+import typer
+
+from trino_ml import doctor as doctor_mod
+from trino_ml import paths
+from trino_ml.config import build_labels, load_configs
+from trino_ml.data import audit as audit_mod
+from trino_ml.data import birdset, field, lock, manifest, negatives, splits, windows
+from trino_ml.settings import Settings
+
+app = typer.Typer(help="Trino ML pipeline: data, training and export commands.")
+data_app = typer.Typer(help="Data preparation commands (run in Colab).")
+app.add_typer(data_app, name="data")
+
+
+@app.callback()
+def main() -> None:
+    """Trino ML pipeline entry point."""
+    # Under `!trino-ml ...` in Colab stdout is a pipe (block-buffered);
+    # line buffering keeps progress prints visible while jobs run.
+    import contextlib
+    import sys
+
+    for stream in (sys.stdout, sys.stderr):
+        with contextlib.suppress(Exception):
+            stream.reconfigure(line_buffering=True)
+
+
+@app.command()
+def labels() -> None:
+    """Print the model labels and N (never hardcoded)."""
+    species = load_configs().species
+    model_labels = build_labels(species)
+    for label in model_labels:
+        typer.echo(label)
+    typer.echo(f"N = {len(model_labels) - 1} species + {model_labels[-1]}")
+
+
+@app.command()
+def doctor() -> None:
+    """Diagnose the environment: Python, torch/GPU, disk, HF_TOKEN and repos."""
+    raise typer.Exit(code=doctor_mod.main())
+
+
+@data_app.command("fetch-birdset")
+def fetch_birdset_cmd(smoke: bool = False) -> None:
+    """Download the BirdSet NES configuration to /content/raw/birdset."""
+    configs = load_configs()
+    dest = birdset.fetch_birdset(
+        paths.raw_dir(), configs.sources.birdset.revision or "", smoke=smoke
+    )
+    size_gb = birdset.dir_size_gb(dest)
+    mode = "smoke" if smoke else "full"
+    typer.echo(f"fetch-birdset ({mode}): {dest} — {size_gb:.2f} GB")
+
+
+@data_app.command("manifest")
+def manifest_cmd(force: bool = False) -> None:
+    """Build manifest_raw.parquet and species_counts.csv and upload to trino-data."""
+    settings = Settings()
+    species = load_configs().species
+    manifest.run_manifest(settings, paths.raw_dir(), species.min_recordings, force=force)
+
+
+@data_app.command("splits")
+def splits_cmd(force: bool = False) -> None:
+    """Build splits.csv (leakage-free, seed 42), update species_counts.csv,
+    upload both to trino-data/manifests/ and run the audit."""
+    settings = Settings()
+    configs = load_configs()
+    try:
+        splits.run_splits(settings, configs.species, paths.raw_dir() / "manifests", force=force)
+    except splits.SpeciesMismatchError as exc:
+        typer.echo(f"[FAIL] {exc}")
+        raise typer.Exit(code=1) from exc
+
+
+@data_app.command("windows")
+def windows_cmd(
+    kind: str = "birds",
+    smoke: bool = False,
+    max_gb: float = 2.4,
+    force: bool = False,
+) -> None:
+    """Cut 5 s windows (birds: FLAC under trino-data/birds/)."""
+    if kind != "birds":
+        typer.echo(f"[FAIL] kind={kind!r} is not implemented yet (only 'birds')")
+        raise typer.Exit(code=1)
+    settings = Settings()
+    species = load_configs().species
+    windows.run_windows_birds(
+        settings,
+        species,
+        paths.raw_dir(),
+        paths.compact_dir(),
+        max_gb=max_gb,
+        smoke=smoke,
+        force=force,
+    )
+
+
+@data_app.command("negatives")
+def negatives_cmd(
+    smoke: bool = False,
+    max_gb: float = 0.3,
+    force: bool = False,
+    list_only: bool = typer.Option(False, "--list", help="Dry-run: show sources and sizes."),
+) -> None:
+    """Build no_bird windows (ESC-50 + MUSAN) under trino-data/negatives/."""
+    settings = Settings()
+    negatives.run_negatives(
+        settings,
+        paths.raw_dir(),
+        paths.compact_dir(),
+        max_gb=max_gb,
+        smoke=smoke,
+        force=force,
+        list_only=list_only,
+    )
+
+
+@data_app.command("field")
+def field_cmd(
+    smoke: bool = False,
+    max_gb: float = 0.3,
+    force: bool = False,
+) -> None:
+    """Build field soundscape segments (BirdSet test_5s) under trino-data/field/."""
+    settings = Settings()
+    field.run_field(
+        settings,
+        paths.raw_dir(),
+        paths.compact_dir(),
+        max_gb=max_gb,
+        smoke=smoke,
+        force=force,
+    )
+
+
+@data_app.command("lock")
+def lock_cmd() -> None:
+    """Seal trino-data: write dataset_lock.json (counts, sizes, manifest
+    hashes, repo commit sha) and upload it to the repo root."""
+    settings = Settings()
+    lock.run_lock(settings, paths.compact_dir())
+
+
+@data_app.command("pull")
+def pull_cmd() -> None:
+    """Download trino-data to /content/data and verify it against the lock."""
+    settings = Settings()
+    report = lock.run_pull(settings, paths.data_dir())
+    raise typer.Exit(code=0 if report["ok"] else 1)
+
+
+@data_app.command("status")
+def status_cmd() -> None:
+    """Compare the remote trino-data tree against dataset_lock.json."""
+    settings = Settings()
+    report = lock.run_status(settings)
+    raise typer.Exit(code=0 if report["ok"] else 1)
+
+
+@app.command("audit-splits")
+def audit_splits_cmd(
+    splits_path: str | None = None,
+    audio_dir: str | None = None,
+) -> None:
+    """Audit splits.csv for leakage. Defaults to the copy in trino-data."""
+    from huggingface_hub import hf_hub_download
+
+    if splits_path is None:
+        settings = Settings()
+        if not settings.hf_data_repo:
+            typer.echo("[FAIL] HF_DATA_REPO is not defined; pass a local splits.csv")
+            raise typer.Exit(code=1)
+        local = hf_hub_download(
+            repo_id=settings.hf_data_repo,
+            filename="manifests/splits.csv",
+            repo_type="dataset",
+            token=settings.hf_token,
+        )
+        splits_path = local
+    df = pd.read_csv(splits_path)
+    report = audit_mod.audit_splits(df, audio_dir=Path(audio_dir) if audio_dir else None)
+    audit_mod.print_report(report)
+    raise typer.Exit(code=0 if report["ok"] else 1)
+
+
+if __name__ == "__main__":
+    app()

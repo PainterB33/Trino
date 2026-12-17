@@ -1,0 +1,22 @@
+# Data sources (reference R4). Exact revisions are pinned at T0.5 (BirdSet)
+# and T0.9 (ESC-50 and MUSAN); they stay null until then.
+birdset:
+  repo: DBD-research-group/BirdSet   # Hugging Face, dataset
+  repo_type: dataset
+  config: NES
+  revision: "806ed2cda4ddcbe6efa194ccafff930aa0e557ce"  # head of the data branch, pinned at T0.5
+
+esc50:
+  repo: karolpiczak/ESC-50           # GitHub
+  host: github
+  revision: "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6"  # master HEAD, pinned at T0.9
+
+musan:
+  hf_mirror: FluidInference/musan    # Hugging Face mirror; verified at T0.9:
+                                     # it has NO audio under music/ or speech/
+                                     # (only LICENSE/ANNOTATIONS), so plan B applies.
+  hf_mirror_type: dataset
+  openslr_url: https://www.openslr.org/resources/17/musan.tar.gz  # SLR17, plan B
+  folders: [music, speech]           # noise/ is never extracted
+  revision: null                     # OpenSLR publishes no VCS revision; the
+                                     # archive is pinned by URL (T0.9)
