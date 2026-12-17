@@ -2,14 +2,11 @@
 
 import os
 
-try:
-    import hf_transfer  # noqa: F401
-except ImportError:
-    pass
-else:
-    # ~18k small files make the standard downloader slow; hf_transfer is the
-    # Rust client. huggingface_hub reads this constant at import time, so it
-    # must be set before any submodule imports the hub.
-    os.environ.setdefault("HF_HUB_ENABLE_HF_TRANSFER", "1")
+# ~18k small files make the standard downloader slow. huggingface_hub 1.x
+# serves them through the Xet backend (hf_xet ships as a hub dependency);
+# HF_XET_HIGH_PERFORMANCE enables its high-performance mode. The env var is
+# read when the hub client is created, so setting it at package import is
+# early enough for every CLI entry point.
+os.environ.setdefault("HF_XET_HIGH_PERFORMANCE", "1")
 
 __version__ = "0.1.0"

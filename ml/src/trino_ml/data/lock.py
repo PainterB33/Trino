@@ -209,7 +209,7 @@ def run_pull(settings: Settings, data_dir: Path) -> dict:
     if not repo:
         raise ValueError("HF_DATA_REPO is not defined")
     data_dir.mkdir(parents=True, exist_ok=True)
-    mode = "hf_transfer" if os.environ.get("HF_HUB_ENABLE_HF_TRANSFER") == "1" else "standard"
+    mode = "xet" if os.environ.get("HF_XET_HIGH_PERFORMANCE") == "1" else "standard"
     print(f"Downloading {repo} -> {data_dir} ({mode} downloader) ...")
     snapshot_download(
         repo_id=repo,
