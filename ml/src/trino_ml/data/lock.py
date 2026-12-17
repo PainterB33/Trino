@@ -13,6 +13,7 @@ snapshot_download (resumable) and verifies it against dataset_lock.json.
 
 import hashlib
 import json
+import os
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -208,12 +209,16 @@ def run_pull(settings: Settings, data_dir: Path) -> dict:
     if not repo:
         raise ValueError("HF_DATA_REPO is not defined")
     data_dir.mkdir(parents=True, exist_ok=True)
-    print(f"Downloading {repo} -> {data_dir} ...")
+    mode = "hf_transfer" if os.environ.get("HF_HUB_ENABLE_HF_TRANSFER") == "1" else "standard"
+    print(f"Downloading {repo} -> {data_dir} ({mode} downloader) ...")
     snapshot_download(
         repo_id=repo,
         repo_type="dataset",
         local_dir=str(data_dir),
         token=settings.hf_token,
+        # 16 concurrent files stays under the Hub resolver quota
+        # (~5k requests / 5 min on the free tier); higher risks HTTP 429s.
+        max_workers=16,
     )
     lock_path = data_dir / LOCK_FILENAME
     if not lock_path.exists():

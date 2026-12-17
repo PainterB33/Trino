@@ -15,6 +15,7 @@ scikit-learn==1.6.1
 joblib==1.6.0
 threadpoolctl==3.8.0
 huggingface-hub==1.33.0
+hf_transfer==0.1.9
 pydantic==2.14.4
 pyyaml==6.0.5
 python-dotenv==1.2.4

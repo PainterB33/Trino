@@ -2,7 +2,6 @@ from pathlib import Path
 
 import pandas as pd
 import typer
-from huggingface_hub import hf_hub_download
 
 from trino_ml import doctor as doctor_mod
 from trino_ml import paths
@@ -170,6 +169,8 @@ def audit_splits_cmd(
     audio_dir: str | None = None,
 ) -> None:
     """Audit splits.csv for leakage. Defaults to the copy in trino-data."""
+    from huggingface_hub import hf_hub_download
+
     if splits_path is None:
         settings = Settings()
         if not settings.hf_data_repo:
