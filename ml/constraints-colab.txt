@@ -22,5 +22,5 @@ python-dotenv==1.2.4
 typing-inspection==0.4.5
 typer==0.29.3
 click==8.5.1
-rich==13.9.4
+rich==15.0.0
 soundfile==0.14.0
