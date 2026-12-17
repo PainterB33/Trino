@@ -223,6 +223,40 @@ def check_loader_cmd(
             raise typer.Exit(code=1)
 
 
+@app.command("train")
+def train_cmd(
+    model: str = typer.Option(..., "--model", help="baseline | cnn | effnet"),
+    run_id: str = typer.Option(..., "--run-id"),
+    runs_dir: str | None = typer.Option(None, "--runs-dir"),
+    force: bool = typer.Option(False, "--force", help="Retrain even if metrics.json exists."),
+    smoke: bool = typer.Option(False, "--smoke", help="Tiny run to check the pipeline."),
+) -> None:
+    """Train a model and publish runs/{run_id}/ to trino-runs (R5)."""
+    if model != "baseline":
+        typer.echo(f"[FAIL] --model {model!r} is not implemented yet (T1.5 adds cnn/effnet)")
+        raise typer.Exit(code=1)
+    from trino_ml.train import baseline as baseline_mod
+
+    settings = Settings()
+    configs = load_configs()
+    summary = baseline_mod.run_baseline(
+        settings,
+        configs,
+        paths.data_dir(),
+        Path(runs_dir) if runs_dir else paths.runs_dir(),
+        run_id,
+        force=force,
+        smoke=smoke,
+    )
+    if summary.get("skipped"):
+        raise typer.Exit(code=0)
+    typer.echo(
+        f"train done: run_id={summary['run_id']} best_C={summary['best_C']} "
+        f"top1={summary['top1']:.4f} top3={summary['top3']:.4f} "
+        f"f1={summary['f1_macro']:.4f}"
+    )
+
+
 @app.command("spike-export")
 def spike_export_cmd(out: str | None = None) -> None:
     """Export spike_model.onnx, spike_input.wav and spike_expected.json."""
