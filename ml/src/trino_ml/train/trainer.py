@@ -535,6 +535,7 @@ def run_training(
                 labels=labels,
             )
             uploads.append("best.pt")
+        log_fh.flush()
         if repo_id:
             _upload_or_warn(
                 settings,
@@ -542,7 +543,6 @@ def run_training(
                 [(run_dir / name, f"runs/{run_id}/{name}") for name in uploads],
                 f"train: {model_kind} {run_id} epoch {epoch}",
             )
-        log_fh.flush()
 
         if stopped_reason == "max_minutes":
             break
