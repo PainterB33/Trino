@@ -163,6 +163,23 @@ def status_cmd() -> None:
     raise typer.Exit(code=0 if report["ok"] else 1)
 
 
+@app.command("spike-export")
+def spike_export_cmd(out: str | None = None) -> None:
+    """Export spike_model.onnx, spike_input.wav and spike_expected.json."""
+    from trino_ml import spike
+
+    summary = spike.run_spike_export(Path(out) if out else None)
+    typer.echo(
+        f"spike-export: wrote {summary['onnx_path'].name}, "
+        f"{summary['wav_path'].name}, {summary['json_path'].name} "
+        f"to {summary['out_dir']}"
+    )
+    typer.echo(
+        f"  labels={summary['n_labels']} onnx={summary['onnx_bytes'] / 1e6:.1f} MB "
+        f"ort_vs_torch_max_diff={summary['max_diff_ort_vs_torch']:.2e}"
+    )
+
+
 @app.command("audit-splits")
 def audit_splits_cmd(
     splits_path: str | None = None,
