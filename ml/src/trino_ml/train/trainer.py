@@ -218,6 +218,24 @@ def _evaluate(
     return np.concatenate(probs_all), np.concatenate(y_all)
 
 
+def _upload_or_warn(
+    settings: Settings,
+    repo_id: str,
+    files: list[tuple[Path, str]],
+    commit_message: str,
+) -> bool:
+    """Batch-upload run artifacts; a failed upload must not kill training."""
+    try:
+        store.upload_files(files, repo_id, settings.hf_runs_repo_type, settings, commit_message)
+    except Exception as exc:
+        print(
+            f"warning: upload to {repo_id} failed ({exc}); continuing with local checkpoints",
+            flush=True,
+        )
+        return False
+    return True
+
+
 def run_training(
     settings: Settings,
     configs: Configs,
@@ -518,15 +536,12 @@ def run_training(
             )
             uploads.append("best.pt")
         if repo_id:
-            for name in uploads:
-                store.upload_file(
-                    run_dir / name,
-                    repo_id,
-                    f"runs/{run_id}/{name}",
-                    settings.hf_runs_repo_type,
-                    settings,
-                    commit_message=f"train: {model_kind} {run_id} epoch {epoch}",
-                )
+            _upload_or_warn(
+                settings,
+                repo_id,
+                [(run_dir / name, f"runs/{run_id}/{name}") for name in uploads],
+                f"train: {model_kind} {run_id} epoch {epoch}",
+            )
         log_fh.flush()
 
         if stopped_reason == "max_minutes":
@@ -610,16 +625,16 @@ def run_training(
     )
 
     if repo_id:
-        for name in ("config.yaml", "env.txt", "git_commit.txt", "metrics.json"):
-            store.upload_file(
-                run_dir / name,
-                repo_id,
-                f"runs/{run_id}/{name}",
-                settings.hf_runs_repo_type,
-                settings,
-                commit_message=f"train: {model_kind} {run_id} metrics",
-            )
-        print(f"uploaded runs/{run_id}/ to {repo_id}")
+        if _upload_or_warn(
+            settings,
+            repo_id,
+            [
+                (run_dir / name, f"runs/{run_id}/{name}")
+                for name in ("config.yaml", "env.txt", "git_commit.txt", "metrics.json")
+            ],
+            f"train: {model_kind} {run_id} metrics",
+        ):
+            print(f"uploaded runs/{run_id}/ to {repo_id}")
     else:
         print(f"HF_RUNS_REPO not set; results kept in {run_dir}")
 
