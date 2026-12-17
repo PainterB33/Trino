@@ -35,7 +35,7 @@ from trino_ml.train.metrics import classification_metrics
 FEATURE_NAME = "band_stats_v1"
 BAND_STATS = ("mean", "std", "p10", "p50", "p90")
 C_GRID = (0.01, 0.1, 1.0, 10.0)
-MAX_ITER = 500
+MAX_ITER = 1000
 BATCH_SIZE = 128
 SMOKE_WINDOWS = 512
 
@@ -86,12 +86,14 @@ def extract_features(
     batch_size: int = BATCH_SIZE,
     max_windows: int | None = None,
     num_workers: int = 0,
+    tag: str = "features",
 ) -> tuple[np.ndarray, np.ndarray]:
     """Run every window through the frontend once and return (X, y)."""
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers)
     feats: list[np.ndarray] = []
     labels: list[np.ndarray] = []
     seen = 0
+    total = len(dataset)
     with torch.no_grad():
         for waveform, targets in loader:
             if max_windows is not None:
@@ -104,6 +106,8 @@ def extract_features(
             feats.append(band_stats(mel))
             labels.append(targets.numpy())
             seen += len(targets)
+            if seen % 2000 < batch_size:
+                print(f"  {tag}: {seen}/{total} windows", flush=True)
     return np.concatenate(feats), np.concatenate(labels)
 
 
@@ -161,6 +165,7 @@ def run_baseline(
     max_windows = SMOKE_WINDOWS if smoke else None
 
     _ensure_data(settings, data_dir)
+    print("checking trino-runs for an existing run ...", flush=True)
 
     repo_id = settings.hf_runs_repo
     remote_metrics = f"runs/{run_id}/metrics.json"
@@ -179,14 +184,24 @@ def run_baseline(
     frontend = LogMelFrontend(audio).to(device).eval()
     train_ds = _make_dataset(data_dir, configs.species, audio, configs.train, "train", "train")
     val_ds = _make_dataset(data_dir, configs.species, audio, configs.train, "val", "tune")
-    print(f"baseline: {len(train_ds)} train / {len(val_ds)} val windows on {device}")
+    print(f"baseline: {len(train_ds)} train / {len(val_ds)} val windows on {device}", flush=True)
 
     t0 = time.time()
     x_train, y_train = extract_features(
-        train_ds, frontend, device, max_windows=max_windows, num_workers=num_workers
+        train_ds,
+        frontend,
+        device,
+        max_windows=max_windows,
+        num_workers=num_workers,
+        tag="train features",
     )
     x_val, y_val = extract_features(
-        val_ds, frontend, device, max_windows=max_windows, num_workers=num_workers
+        val_ds,
+        frontend,
+        device,
+        max_windows=max_windows,
+        num_workers=num_workers,
+        tag="val features",
     )
     print(f"features: {x_train.shape} train, {x_val.shape} val ({time.time() - t0:.0f}s)")
 
@@ -200,6 +215,7 @@ def run_baseline(
     best = None
     for c in C_GRID:
         t_fit = time.time()
+        print(f"fitting C={c} ...", flush=True)
         clf = LogisticRegression(
             C=c,
             class_weight="balanced",
