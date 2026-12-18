@@ -216,7 +216,8 @@ class WindowDataset(Dataset):
 class BalancedEpochSampler(Sampler[int]):
     """Per-epoch class-balanced sampling (R5).
 
-    Class quotas follow sqrt(1/frequency); within a class, windows are dealt
+    Class quotas follow freq^-balance_power (0.5 = sqrt inverse frequency);
+    within a class, windows are dealt
     per recording with at most `max_per_recording` distinct windows per
     epoch, then sampled to fill the quota. A fraction `synthetic_prob` of
     the no_bird quota is served by the synthetic generators.
@@ -229,12 +230,14 @@ class BalancedEpochSampler(Sampler[int]):
         max_per_recording: int = 4,
         seed: int = 42,
         synthetic_prob: float = 0.0,
+        balance_power: float = 0.5,
     ) -> None:
         self.dataset = dataset
         self.epoch_size = samples_per_epoch or len(dataset)
         self.max_per_recording = max_per_recording
         self.seed = seed
         self.synthetic_prob = synthetic_prob
+        self.balance_power = balance_power
         self.epoch = 0
 
         self.by_class: dict[int, list[int]] = {}
@@ -243,7 +246,7 @@ class BalancedEpochSampler(Sampler[int]):
             self.by_class.setdefault(ref.label_idx, []).append(i)
             self.groups.setdefault(ref.label_idx, {}).setdefault(ref.group, []).append(i)
         freqs = np.array([len(v) for v in self.by_class.values()], dtype=np.float64)
-        weights = freqs**-0.5
+        weights = freqs**-self.balance_power
         self.quotas = {
             cls: max(1, int(round(self.epoch_size * w / weights.sum())))
             for cls, w in zip(self.by_class, weights, strict=True)

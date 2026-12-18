@@ -20,9 +20,17 @@ HEAD_ONLY_EPOCHS = 2
 class EfficientNetBird(nn.Module):
     """waveform [B, samples] -> logits [B, n_classes]."""
 
-    def __init__(self, audio: AudioConfig, n_classes: int, *, pretrained: bool = True) -> None:
+    def __init__(
+        self,
+        audio: AudioConfig,
+        n_classes: int,
+        *,
+        pretrained: bool = True,
+        head_only_epochs: int | None = None,
+    ) -> None:
         super().__init__()
         self.frontend = LogMelFrontend(audio)
+        self.head_only_epochs = HEAD_ONLY_EPOCHS if head_only_epochs is None else head_only_epochs
         self.backbone = timm.create_model(
             "efficientnet_b0",
             pretrained=pretrained,
@@ -40,7 +48,7 @@ class EfficientNetBird(nn.Module):
 
     def head_only(self, epochs_done: int) -> bool:
         """True while the run is still in stage 1 (head-only training)."""
-        return epochs_done < HEAD_ONLY_EPOCHS
+        return epochs_done < self.head_only_epochs
 
     def set_trainable(self, head_only: bool) -> None:
         """Stage 1 freezes the backbone (head stays trainable); stage 2

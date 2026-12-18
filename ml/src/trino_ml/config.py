@@ -108,13 +108,18 @@ class SourcesConfig(BaseModel):
 
 
 class DatasetConfig(BaseModel):
+    model_config = {"extra": "forbid"}
+
     samples_per_epoch: int | None = Field(default=None, gt=0)
     max_windows_per_recording: int = Field(gt=0)
     synthetic_prob: float = Field(ge=0, le=1)
     include_negatives: bool
+    balance_power: float = Field(default=0.5, ge=0)
 
 
 class AugmentConfig(BaseModel):
+    model_config = {"extra": "forbid"}
+
     time_shift: bool
     gain: bool
     additive_noise: bool
@@ -124,9 +129,28 @@ class AugmentConfig(BaseModel):
     spec_augment: bool
 
 
+class TrainingConfig(BaseModel):
+    """Optimizer/loop hyperparameters (R5). `null` fields fall back to the
+    per-model defaults in trainer.py; experiment files override one key."""
+
+    model_config = {"extra": "forbid"}
+
+    epochs: int | None = Field(default=None, gt=0)
+    patience: int = Field(default=5, gt=0)
+    batch_size: int = Field(default=64, gt=0)
+    lr: float | None = Field(default=None, gt=0)
+    head_only_epochs: int | None = Field(default=None, ge=0)
+    max_batches_per_epoch: int | None = Field(default=None, gt=0)
+    val_max_batches: int | None = Field(default=None, gt=0)
+    pretrained: bool = True
+
+
 class TrainConfig(BaseModel):
+    model_config = {"extra": "forbid"}
+
     dataset: DatasetConfig
     augment: AugmentConfig
+    training: TrainingConfig = Field(default_factory=TrainingConfig)
 
 
 class Configs(BaseModel):
@@ -152,6 +176,28 @@ def load_configs(config_dir: Path | None = None) -> Configs:
         sources=SourcesConfig.model_validate(_load_yaml(directory / "sources.yaml")),
         train=TrainConfig.model_validate(_load_yaml(directory / "train.yaml")),
     )
+
+
+def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+    """Recursive dict merge: nested mappings merge, everything else replaces."""
+    merged = dict(base)
+    for key, value in override.items():
+        if isinstance(value, dict) and isinstance(merged.get(key), dict):
+            merged[key] = _deep_merge(merged[key], value)
+        else:
+            merged[key] = value
+    return merged
+
+
+def load_train_config(path: Path | None = None, config_dir: Path | None = None) -> TrainConfig:
+    """Load train.yaml, optionally deep-merging an experiment override file
+    (exp_NN_*.yaml, T1.6). The override may contain any subset of the
+    dataset/augment/training sections; unknown keys are rejected."""
+    directory = config_dir or CONFIG_DIR
+    base = _load_yaml(directory / "train.yaml")
+    if path is not None:
+        base = _deep_merge(base, _load_yaml(path))
+    return TrainConfig.model_validate(base)
 
 
 def build_labels(species: SpeciesConfig) -> list[str]:

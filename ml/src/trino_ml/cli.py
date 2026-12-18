@@ -5,7 +5,7 @@ import typer
 
 from trino_ml import doctor as doctor_mod
 from trino_ml import paths
-from trino_ml.config import build_labels, load_configs
+from trino_ml.config import CONFIG_DIR, build_labels, load_configs, load_train_config
 from trino_ml.data import audit as audit_mod
 from trino_ml.data import birdset, field, lock, manifest, negatives, splits, windows
 from trino_ml.settings import Settings
@@ -203,6 +203,7 @@ def check_loader_cmd(
         max_per_recording=configs.train.dataset.max_windows_per_recording,
         seed=configs.audio.seed,
         synthetic_prob=configs.train.dataset.synthetic_prob,
+        balance_power=configs.train.dataset.balance_power,
     )
     loader = DataLoader(
         dataset,
@@ -234,11 +235,24 @@ def train_cmd(
         None, "--max-minutes", help="Save and exit cleanly after this many minutes."
     ),
     num_workers: int = typer.Option(2, "--num-workers", help="DataLoader workers."),
+    config: str | None = typer.Option(
+        None,
+        "--config",
+        help="Experiment YAML merged on top of configs/train.yaml (T1.6).",
+    ),
 ) -> None:
     """Train a model and publish runs/{run_id}/ to trino-runs (R5)."""
     settings = Settings()
     configs = load_configs()
     runs_root = Path(runs_dir) if runs_dir else paths.runs_dir()
+
+    experiment = None
+    if config:
+        exp_path = Path(config)
+        if not exp_path.exists():
+            exp_path = CONFIG_DIR / config
+        configs.train = load_train_config(exp_path)
+        experiment = exp_path.name
 
     if model == "baseline":
         from trino_ml.train import baseline as baseline_mod
@@ -267,6 +281,7 @@ def train_cmd(
 
     from trino_ml.train import trainer
 
+    train_cfg = configs.train.training
     summary = trainer.run_training(
         settings,
         configs,
@@ -277,6 +292,15 @@ def train_cmd(
         max_minutes=max_minutes,
         smoke=smoke,
         force=force,
+        max_epochs=train_cfg.epochs,
+        patience=train_cfg.patience,
+        batch_size=train_cfg.batch_size,
+        max_batches_per_epoch=train_cfg.max_batches_per_epoch,
+        val_max_batches=train_cfg.val_max_batches,
+        pretrained=train_cfg.pretrained,
+        lr=train_cfg.lr,
+        head_only_epochs=train_cfg.head_only_epochs,
+        experiment=experiment,
         num_workers=num_workers,
     )
     if summary.get("skipped"):

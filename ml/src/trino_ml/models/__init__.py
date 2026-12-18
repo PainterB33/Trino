@@ -10,12 +10,21 @@ from trino_ml.models.cnn import BirdCNN
 from trino_ml.models.effnet import EfficientNetBird
 
 
-def build_model(kind: str, audio, n_classes: int, *, pretrained: bool = True):
+def build_model(
+    kind: str,
+    audio,
+    n_classes: int,
+    *,
+    pretrained: bool = True,
+    head_only_epochs: int | None = None,
+):
     """Build a waveform -> logits model. `kind` is 'cnn' or 'effnet'."""
     if kind == "cnn":
         return BirdCNN(audio, n_classes)
     if kind == "effnet":
-        return EfficientNetBird(audio, n_classes, pretrained=pretrained)
+        return EfficientNetBird(
+            audio, n_classes, pretrained=pretrained, head_only_epochs=head_only_epochs
+        )
     raise ValueError(f"unknown model kind {kind!r} (expected 'cnn' or 'effnet')")
 
 

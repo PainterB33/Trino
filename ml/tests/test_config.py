@@ -4,7 +4,13 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from trino_ml.config import CONFIG_DIR, SpeciesConfig, build_labels, load_configs
+from trino_ml.config import (
+    CONFIG_DIR,
+    SpeciesConfig,
+    build_labels,
+    load_configs,
+    load_train_config,
+)
 
 
 def _species(**overrides) -> SpeciesConfig:
@@ -89,3 +95,45 @@ def test_real_configs_load_and_album_size() -> None:
     assert configs.species.n_species >= 1
     assert configs.species.labels[-1] == "no_bird"
     assert configs.audio.window_samples == configs.audio.sample_rate * configs.audio.window_seconds
+
+
+def test_train_config_defaults_match_recipe() -> None:
+    train = load_train_config(config_dir=CONFIG_DIR)
+    assert train.training.epochs == 25
+    assert train.training.patience == 5
+    assert train.training.batch_size == 64
+    assert train.training.lr is None
+    assert train.training.head_only_epochs is None
+    assert train.training.pretrained is True
+    assert train.augment.spec_augment is True
+
+
+def test_load_train_config_merges_single_key(tmp_path: Path) -> None:
+    exp = tmp_path / "exp_01_test.yaml"
+    exp.write_text("training:\n  lr: 0.00015\n", encoding="utf-8")
+    train = load_train_config(exp, config_dir=CONFIG_DIR)
+    assert train.training.lr == 0.00015
+    # untouched keys keep the train.yaml values
+    assert train.training.epochs == 25
+    assert train.training.batch_size == 64
+    assert train.augment.spec_augment is True
+
+
+def test_load_train_config_merges_nested_sections(tmp_path: Path) -> None:
+    exp = tmp_path / "exp_02_test.yaml"
+    exp.write_text(
+        "augment:\n  spec_augment: false\ndataset:\n  max_windows_per_recording: 8\n",
+        encoding="utf-8",
+    )
+    train = load_train_config(exp, config_dir=CONFIG_DIR)
+    assert train.augment.spec_augment is False
+    assert train.augment.gain is True
+    assert train.dataset.max_windows_per_recording == 8
+    assert train.dataset.synthetic_prob == 0.1
+
+
+def test_load_train_config_rejects_unknown_keys(tmp_path: Path) -> None:
+    exp = tmp_path / "exp_bad.yaml"
+    exp.write_text("training:\n  lerning_rate: 0.1\n", encoding="utf-8")
+    with pytest.raises(ValidationError):
+        load_train_config(exp, config_dir=CONFIG_DIR)

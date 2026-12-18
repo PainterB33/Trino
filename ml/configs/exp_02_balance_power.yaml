@@ -1,0 +1,8 @@
+# T1.6 experiment 02 — stronger class balancing for effnet.
+# Single change vs train.yaml: dataset.balance_power 0.5 -> 1.0.
+# Class quotas go from freq^-0.5 (sqrt inverse frequency) to freq^-1
+# (full inverse frequency): rare species get proportionally more windows
+# per epoch, targeting the macro-F1 that drives early stopping.
+# Same knob the baseline gets for free via class_weight="balanced".
+dataset:
+  balance_power: 1.0

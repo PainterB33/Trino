@@ -138,6 +138,18 @@ def test_sampler_class_balance(data_dir: Path) -> None:
     assert counts == {"aaaaa": 3, "bbbbb": 5, "no_bird": 3}
 
 
+def test_sampler_balance_power(data_dir: Path) -> None:
+    ds = make_dataset(data_dir)
+    sampler = BalancedEpochSampler(ds, seed=42, balance_power=1.0)
+    indices = list(iter(sampler))
+    counts = {label: 0 for label in LABELS}
+    for i in indices:
+        counts[ds.labels[ds.catalog[i].label_idx]] += 1
+    # freq^-1 quotas over 11 slots with class sizes aaaaa=4, bbbbb=2,
+    # no_bird=5 -> round(11 * f^-1 / sum) = (3, 6, 2).
+    assert counts == {"aaaaa": 3, "bbbbb": 6, "no_bird": 2}
+
+
 def test_sampler_per_recording_cap(data_dir: Path) -> None:
     ds = make_dataset(data_dir)
     sampler = BalancedEpochSampler(ds, max_per_recording=2, seed=42)

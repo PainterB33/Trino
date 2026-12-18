@@ -112,6 +112,18 @@ def test_effnet_output_shape_and_stages(env) -> None:
     assert all(p.requires_grad for p in model.backbone.parameters())
 
 
+def test_effnet_head_only_epochs_configurable(env) -> None:
+    from trino_ml.models import build_model
+
+    configs, _, _, _ = env
+    n_classes = len(configs.species.labels)
+    model = build_model("effnet", configs.audio, n_classes, pretrained=False, head_only_epochs=4)
+    assert model.head_only(0) and model.head_only(3)
+    assert not model.head_only(4)
+    default = build_model("effnet", configs.audio, n_classes, pretrained=False)
+    assert default.head_only_epochs == 2
+
+
 def test_loss_decreases_on_trivial_case(env) -> None:
     """The CNN head learns a trivially separable log-mel pattern."""
     from trino_ml.models import build_model

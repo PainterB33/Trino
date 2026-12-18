@@ -35,6 +35,23 @@ EfficientNet stage 1 trains only the head for 2 epochs.
   experiments (more epochs, augmentation tuning, maybe longer head-only
   stage); `cnn` stays as a lightweight fallback.
 
+## T1.6 controlled experiments (effnet base = effnet-001)
+
+Each experiment changes exactly one key vs `configs/train.yaml` (merged via
+`train --config configs/exp_NN_*.yaml`). Selection uses validation metrics
+only. Runs are executed one at a time in notebook 02, steps 9–12.
+
+| run_id | config | single change | top-1 | top-3 | F1 macro | epochs (best) | decision |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| effnet-001 | train.yaml (reference) | — | 0.6570 | 0.7908 | 0.6322 | 19 (13) | reference |
+| exp-01 | exp_01_epochs40.yaml | `training.epochs` 25 → 40 | — | — | — | — | pending |
+| exp-02 | exp_02_balance_power.yaml | `dataset.balance_power` 0.5 → 1.0 | — | — | — | — | pending |
+| exp-03 | exp_03_no_specaugment.yaml | `augment.spec_augment` true → false | — | — | — | — | pending |
+| exp-04 | exp_04_no_speaker.yaml | `augment.speaker` true → false | — | — | — | — | pending |
+
+`audio.yaml` is frozen from T1.6 on; the winning configuration becomes the
+new baseline for T1.7 calibration.
+
 ## Decisions log
 
-- _Pending T1.6 experiments._
+- _Pending T1.6 experiment results._

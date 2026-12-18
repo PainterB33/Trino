@@ -253,6 +253,9 @@ def run_training(
     max_batches_per_epoch: int | None = None,
     val_max_batches: int | None = None,
     pretrained: bool = True,
+    lr: float | None = None,
+    head_only_epochs: int | None = None,
+    experiment: str | None = None,
     device: torch.device | None = None,
     num_workers: int = 0,
 ) -> dict:
@@ -265,6 +268,7 @@ def run_training(
     n_classes = len(labels)
     epochs_total = SMOKE_EPOCHS if smoke else (max_epochs or EPOCHS)
     patience = PATIENCE if patience is None else patience
+    base_lr = LR_BY_KIND[model_kind] if lr is None else lr
     batches_cap = SMOKE_BATCHES_PER_EPOCH if smoke else max_batches_per_epoch
     val_cap = SMOKE_VAL_BATCHES if smoke else val_max_batches
 
@@ -345,13 +349,19 @@ def run_training(
     val_ds = _make_dataset(configs, data_dir, "val", "tune")
     print(f"{len(train_ds)} train / {len(val_ds)} val windows", flush=True)
 
-    model = build_model(model_kind, audio_cfg, n_classes, pretrained=pretrained).to(device)
+    model = build_model(
+        model_kind,
+        audio_cfg,
+        n_classes,
+        pretrained=pretrained,
+        head_only_epochs=head_only_epochs,
+    ).to(device)
     n_params = sum(p.numel() for p in model.parameters())
     print(f"model: {n_params / 1e6:.2f}M parameters", flush=True)
 
     optimizer = torch.optim.AdamW(
         (p for p in model.parameters() if p.requires_grad),
-        lr=LR_BY_KIND[model_kind],
+        lr=base_lr,
         weight_decay=WEIGHT_DECAY,
     )
 
@@ -361,12 +371,13 @@ def run_training(
         max_per_recording=configs.train.dataset.max_windows_per_recording,
         seed=audio_cfg.seed,
         synthetic_prob=configs.train.dataset.synthetic_prob,
+        balance_power=configs.train.dataset.balance_power,
     )
     steps_per_epoch = math.ceil(len(sampler) / batch_size)
     total_steps = steps_per_epoch * epochs_total
     warmup_steps = max(1, int(total_steps * WARMUP_FRACTION))
     scheduler = torch.optim.lr_scheduler.LambdaLR(
-        optimizer, _lr_lambda(LR_BY_KIND[model_kind], warmup_steps, total_steps)
+        optimizer, _lr_lambda(base_lr, warmup_steps, total_steps)
     )
     scaler = torch.amp.GradScaler(device.type, enabled=device.type == "cuda")
     loss_fn = nn.CrossEntropyLoss(label_smoothing=LABEL_SMOOTHING)
@@ -577,6 +588,7 @@ def run_training(
             {
                 "model": model_kind,
                 "run_id": run_id,
+                "experiment": experiment,
                 "smoke": smoke,
                 "seed": audio_cfg.seed,
                 "n_classes": n_classes,
@@ -585,7 +597,7 @@ def run_training(
                 "training": {
                     "epochs": epochs_total,
                     "batch_size": batch_size,
-                    "lr": LR_BY_KIND[model_kind],
+                    "lr": base_lr,
                     "weight_decay": WEIGHT_DECAY,
                     "label_smoothing": LABEL_SMOOTHING,
                     "warmup_fraction": WARMUP_FRACTION,
@@ -593,6 +605,9 @@ def run_training(
                     "grad_clip": GRAD_CLIP,
                     "amp": device.type == "cuda",
                     "pretrained": pretrained if model_kind == "effnet" else None,
+                    "head_only_epochs": getattr(model, "head_only_epochs", None),
+                    "max_batches_per_epoch": batches_cap,
+                    "val_max_batches": val_cap,
                 },
                 "dataset": configs.train.dataset.model_dump(),
                 "augment": configs.train.augment.model_dump(),
@@ -608,6 +623,7 @@ def run_training(
     metrics_payload = {
         "model": model_kind,
         "run_id": run_id,
+        "experiment": experiment,
         "split": "val",
         "smoke": smoke,
         "n_train_windows": int(len(train_ds)),
