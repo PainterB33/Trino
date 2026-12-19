@@ -1,4 +1,4 @@
-"""Baseline model (T1.4, R5): per-band log-mel statistics + balanced
+"""Baseline model: per-band log-mel statistics + balanced
 logistic regression.
 
 Each window goes through the real LogMelFrontend; per mel band we keep

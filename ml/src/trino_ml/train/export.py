@@ -1,9 +1,9 @@
-"""ONNX export of a finished torch run for the app (T1.9, R3/R5).
+"""ONNX export of a finished torch run for the app.
 
 Exports best.pt (last.pt fallback) to model.onnx with the log-mel front-end
 inside the graph (float32, opset 18, static [1, window_samples] input),
 verifies PyTorch vs ONNX Runtime parity on the golden clips (<=1e-4),
-builds model_meta.json, collects the T1.8 eval artifacts and 100 focal
+builds model_meta.json, collects the test-evaluation artifacts and 100 focal
 test clips (plus their 48 kHz variants) under golden/, packs everything
 into bundle.zip and uploads it to trino-runs/exports/{run_id}/.
 
@@ -31,7 +31,7 @@ from trino_ml.train.baseline import ensure_data, git_commit
 from trino_ml.train.evaluate import _load_calibration
 from trino_ml.train.trainer import _download_remote
 
-# Opset 18 is pinned (R5): it supports the reflect-mode Pad used by the
+# Opset 18 is pinned: it supports the reflect-mode Pad used by the
 # front-end and is new enough for every op in the CNN/EfficientNet graphs.
 ONNX_OPSET = 18
 GOLDEN_N = 100
@@ -89,7 +89,7 @@ def _export_onnx(model: torch.nn.Module, example: torch.Tensor, path: Path) -> i
         do_constant_folding=True,
     )
     # Inline the weights: a sidecar .data file would not load reliably from
-    # Android assets (same fix as the T1.2 spike).
+    # Android assets (same fix as the early device spike).
     onnx.save_model(onnx.load(path), path, save_as_external_data=False)
     sidecar = path.with_suffix(path.suffix + ".data")
     if sidecar.exists():
@@ -285,7 +285,7 @@ def run_export(
     golden_n: int = GOLDEN_N,
     device: torch.device | None = None,
 ) -> dict:
-    """Export runs/{run_id}/best.pt to ONNX and pack bundle.zip (T1.9)."""
+    """Export runs/{run_id}/best.pt to ONNX and pack bundle.zip."""
     import onnxruntime
 
     device = device or torch.device("cpu")
@@ -365,8 +365,7 @@ def run_export(
     max_bytes = int(audio.max_model_mb * 1_000_000)
     if onnx_bytes > max_bytes:
         raise RuntimeError(
-            f"model.onnx is {onnx_bytes / 1e6:.1f} MB, over the "
-            f"{audio.max_model_mb:.0f} MB budget (RNF-008)"
+            f"model.onnx is {onnx_bytes / 1e6:.1f} MB, over the {audio.max_model_mb:.0f} MB budget"
         )
     print(f"  model.onnx: {onnx_bytes / 1e6:.1f} MB, opset {opset}", flush=True)
 
@@ -403,7 +402,7 @@ def run_export(
     if max_diff > MAX_PARITY_DIFF:
         raise RuntimeError(
             f"PyTorch vs ONNX Runtime max logit diff {max_diff:.2e} exceeds "
-            f"{MAX_PARITY_DIFF:.0e} (RNF-006); bundle not created"
+            f"{MAX_PARITY_DIFF:.0e}; bundle not created"
         )
 
     meta = _build_meta(

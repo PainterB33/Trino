@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Debug-only parity screen (T1.10, RNF-006). See docs/evidence/parity_check.md. */
+/** Debug-only parity screen. See docs/evidence/parity_check.md. */
 class ParityActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

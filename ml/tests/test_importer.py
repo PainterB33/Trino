@@ -1,4 +1,4 @@
-"""import-run tests (T1.10): bundle validation and repo installation."""
+"""import-run tests: bundle validation and repo installation."""
 
 import hashlib
 import json

@@ -1,6 +1,6 @@
-# Training-time dataset and augmentation settings (reference R5).
-# Experiment configs (exp_NN_*.yaml, T1.6) override single keys on top of
-# this file; audio.yaml stays frozen from T1.6 on.
+# Training-time dataset and augmentation settings.
+# Experiment configs (exp_NN_*.yaml) override single keys on top of
+# this file; audio.yaml stays frozen.
 dataset:
   samples_per_epoch: null        # null -> number of windows in the split
   max_windows_per_recording: 4   # cap of windows per recording per epoch
@@ -12,12 +12,12 @@ augment:
   time_shift: true      # random circular shift (+-2 s)
   gain: true            # random gain +-6 dB
   additive_noise: true  # ESC-50 train windows at SNR 10-30 dB
-  lowpass: true         # random low-pass, cutoff 6-16 kHz (all classes, R4)
+  lowpass: true         # random low-pass, cutoff 6-16 kHz (all classes)
   eq_tilt: true         # random spectral tilt
   speaker: false        # 200 Hz-8 kHz band + short synthetic reverb (off: exp-04 winner)
   spec_augment: true    # applied on the log-mel after the front-end
 
-# Loop / optimizer hyperparameters (R5). `null` means "model default"
+# Loop / optimizer hyperparameters. `null` means "model default"
 # (cnn lr=1e-3, effnet lr=3e-4, effnet head-only stage = 2 epochs).
 training:
   epochs: 25                  # max epochs; early stop on val F1 may end sooner

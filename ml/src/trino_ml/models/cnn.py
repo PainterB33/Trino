@@ -1,4 +1,4 @@
-"""Compact CNN for Trino (T1.5, R5).
+"""Compact CNN for Trino.
 
 4 blocks of Conv-BN-ReLU x2 + max-pool over the log-mel spectrogram
 (~1.2M parameters), global average pooling and a linear head of N+1

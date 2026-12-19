@@ -1,4 +1,4 @@
-"""Calibration and rejection threshold for a finished run (T1.7, R5).
+"""Calibration and rejection threshold for a finished run.
 
 Re-runs the validation split through the run's best checkpoint and computes:
 
@@ -10,7 +10,7 @@ Re-runs the validation split through the run's best checkpoint and computes:
 - ECE and a risk-coverage curve on validation.
 
 Only validation data is ever read: the test split stays untouched until
-the one-shot T1.8 evaluation (RN-09). The result is written to
+the one-shot test evaluation. The result is written to
 runs/{run_id}/calibration.json and uploaded to trino-runs.
 """
 
@@ -57,7 +57,7 @@ def temperature_scaled_probs(logits: np.ndarray, temperature: float) -> np.ndarr
 
 
 def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
-    """Temperature T minimizing the NLL of the validation logits (R5)."""
+    """Temperature T minimizing the NLL of the validation logits."""
     from scipy.optimize import minimize_scalar
 
     x = np.asarray(logits, dtype=np.float64)
@@ -79,7 +79,7 @@ def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
 
 
 def accept_scores(probs: np.ndarray, no_bird_idx: int) -> np.ndarray:
-    """Per-window acceptance score under the R5 policy.
+    """Per-window acceptance score under the calibrated policy.
 
     The score is the max probability over the N species when the argmax
     over all N+1 classes is a species, else -inf (never accepted).
@@ -101,7 +101,7 @@ def choose_tau(
     """Smallest tau with validation false acceptance <= max_false_accept.
 
     Only validation scores are accepted — this function has no way to see
-    test data (RN-09). Scores are the accept_scores() values: a negative is
+    test data. Scores are the accept_scores() values: a negative is
     falsely accepted iff its score >= tau. The optimum is the step just
     above the (allowed+1)-th largest negative score, which also maximizes
     bird coverage because coverage is non-increasing in tau.
@@ -198,7 +198,7 @@ class PathDataset(Dataset):
 
 
 class SyntheticDataset(Dataset):
-    """Deterministic synthetic negatives generated on the fly (R4)."""
+    """Deterministic synthetic negatives generated on the fly."""
 
     def __init__(
         self,
@@ -261,7 +261,7 @@ def _collect_logits(
         for waveform, targets in loader:
             waveform = waveform.to(device)
             # Front-end stays fp32 (spectral power overflows fp16); only the
-            # head runs under AMP — same rule as training/eval (T1.5 fix).
+            # head runs under AMP — same rule as training/eval.
             mel = model.frontend(waveform)
             with torch.autocast(device_type=device.type, enabled=device.type == "cuda"):
                 logits = model.forward_mel(mel)
@@ -298,7 +298,7 @@ def run_calibrate(
     device: torch.device | None = None,
     num_workers: int = 0,
 ) -> dict:
-    """Compute T and tau on validation and write calibration.json (T1.7)."""
+    """Compute T and tau on validation and write calibration.json."""
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     audio = configs.audio
     labels = build_labels(configs.species)

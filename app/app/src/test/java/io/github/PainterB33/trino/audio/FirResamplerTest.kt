@@ -6,7 +6,7 @@ import org.junit.Test
 import kotlin.math.abs
 
 /**
- * JVM tests for the 48 -> 32 kHz FIR resampler (T1.10, R6).
+ * JVM tests for the 48 -> 32 kHz FIR resampler.
  *
  * Reference vectors were generated with scipy.signal.resample_poly(x, 2, 3)
  * on the inputs in app/src/test/resources/audio/. The implementation must

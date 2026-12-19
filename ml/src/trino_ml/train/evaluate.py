@@ -1,4 +1,4 @@
-"""One-shot test-set evaluation for a finished run (T1.8, R5).
+"""One-shot test-set evaluation for a finished run.
 
 Runs the held-out splits exactly once per run-id:
 
@@ -12,7 +12,7 @@ metrics.json, confusion_matrix.png, per_species.csv, field.csv, report.md.
 
 The test split is guarded twice: WindowDataset only opens it with
 purpose="final", and this command refuses to re-run --final once
-eval/metrics.json exists unless --allow-rerun is passed (RN-09).
+eval/metrics.json exists unless --allow-rerun is passed.
 """
 
 from __future__ import annotations
@@ -193,7 +193,7 @@ def _fit_calibration_on_val(
 
     Same recipe as `trino-ml calibrate` (birds val + ESC-50 fold 4 +
     MUSAN val + the fixed synthetic set, seed audio.seed + 1_000_003), so
-    the policy is always derived from validation only (RN-02, RN-09).
+    the policy is always derived from validation only.
     """
     audio = configs.audio
     labels = build_labels(configs.species)
@@ -258,7 +258,7 @@ def _fit_calibration_on_val(
 
 
 class _FieldDataset(Dataset):
-    """Field soundscape segments with multi-hot album-species labels (R4).
+    """Field soundscape segments with multi-hot album-species labels.
 
     __getitem__ returns (waveform, multi-hot float32 [N]) where N counts
     only the species columns (no_bird never appears in field data).
@@ -315,7 +315,7 @@ def _top3_indices(probs: np.ndarray, k: int = 3) -> np.ndarray:
 
 
 def _recording_metrics(species_probs: np.ndarray, rec_ids: list[str], y_true: np.ndarray) -> dict:
-    """Metrics with probabilities averaged per recording (R5)."""
+    """Metrics with probabilities averaged per recording."""
     groups: dict[str, list[int]] = {}
     for i, rec_id in enumerate(rec_ids):
         groups.setdefault(rec_id, []).append(i)
@@ -337,7 +337,7 @@ def _per_species_rows(
     rec_ids: list[str],
     species_labels: list[str],
 ) -> list[dict]:
-    """Per-species window-level stats for per_species.csv (R5)."""
+    """Per-species window-level stats for per_species.csv."""
     in_top3 = np.zeros((len(y_true), len(species_labels)), dtype=bool)
     for i, row in enumerate(top3):
         in_top3[i, row] = True
@@ -375,7 +375,7 @@ def _confusion_matrix(y_true: np.ndarray, y_pred: np.ndarray, n: int) -> np.ndar
 
 
 def _save_confusion_png(cm: np.ndarray, labels: list[str], path: Path, title: str) -> None:
-    """Species x species confusion heatmap (window level, R5)."""
+    """Species x species confusion heatmap (window level)."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -424,7 +424,7 @@ def _field_table(
 
 
 def _write_report_md(path: Path, payload: dict) -> None:
-    """Human-readable summary next to metrics.json (R5)."""
+    """Human-readable summary next to metrics.json."""
     focal = payload["focal_test"]
     rec = payload["recordings"]
     field = payload["field"]
@@ -465,7 +465,7 @@ def _write_report_md(path: Path, payload: dict) -> None:
         f"| **overall** | {rej['n_negatives']} | {rej['false_acceptance']:.4f} |",
         "",
         f"- bird coverage on focal test: {rej['bird_coverage']:.4f}",
-        f"- RNF-004 limit (<= {RNF004_MAX_FALSE_ACCEPT:.0%} non-birds accepted): "
+        f"- false-acceptance limit (<= {RNF004_MAX_FALSE_ACCEPT:.0%} non-birds accepted): "
         f"{'PASS' if rej['false_acceptance'] <= RNF004_MAX_FALSE_ACCEPT else 'FAIL'}",
         "",
         "Per-species window metrics: `per_species.csv`. Per-species field recall@3: `field.csv`.",
@@ -491,7 +491,7 @@ def run_evaluate(
     if not final:
         raise ValueError(
             "evaluate only runs the held-out splits with final=True (--final); "
-            "the test split is measured once per run (RN-09)"
+            "the test split is measured once per run"
         )
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     audio = configs.audio
@@ -516,7 +516,7 @@ def run_evaluate(
     if eval_done and not allow_rerun:
         print(
             f"runs/{run_id}/eval/ already exists; refusing to re-run --final "
-            "(the test split is measured once per run, RN-09). "
+            "(the test split is measured once per run). "
             "Use --allow-rerun only if the first evaluation was invalid.",
             flush=True,
         )

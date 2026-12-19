@@ -1,4 +1,4 @@
-"""CNN / EfficientNet model and resumable training tests (T1.5).
+"""CNN / EfficientNet model and resumable training tests.
 
 Uses a fake compact dataset like test_baseline.py: two album species plus
 no_bird, short windows so the frontend stays fast on CPU.
@@ -314,7 +314,7 @@ def test_run_training_aborts_on_nonfinite_loss(env, monkeypatch) -> None:
 
 
 def test_download_remote_creates_parent_dirs(tmp_path: Path, monkeypatch) -> None:
-    """Regression (T1.9): eval artifacts live under runs/{id}/eval/, which may
+    """Regression: eval artifacts live under runs/{id}/eval/, which may
     not exist locally yet; _download_remote must create the parent dirs
     instead of failing silently inside its except."""
     import huggingface_hub

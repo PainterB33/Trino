@@ -1,4 +1,4 @@
-"""Spike export (T1.2): a tiny ONNX model with the real log-mel front-end, a
+"""Spike export: a tiny ONNX model with the real log-mel front-end, a
 synthetic sweep input and the expected logits, to verify end-to-end on-device
 inference before any real training happens."""
 

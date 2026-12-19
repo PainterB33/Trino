@@ -1,4 +1,4 @@
-"""Tests for the log-mel front-end (T1.1, reference R5)."""
+"""Tests for the log-mel front-end."""
 
 import pytest
 

@@ -1,4 +1,4 @@
-"""Evaluation tests (T1.8): one-shot test/field/rejection metrics, the
+"""Evaluation tests: one-shot test/field/rejection metrics, the
 --final guard and the eval_exists protection, end to end on fake data."""
 
 import json

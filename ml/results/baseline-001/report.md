@@ -30,6 +30,6 @@ no_bird argmax on bird windows: 0.0122
 | **overall** | 628 | 0.0557 |
 
 - bird coverage on focal test: 0.2491
-- RNF-004 limit (<= 10% non-birds accepted): PASS
+- false-acceptance limit (<= 10% non-birds accepted): PASS
 
 Per-species window metrics: `per_species.csv`. Per-species field recall@3: `field.csv`.

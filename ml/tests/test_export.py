@@ -1,4 +1,4 @@
-"""Export tests (T1.9): ONNX export, PyTorch/ONNX parity, model_meta.json,
+"""Export tests: ONNX export, PyTorch/ONNX parity, model_meta.json,
 golden clips and bundle.zip, end to end on a fake compact dataset."""
 
 import json

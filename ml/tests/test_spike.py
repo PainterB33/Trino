@@ -1,4 +1,4 @@
-"""Tests for the ONNX spike export (T1.2)."""
+"""Tests for the ONNX spike export."""
 
 import json
 

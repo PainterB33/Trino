@@ -171,7 +171,7 @@ def check_loader_cmd(
     split: str = "train",
 ) -> None:
     """Load batches from the compact dataset and print shapes, classes and
-    value ranges. Sanity check before training (T1.3)."""
+    value ranges. Sanity check before training."""
     import torch
     from torch.utils.data import DataLoader
 
@@ -238,10 +238,10 @@ def train_cmd(
     config: str | None = typer.Option(
         None,
         "--config",
-        help="Experiment YAML merged on top of configs/train.yaml (T1.6).",
+        help="Experiment YAML merged on top of configs/train.yaml.",
     ),
 ) -> None:
-    """Train a model and publish runs/{run_id}/ to trino-runs (R5)."""
+    """Train a model and publish runs/{run_id}/ to trino-runs."""
     settings = Settings()
     configs = load_configs()
     runs_root = Path(runs_dir) if runs_dir else paths.runs_dir()
@@ -325,10 +325,10 @@ def calibrate_cmd(
     force: bool = typer.Option(False, "--force", help="Recompute even if calibration.json exists."),
     num_workers: int = typer.Option(2, "--num-workers", help="DataLoader workers."),
 ) -> None:
-    """Fit temperature T and rejection threshold tau on validation (T1.7).
+    """Fit temperature T and rejection threshold tau on validation.
 
     Writes runs/{run_id}/calibration.json and uploads it to trino-runs.
-    Only validation data is used; the test split stays untouched (RN-09).
+    Only validation data is used; the test split stays untouched.
     """
     from trino_ml.train import calibrate as calibrate_mod
 
@@ -356,7 +356,7 @@ def calibrate_cmd(
 @app.command("evaluate")
 def evaluate_cmd(
     run_id: str = typer.Option(..., "--run-id"),
-    final: bool = typer.Option(False, "--final", help="Run the one-shot test evaluation (RN-09)."),
+    final: bool = typer.Option(False, "--final", help="Run the one-shot test evaluation."),
     allow_rerun: bool = typer.Option(
         False,
         "--allow-rerun",
@@ -366,11 +366,11 @@ def evaluate_cmd(
     num_workers: int = typer.Option(2, "--num-workers", help="DataLoader workers."),
 ) -> None:
     """One-shot test/field/rejection evaluation; writes runs/{run_id}/eval/
-    and uploads it to trino-runs (T1.8)."""
+    and uploads it to trino-runs."""
     if not final:
         typer.echo(
             "[FAIL] evaluate only runs with --final: it measures the held-out "
-            "test split once per run (RN-09)"
+            "test split once per run"
         )
         raise typer.Exit(code=1)
     from trino_ml.train import evaluate as evaluate_mod
@@ -405,8 +405,8 @@ def export_cmd(
     force: bool = typer.Option(False, "--force", help="Re-export even if bundle.zip exists."),
     golden_clips: int = typer.Option(100, "--golden-clips", help="Focal test clips in golden/."),
 ) -> None:
-    """Export a finished torch run to ONNX and pack bundle.zip for the app
-    (T1.9). Requires evaluate --final and calibrate to have run first."""
+    """Export a finished torch run to ONNX and pack bundle.zip for the app.
+    Requires evaluate --final and calibrate to have run first."""
     from trino_ml.train import export as export_mod
 
     settings = Settings()
@@ -456,7 +456,7 @@ def import_run_cmd(
     ),
 ) -> None:
     """Validate bundle.zip and install the model, metrics and golden set
-    into the repo (T1.10). Run from the repo root after downloading
+    into the repo. Run from the repo root after downloading
     exports/{run_id}/bundle.zip from Hugging Face."""
     from trino_ml import importer
 

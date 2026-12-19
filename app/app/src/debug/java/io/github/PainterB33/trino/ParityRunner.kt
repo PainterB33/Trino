@@ -27,12 +27,12 @@ internal data class ParityReport(
 )
 
 /**
- * T1.10 device parity check (RNF-006): runs the golden clips shipped in
+ * Device parity check: runs the golden clips shipped in
  * bundle.zip through the app's ONNX Runtime path and compares top-1 and
  * logits with golden_expected.json produced on the PC.
  *
- * Golden files are NOT bundled in the APK: Thomas pushes the repo-root
- * golden/ folder to the device (see docs/evidence/parity_check.md).
+ * Golden files are NOT bundled in the APK: the repo-root
+ * golden/ folder is pushed to the device (see docs/evidence/parity_check.md).
  */
 internal object ParityRunner {
     private const val MODEL_ASSET = "model/model.onnx"

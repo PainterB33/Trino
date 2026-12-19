@@ -1,4 +1,4 @@
-# T1.6 experiment 03 — no SpecAugment for effnet.
+# Experiment 03 — no SpecAugment for effnet.
 # Single change vs train.yaml: augment.spec_augment true -> false.
 # Tests whether masking log-mel cells helps or hurts now that the
 # model already relies on strong pretrained features.

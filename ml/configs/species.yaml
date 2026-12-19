@@ -1,11 +1,11 @@
-# Album species selection (RN-01).
-# N = 61 confirmed at T0.5: yebela1 was dropped because 184 of its 195
-# BirdSet NES recordings have no author in the metadata (Thomas's decision,
-# see docs/DATA_CARD.md and docs/decisions/birdset-loading.md).
+# Album species selection.
+# N = 61: yebela1 was dropped because 184 of its 195
+# BirdSet NES recordings have no author in the metadata
+# (see docs/DATA_CARD.md and docs/decisions/birdset-loading.md).
 min_recordings: 80
 expansion_min_recordings: 40
 
-# Merges decided at T0.6. Empty until then.
+# Merges between eBird codes. Empty: every listed code stays its own species.
 # Each entry: {keep: <code that stays>, drop: [<codes absorbed>]}
 merge: []
 
@@ -72,7 +72,8 @@ album_codes:
   - rotbec
   - yefgra1
 
-# Expansion (guide Annex A): only with spare time and Thomas's approval.
+# Expansion species: candidates outside the album, kept only if the
+# project is extended beyond the 61-species album.
 expansion_codes:
   - brnjay
   - mastit1
@@ -92,7 +93,7 @@ expansion_codes:
   - blctan1
 
 # Outside the album.
-# yebela1: excluded at T0.5 by Thomas's decision — 184 of its 195 BirdSet NES
+# yebela1: excluded — 184 of its 195 BirdSet NES
 # recordings have no author in the metadata (11 remain, below min_recordings).
 out_of_album_codes:
   - yebela1

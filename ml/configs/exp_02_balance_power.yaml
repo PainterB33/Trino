@@ -1,4 +1,4 @@
-# T1.6 experiment 02 — stronger class balancing for effnet.
+# Experiment 02 — stronger class balancing for effnet.
 # Single change vs train.yaml: dataset.balance_power 0.5 -> 1.0.
 # Class quotas go from freq^-0.5 (sqrt inverse frequency) to freq^-1
 # (full inverse frequency): rare species get proportionally more windows

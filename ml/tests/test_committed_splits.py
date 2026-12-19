@@ -1,6 +1,6 @@
-"""CI test (T0.7): run the split audit over the committed manifests.
+"""CI test: run the split audit over the committed manifests.
 
-Skips until Thomas downloads splits.csv from trino-data into
+Skips until splits.csv is downloaded from trino-data into
 ml/data_manifests/ after the Colab run.
 """
 

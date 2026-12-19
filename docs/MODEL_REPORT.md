@@ -1,8 +1,8 @@
 # Model report · Trino
 
-All numbers come from `metrics.json` files in `trino-runs` (validation,
-`runs/{run_id}/metrics.json`) and `ml/results/{run_id}/` (one-shot test
-evaluation, T1.8). Nothing here is estimated.
+All numbers come from `metrics.json` files: validation metrics in
+`trino-runs` (`runs/{run_id}/metrics.json`) and one-shot test evaluation
+results in `ml/results/{run_id}/`. Nothing here is estimated.
 
 ## Candidates
 
@@ -10,7 +10,7 @@ evaluation, T1.8). Nothing here is estimated.
 | --- | --- | --- |
 | Baseline | baseline-001 | Per-band log-mel statistics + balanced logistic regression (C=1.0), no augmentations |
 | CNN | cnn-001 | ~1.2M-param CNN from scratch, 25 epochs (best ep. 20) |
-| EfficientNet-B0 | exp-04 | timm efficientnet_b0, ImageNet, 1ch; T1.6 winner (`augment.speaker: false`, folded into `train.yaml`) |
+| EfficientNet-B0 | exp-04 | timm efficientnet_b0, ImageNet, 1ch; selected configuration (`augment.speaker: false`, folded into `train.yaml`) |
 
 ## Validation (N+1 classes, incl. `no_bird`)
 
@@ -24,7 +24,7 @@ evaluation, T1.8). Nothing here is estimated.
 | EfficientNet-B0 | exp-03 (no SpecAugment) | 0.5864 | 0.7163 | 0.5249 |
 | EfficientNet-B0 | **exp-04 (no speaker sim)** | **0.8328** | **0.9181** | **0.8086** |
 
-## Final test evaluation (T1.8, one-shot)
+## Final test evaluation (one-shot)
 
 Focal test: 1963 bird windows, species-only metrics, no threshold.
 Field: 1615 soundscape segments, no threshold. Rejection: 628 test
@@ -47,7 +47,7 @@ windows).
 | --- | --- | --- | --- | --- |
 | baseline-001 | fitted on validation | 1.4554 | 0.452055 | 0.0603 |
 | cnn-001 | fitted on validation | 1.3842 | 0.266152 | 0.0598 |
-| exp-04 | `calibration.json` (T1.7) | 0.7531 | 0.458182 | 0.0152 |
+| exp-04 | `calibration.json` | 0.7531 | 0.458182 | 0.0152 |
 
 ### Rejection detail (exp-04)
 
@@ -59,16 +59,15 @@ windows).
 | synthetics | 256 | 0.0000 |
 | **overall** | 628 | **0.0541** |
 
-## Requirement check
+## Acceptance checks
 
-- **RNF-001** (>=2 own models + baseline compared): satisfied — three
+- **At least two own models plus a baseline compared:** satisfied — three
   candidates, full table above.
-- **RNF-002** (focal top-3 >= 70%): **PASS** — exp-04 reaches 0.9185.
-  The 70% target needed no revision; the decision tree in R5 does not
-  apply.
-- **RNF-003** (field metrics published): **done** — field top-3 =
-  0.5981, 29 species evaluable (>=10 positive segments).
-- **RNF-004** (<=10% non-birds accepted): **PASS** — exp-04 overall
+- **Focal top-3 ≥ 70%:** **met** — exp-04 reaches 0.9185, so no fallback
+  plan was needed.
+- **Field metrics published:** **done** — field top-3 = 0.5981, 29 species
+  evaluable (≥10 positive segments each).
+- **≤10% of non-bird sounds accepted as birds:** **met** — exp-04 overall
   false acceptance = 0.0541. ESC-50 alone sits at 0.1031 (it holds the
   hardest environmental negatives: insects, rain, motors); the other
   groups are far lower.
@@ -87,16 +86,17 @@ points in the field.
 
 exp-04 wins every metric by a wide margin: +0.42 top-1 over the
 baseline on focal test, +0.24 field top-3, and the best-calibrated
-confidence (ECE 0.0152, coverage 0.90 at tau=0.458). The T1.6 speaker-
+confidence (ECE 0.0152, coverage 0.90 at tau=0.458). The speaker-
 simulation ablation that looked risky on validation held up on the
 held-out test and on real soundscapes, so `augment.speaker: false`
 stays in `train.yaml`.
 
 ## Decisions log
 
-- T1.6: exp-04 kept (`augment.speaker: false` folded into train.yaml);
-  exp-01/02/03 discarded on validation metrics.
-- T1.7: calibration for exp-04 — T=0.7531, tau=0.458182, val FA 0.0496,
-  coverage 0.9030.
-- T1.8: winner exp-04 confirmed on test + field; RNF-002 and RNF-004
-  pass without recipe changes.
+- **Configuration:** exp-04 kept (`augment.speaker: false` folded into
+  train.yaml); exp-01/02/03 discarded on validation metrics.
+- **Calibration:** exp-04 fitted on validation — T=0.7531,
+  tau=0.458182, val FA 0.0496, coverage 0.9030.
+- **Final evaluation:** winner exp-04 confirmed on test + field; the
+  focal top-3 and false-acceptance targets were met without recipe
+  changes.

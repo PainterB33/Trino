@@ -5,9 +5,9 @@ on-device and without internet, and collects them in a field-guide album.
 
 **Noncommercial use only.** See [LICENSE](LICENSE) (PolyForm Noncommercial 1.0.0).
 
-This repository is being built following `docs/` and the development guide. The
-ML pipeline lives in `ml/` (`trino-ml` command); the Android app will live in
-`app/`; the public site in `site/`.
+This repository contains the Trino Android app, its ML pipeline and its public
+site. The ML pipeline lives in `ml/` (`trino-ml` command); the Android app in
+`app/`; the site in `site/`.
 
 ## Development
 

@@ -1,4 +1,4 @@
-"""Import a model bundle.zip into the repo (T1.10, R3).
+"""Import a model bundle.zip into the repo.
 
 Validates the bundle produced by `trino-ml export` (schema, hashes, labels
 against configs/species.yaml) and copies:
@@ -59,7 +59,7 @@ def _sha256(data: bytes) -> str:
 def _validate_meta(
     meta: dict, onnx_bytes: bytes, configs: Configs, expected_labels: list[str]
 ) -> str:
-    """Check model_meta.json against the R3 contract; return run_id."""
+    """Check model_meta.json against the expected contract; return run_id."""
     missing = META_REQUIRED_KEYS - set(meta)
     if missing:
         raise ValueError(f"model_meta.json missing keys: {sorted(missing)}")
@@ -106,7 +106,7 @@ def _validate_meta(
     if onnx.get("sha256") != _sha256(onnx_bytes):
         raise ValueError("model_meta onnx.sha256 does not match model.onnx contents")
     if onnx.get("input_name") != "waveform" or onnx.get("output_name") != "logits":
-        raise ValueError("model_meta onnx input/output names must be waveform/logits (R3)")
+        raise ValueError("model_meta onnx input/output names must be waveform/logits")
     return run_id
 
 

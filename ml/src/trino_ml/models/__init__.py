@@ -1,4 +1,4 @@
-"""Own models for Trino (T1.5, R5).
+"""Own models for Trino.
 
 Every model wraps the shared LogMelFrontend so the exact same log-mel
 computation runs in training, evaluation and ONNX export. Each model

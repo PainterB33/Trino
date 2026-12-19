@@ -1,4 +1,4 @@
-"""EfficientNet-B0 for Trino (T1.5, R5).
+"""EfficientNet-B0 for Trino.
 
 Transfer learning: timm efficientnet_b0 with ImageNet weights, 1 input
 channel (the log-mel spectrogram) and an N+1 head. Training runs in two

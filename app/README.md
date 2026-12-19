@@ -21,7 +21,7 @@ Android app that recognizes bird song offline and collects species in an album.
 ./gradlew assembleDebug
 ```
 
-## Spike check (T1.2)
+## Spike check
 
 Before real training, the debug build verifies that the ONNX front-end +
 model runs on the device and matches the PC. One-time setup:
@@ -42,6 +42,6 @@ Then install the debug build and launch the spike screen:
 adb shell am start -n io.github.PainterB33.trino/.SpikeActivity
 ```
 
-The screen shows the max logit difference vs the PC expected values (must be
-≤ 1e-4 for top-1 parity in later phases; for the spike record the numbers),
-whether top-1 matches, and the mean inference time in ms.
+The screen shows the max logit difference vs the PC expected values (the
+parity target is ≤ 1e-4; record the numbers), whether top-1 matches, and
+the mean inference time in ms.

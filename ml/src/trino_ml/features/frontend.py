@@ -1,4 +1,4 @@
-"""Log-mel front-end (reference R5).
+"""Log-mel front-end.
 
 The front-end is part of the model: the STFT is computed with fixed Conv1d
 kernels holding the DFT coefficients (periodic Hann window, reflect padding,

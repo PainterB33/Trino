@@ -1,4 +1,4 @@
-"""Leakage-free split assignment (R4): ~70% train / 15% val / 15% test,
+"""Leakage-free split assignment: ~70% train / 15% val / 15% test,
 seeded, grouped by author+place+duration when possible."""
 
 import hashlib
@@ -18,7 +18,7 @@ SEED = 42
 
 
 class SpeciesMismatchError(Exception):
-    """The species eligible under RN-01 do not match species.yaml."""
+    """The species eligible for the album do not match species.yaml."""
 
 
 def apply_merge(df: pd.DataFrame, merge: list[MergeRule]) -> pd.DataFrame:
@@ -117,7 +117,7 @@ def make_splits(
     expected = set(album_codes)
     if eligible != expected:
         raise SpeciesMismatchError(
-            f"RN-01 mismatch: only_eligible={sorted(eligible - expected)} "
+            f"album mismatch: only_eligible={sorted(eligible - expected)} "
             f"only_expected={sorted(expected - eligible)}"
         )
 

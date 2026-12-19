@@ -1,4 +1,4 @@
-"""Resumable training loop for the CNN and EfficientNet models (T1.5, R5).
+"""Resumable training loop for the CNN and EfficientNet models.
 
 Recipe: AdamW, cosine schedule with warmup, label smoothing 0.1, batch 64,
 early stopping on validation F1 macro. Waveform augmentations run on GPU
@@ -65,7 +65,7 @@ def load_noise_pool(
     max_windows: int = NOISE_POOL_WINDOWS,
 ) -> torch.Tensor:
     """Deterministic pool of ESC-50 train windows for additive-noise
-    augmentation (R4/R5). Returns float32 [n, window_samples]."""
+    augmentation. Returns float32 [n, window_samples]."""
     pq = data_dir / "negatives" / "windows.parquet"
     if not pq.exists():
         raise FileNotFoundError(f"{pq} not found; run 'trino-ml data pull' first.")
@@ -260,7 +260,7 @@ def run_training(
     device: torch.device | None = None,
     num_workers: int = 0,
 ) -> dict:
-    """Train cnn|effnet and publish runs/{run_id}/ to trino-runs (R5)."""
+    """Train cnn|effnet and publish runs/{run_id}/ to trino-runs."""
     if model_kind not in LR_BY_KIND:
         raise ValueError(f"unknown model kind {model_kind!r}")
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")

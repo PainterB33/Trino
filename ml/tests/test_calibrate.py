@@ -1,4 +1,4 @@
-"""Calibration tests (T1.7): temperature, tau selection, ECE and the
+"""Calibration tests: temperature, tau selection, ECE and the
 end-to-end run_calibrate on a fake compact dataset."""
 
 import inspect
@@ -32,7 +32,7 @@ N = 16000
 
 
 def test_choose_tau_signature_only_accepts_validation() -> None:
-    """The tau selector cannot receive test data (RN-09 guard, T1.7)."""
+    """The tau selector cannot receive test data."""
     params = set(inspect.signature(choose_tau).parameters)
     assert params == {"neg_val_scores", "bird_val_scores", "max_false_accept"}
     assert not any("test" in p for p in params)

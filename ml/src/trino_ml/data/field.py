@@ -1,11 +1,11 @@
-"""Field soundscape segments (R4): BirdSet NES test_5s positive segments.
+"""Field soundscape segments: BirdSet NES test_5s positive segments.
 
 `test_5s` is one tar.gz shard of 5 s soundscape .ogg files; its metadata
 parquet already has one row per segment with multilabel eBird codes. We keep
 only segments with at least one album species, store them as FLAC under
 trino-data/field/audio/, and write segments.parquet + field_support.csv.
 
-Field data is for evaluation only (RN-09, RNF-003): it is never used for
+Field data is for evaluation only: it is never used for
 training or tuning. Species with >= FIELD_EVALUABLE_MIN positive segments are
 evaluable in the field. Budget: field <= 0.3 GB in trino-data/field/.
 """

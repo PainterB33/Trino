@@ -1,6 +1,6 @@
-# Parity check — model.onnx on device vs PC (RNF-006)
+# Parity check — model.onnx on device vs PC
 
-Filled in during T1.10. The debug-only `ParityActivity` runs the 100
+The debug-only `ParityActivity` runs the 100
 golden clips (and their 48 kHz variants through the FIR resampler)
 through ONNX Runtime on the device and compares with
 `golden_expected.json` produced on the PC.
@@ -31,7 +31,7 @@ through ONNX Runtime on the device and compares with
 | Max \|logit diff\|, 32 kHz | 0.000007 | reported |
 | Max \|logit diff\|, 48 kHz | 0.000257 | reported |
 | Inference time, mean | 79.7 ms | reported |
-| Inference time, p95 | 204.6 ms | reported (R6: result shown ≤3 s) |
+| Inference time, p95 | 204.6 ms | reported (result must appear within 3 s) |
 
 ## Notes
 
@@ -40,4 +40,4 @@ through ONNX Runtime on the device and compares with
   `resample_poly`, JVM tests 3/3 vs reference vectors).
 - Debug build, CPU execution provider, 4 threads. Inference times are
   for the debug variant and are not representative of a release build.
-- Sign-off: Thomas — all gates passed.
+- Sign-off: all gates passed.

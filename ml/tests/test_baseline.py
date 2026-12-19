@@ -1,4 +1,4 @@
-"""Baseline training tests on a fake compact dataset (T1.4)."""
+"""Baseline training tests on a fake compact dataset."""
 
 import json
 from pathlib import Path

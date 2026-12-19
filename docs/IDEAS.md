@@ -1,4 +1,5 @@
 # Ideas
 
-Extra features or improvements that are not part of the current phase. They are
-collected here and only implemented if Thomas approves them explicitly.
+Extra features or improvements outside the current scope. They are
+collected here and implemented only when approved as part of a future
+phase.

@@ -1,9 +1,9 @@
-"""GPU batch augmentations for training (R5, T1.3).
+"""GPU batch augmentations for training.
 
 Applied per batch on the waveform tensor [batch, samples] before the
 front-end, plus SpecAugment on the log-mel after it. Every augmentation is
 toggled from configs/train.yaml; the numeric ranges below are starting
-points that T1.6 tunes one experiment at a time.
+points tuned one experiment at a time.
 
 All randomness comes from a caller-provided torch.Generator (CPU); the
 parameters are generated on CPU and moved to the batch device, so the same

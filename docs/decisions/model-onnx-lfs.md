@@ -1,12 +1,10 @@
-# `model.onnx` distributed via Git LFS (T1.10 decision)
-
-Consulted on: 2026-12-19.
+# `model.onnx` distributed via Git LFS
 
 ## The question
 
-T1.10 requires the exported `model.onnx` (21.3 MB for exp-04) to live in
-`app/app/src/main/assets/model/` inside the repository — the guide's
-`.gitignore` spec even carves out an exception for it
+The exported `model.onnx` (21.3 MB for exp-04) lives in
+`app/app/src/main/assets/model/` inside the repository — the
+`.gitignore` even carves out an exception for it
 (`!app/app/src/main/assets/model/model.onnx`). But the pre-commit hook
 `check-added-large-files` rejects any added file over 2 MB, so the model
 could not be committed.

@@ -1,4 +1,4 @@
-# T1.6 experiment 04 — no speaker simulation for effnet.
+# Experiment 04 — no speaker simulation for effnet.
 # Single change vs train.yaml: augment.speaker true -> false.
 # Speaker sim band-limits audio to 200 Hz-8 kHz plus synthetic reverb.
 # Many songbirds vocalize above 8 kHz (audio.yaml fmax is 15 kHz), so

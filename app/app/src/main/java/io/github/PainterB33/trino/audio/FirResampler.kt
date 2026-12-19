@@ -1,7 +1,7 @@
 package io.github.PainterB33.trino.audio
 
 /**
- * FIR resampler 48000 -> 32000 Hz (R6).
+ * FIR resampler 48000 -> 32000 Hz.
  *
  * Bit-compatible with `scipy.signal.resample_poly(x, up=2, down=3)`
  * (padtype='constant', the default): the 64-tap kernel is scipy's

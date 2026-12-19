@@ -130,7 +130,7 @@ class AugmentConfig(BaseModel):
 
 
 class TrainingConfig(BaseModel):
-    """Optimizer/loop hyperparameters (R5). `null` fields fall back to the
+    """Optimizer/loop hyperparameters. `null` fields fall back to the
     per-model defaults in trainer.py; experiment files override one key."""
 
     model_config = {"extra": "forbid"}
@@ -191,7 +191,7 @@ def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any
 
 def load_train_config(path: Path | None = None, config_dir: Path | None = None) -> TrainConfig:
     """Load train.yaml, optionally deep-merging an experiment override file
-    (exp_NN_*.yaml, T1.6). The override may contain any subset of the
+    (exp_NN_*.yaml). The override may contain any subset of the
     dataset/augment/training sections; unknown keys are rejected."""
     directory = config_dir or CONFIG_DIR
     base = _load_yaml(directory / "train.yaml")

@@ -1,7 +1,7 @@
-"""Classification metrics shared by baseline and neural models (R5).
+"""Classification metrics shared by baseline and neural models.
 
 Metrics are computed on the N+1 classes (species + no_bird); the official
-focal/field/rejection definitions live in the T1.8 evaluation.
+focal/field/rejection definitions live in the one-shot test evaluation.
 """
 
 import numpy as np
