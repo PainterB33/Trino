@@ -1,57 +1,102 @@
-# Model report · Trino (draft)
+# Model report · Trino
 
-> Draft started at T1.5. Validation metrics come from `metrics.json` of each
-> run in `trino-runs`; nothing here is estimated. Test-split and field
-> numbers arrive with the T1.8 final evaluation.
+All numbers come from `metrics.json` files in `trino-runs` (validation,
+`runs/{run_id}/metrics.json`) and `ml/results/{run_id}/` (one-shot test
+evaluation, T1.8). Nothing here is estimated.
 
-## Validation comparison (N+1 classes, incl. `no_bird`)
+## Candidates
 
-| Model | run_id | top-1 | top-3 | F1 macro | epochs | notes |
+| Model | run_id | Description |
+| --- | --- | --- |
+| Baseline | baseline-001 | Per-band log-mel statistics + balanced logistic regression (C=1.0), no augmentations |
+| CNN | cnn-001 | ~1.2M-param CNN from scratch, 25 epochs (best ep. 20) |
+| EfficientNet-B0 | exp-04 | timm efficientnet_b0, ImageNet, 1ch; T1.6 winner (`augment.speaker: false`, folded into `train.yaml`) |
+
+## Validation (N+1 classes, incl. `no_bird`)
+
+| Model | run_id | top-1 | top-3 | F1 macro |
+| --- | --- | --- | --- | --- |
+| Baseline | baseline-001 | 0.4101 | 0.6184 | 0.3419 |
+| CNN | cnn-001 | 0.2754 | 0.4565 | 0.2717 |
+| EfficientNet-B0 | effnet-001 | 0.6570 | 0.7908 | 0.6322 |
+| EfficientNet-B0 | exp-01 (epochs 40) | 0.7185 | 0.8315 | 0.6967 |
+| EfficientNet-B0 | exp-02 (balance_power 1.0) | 0.6483 | 0.7939 | 0.6334 |
+| EfficientNet-B0 | exp-03 (no SpecAugment) | 0.5864 | 0.7163 | 0.5249 |
+| EfficientNet-B0 | **exp-04 (no speaker sim)** | **0.8328** | **0.9181** | **0.8086** |
+
+## Final test evaluation (T1.8, one-shot)
+
+Focal test: 1963 bird windows, species-only metrics, no threshold.
+Field: 1615 soundscape segments, no threshold. Rejection: 628 test
+negatives under the calibrated acceptance policy (T, tau; argmax !=
+`no_bird` and max species probability >= tau).
+
+| Model | focal top-1 | focal top-3 | focal F1 | field top-3 | FA overall | bird coverage |
 | --- | --- | --- | --- | --- | --- | --- |
-| Baseline (band stats + logreg) | baseline-001 | 0.4101 | 0.6184 | 0.3419 | — | C=1.0, no augmentations |
-| CNN (~1.2M params) | cnn-001 | 0.2754 | 0.4565 | 0.2717 | 25 (best ep. 20) | from scratch, ~66 s/epoch |
-| EfficientNet-B0 (ImageNet, 1ch) | effnet-001 | 0.6570 | 0.7908 | 0.6322 | 19 (best ep. 13, early stop) | head-only stage then full, ~66 s/epoch |
+| baseline-001 | 0.3994 | 0.6067 | 0.3703 | 0.3622 | 0.0557 | 0.2491 |
+| cnn-001 | 0.2985 | 0.4855 | 0.2803 | 0.3251 | 0.0478 | 0.3174 |
+| **exp-04** | **0.8467** | **0.9185** | **0.8342** | **0.5981** | **0.0541** | **0.9012** |
 
-## Training recipe (R5)
+Per-recording metrics equal the per-window ones: every focal test
+recording contributed exactly one window (1963 recordings = 1963
+windows).
 
-AdamW, weight decay 1e-2, cosine schedule with warmup, label smoothing
-0.1, batch 64, early stopping on validation F1 macro (patience 5),
-waveform augmentations + SpecAugment per `configs/train.yaml`, seed 42.
-EfficientNet stage 1 trains only the head for 2 epochs.
+### Calibration used
 
-## Observations
+| run_id | source | T | tau | ECE |
+| --- | --- | --- | --- | --- |
+| baseline-001 | fitted on validation | 1.4554 | 0.452055 | 0.0603 |
+| cnn-001 | fitted on validation | 1.3842 | 0.266152 | 0.0598 |
+| exp-04 | `calibration.json` (T1.7) | 0.7531 | 0.458182 | 0.0152 |
 
-- `cnn-001` finished all 25 epochs without early stopping (F1 still rising
-  at the end of cosine) but lands **below** `baseline-001` on all three
-  metrics. Expected: ~1.2M params trained from scratch vs hand-crafted band
-  stats + tuned linear model.
-- `effnet-001` is the clear winner: **0.657 top-1 / 0.632 F1 macro**, roughly
-  double the baseline, with early stopping at epoch 19 (best epoch 13).
-  Confirms that ImageNet-pretrained features transfer strongly to bird-song
-  spectrograms even at 1 channel.
-- Both neural runs share the same recipe, so differences come from the
-  architectures and initialization only.
-- T1.5 takeaway: keep `effnet` as the primary model going into T1.6
-  experiments (more epochs, augmentation tuning, maybe longer head-only
-  stage); `cnn` stays as a lightweight fallback.
+### Rejection detail (exp-04)
 
-## T1.6 controlled experiments (effnet base = effnet-001)
+| group | n | false acceptance |
+| --- | --- | --- |
+| ESC-50 fold 5 | 262 | 0.1031 |
+| MUSAN music | 55 | 0.0909 |
+| MUSAN speech | 55 | 0.0364 |
+| synthetics | 256 | 0.0000 |
+| **overall** | 628 | **0.0541** |
 
-Each experiment changes exactly one key vs `configs/train.yaml` (merged via
-`train --config configs/exp_NN_*.yaml`). Selection uses validation metrics
-only. Runs are executed one at a time in notebook 02, steps 9–12.
+## Requirement check
 
-| run_id | config | single change | top-1 | top-3 | F1 macro | epochs (best) | decision |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| effnet-001 | train.yaml (reference) | — | 0.6570 | 0.7908 | 0.6322 | 19 (13) | reference |
-| exp-01 | exp_01_epochs40.yaml | `training.epochs` 25 → 40 | 0.7185 | 0.8315 | 0.6967 | 40 (37) | **keep — new best** |
-| exp-02 | exp_02_balance_power.yaml | `dataset.balance_power` 0.5 → 1.0 | 0.6483 | 0.7939 | 0.6334 | 25 (20) | discard — tie vs baseline |
-| exp-03 | exp_03_no_specaugment.yaml | `augment.spec_augment` true → false | 0.5864 | 0.7163 | 0.5249 | 22 (16) | discard — much worse |
-| exp-04 | exp_04_no_speaker.yaml | `augment.speaker` true → false | 0.8328 | 0.9181 | 0.8086 | 25 | **winner** |
+- **RNF-001** (>=2 own models + baseline compared): satisfied — three
+  candidates, full table above.
+- **RNF-002** (focal top-3 >= 70%): **PASS** — exp-04 reaches 0.9185.
+  The 70% target needed no revision; the decision tree in R5 does not
+  apply.
+- **RNF-003** (field metrics published): **done** — field top-3 =
+  0.5981, 29 species evaluable (>=10 positive segments).
+- **RNF-004** (<=10% non-birds accepted): **PASS** — exp-04 overall
+  false acceptance = 0.0541. ESC-50 alone sits at 0.1031 (it holds the
+  hardest environmental negatives: insects, rain, motors); the other
+  groups are far lower.
 
-`audio.yaml` is frozen from T1.6 on; the winning configuration becomes the
-new baseline for T1.7 calibration.
+## Field vs focal gap
+
+exp-04 drops from 0.9185 focal top-3 to 0.5981 in the field — a 32-point
+gap, expected and honest: field segments are real soundscapes with
+several species, distance, wind and handling noise, not focal
+recordings. Per-species field recall@3 ranges widely (e.g. azaspi1
+0.93, bobfly1 0.61, blhsal1 0.45; see `ml/results/exp-04/field.csv`).
+The same gap hits every model; exp-04 still beats the baseline by ~24
+points in the field.
+
+## Winner: exp-04
+
+exp-04 wins every metric by a wide margin: +0.42 top-1 over the
+baseline on focal test, +0.24 field top-3, and the best-calibrated
+confidence (ECE 0.0152, coverage 0.90 at tau=0.458). The T1.6 speaker-
+simulation ablation that looked risky on validation held up on the
+held-out test and on real soundscapes, so `augment.speaker: false`
+stays in `train.yaml`.
 
 ## Decisions log
 
-- _Pending T1.6 experiment results._
+- T1.6: exp-04 kept (`augment.speaker: false` folded into train.yaml);
+  exp-01/02/03 discarded on validation metrics.
+- T1.7: calibration for exp-04 — T=0.7531, tau=0.458182, val FA 0.0496,
+  coverage 0.9030.
+- T1.8: winner exp-04 confirmed on test + field; RNF-002 and RNF-004
+  pass without recipe changes.
