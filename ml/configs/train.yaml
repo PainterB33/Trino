@@ -14,7 +14,7 @@ augment:
   additive_noise: true  # ESC-50 train windows at SNR 10-30 dB
   lowpass: true         # random low-pass, cutoff 6-16 kHz (all classes, R4)
   eq_tilt: true         # random spectral tilt
-  speaker: true         # 200 Hz-8 kHz band + short synthetic reverb
+  speaker: false        # 200 Hz-8 kHz band + short synthetic reverb (off: exp-04 winner)
   spec_augment: true    # applied on the log-mel after the front-end
 
 # Loop / optimizer hyperparameters (R5). `null` means "model default"

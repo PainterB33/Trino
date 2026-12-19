@@ -44,10 +44,10 @@ only. Runs are executed one at a time in notebook 02, steps 9–12.
 | run_id | config | single change | top-1 | top-3 | F1 macro | epochs (best) | decision |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | effnet-001 | train.yaml (reference) | — | 0.6570 | 0.7908 | 0.6322 | 19 (13) | reference |
-| exp-01 | exp_01_epochs40.yaml | `training.epochs` 25 → 40 | — | — | — | — | pending |
-| exp-02 | exp_02_balance_power.yaml | `dataset.balance_power` 0.5 → 1.0 | — | — | — | — | pending |
-| exp-03 | exp_03_no_specaugment.yaml | `augment.spec_augment` true → false | — | — | — | — | pending |
-| exp-04 | exp_04_no_speaker.yaml | `augment.speaker` true → false | — | — | — | — | pending |
+| exp-01 | exp_01_epochs40.yaml | `training.epochs` 25 → 40 | 0.7185 | 0.8315 | 0.6967 | 40 (37) | **keep — new best** |
+| exp-02 | exp_02_balance_power.yaml | `dataset.balance_power` 0.5 → 1.0 | 0.6483 | 0.7939 | 0.6334 | 25 (20) | discard — tie vs baseline |
+| exp-03 | exp_03_no_specaugment.yaml | `augment.spec_augment` true → false | 0.5864 | 0.7163 | 0.5249 | 22 (16) | discard — much worse |
+| exp-04 | exp_04_no_speaker.yaml | `augment.speaker` true → false | 0.8328 | 0.9181 | 0.8086 | 25 | **winner** |
 
 `audio.yaml` is frozen from T1.6 on; the winning configuration becomes the
 new baseline for T1.7 calibration.

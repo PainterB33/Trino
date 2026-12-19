@@ -32,11 +32,30 @@ def _bird_audio_rel(label: str, window_id: str) -> str:
     return f"audio/{label}/{window_id}.flac"
 
 
-def _negative_audio_rel(source: str, category: str, window_id: str) -> str:
+def negative_audio_rel(source: str, category: str, window_id: str) -> str:
     if source == "esc50":
         return f"audio/esc50/{window_id}.flac"
     category = category.removeprefix("musan_")
     return f"audio/musan/{category}/{window_id}.flac"
+
+
+def read_window(path: Path, sample_rate: int, window_samples: int) -> np.ndarray:
+    """Read one FLAC window as float32 mono of exactly `window_samples`."""
+    audio, sr = sf.read(str(path), dtype="float32", always_2d=False)
+    if audio.ndim > 1:
+        audio = audio.mean(axis=1)
+    if sr != sample_rate:
+        from trino_ml.data.negatives import resample_to_32k
+
+        audio = resample_to_32k(audio.astype(np.float32), sr)
+    n = window_samples
+    if len(audio) < n:
+        padded = np.zeros(n, dtype=np.float32)
+        padded[: len(audio)] = audio
+        audio = padded
+    elif len(audio) > n:
+        audio = audio[:n]
+    return np.ascontiguousarray(audio, dtype=np.float32)
 
 
 def load_catalog(
@@ -79,7 +98,7 @@ def load_catalog(
                 WindowRef(
                     path=data_dir
                     / "negatives"
-                    / _negative_audio_rel(str(row.source), str(row.category), str(row.window_id)),
+                    / negative_audio_rel(str(row.source), str(row.category), str(row.window_id)),
                     label_idx=no_bird_idx,
                     group=str(row.source_file),
                 )
@@ -185,21 +204,7 @@ class WindowDataset(Dataset):
         return counts
 
     def _read_window(self, path: Path) -> np.ndarray:
-        audio, sr = sf.read(str(path), dtype="float32", always_2d=False)
-        if audio.ndim > 1:
-            audio = audio.mean(axis=1)
-        if sr != self.sample_rate:
-            from trino_ml.data.negatives import resample_to_32k
-
-            audio = resample_to_32k(audio.astype(np.float32), sr)
-        n = self.window_samples
-        if len(audio) < n:
-            padded = np.zeros(n, dtype=np.float32)
-            padded[: len(audio)] = audio
-            audio = padded
-        elif len(audio) > n:
-            audio = audio[:n]
-        return np.ascontiguousarray(audio, dtype=np.float32)
+        return read_window(path, self.sample_rate, self.window_samples)
 
     def __getitem__(self, index: int):
         if index >= self.n_real:

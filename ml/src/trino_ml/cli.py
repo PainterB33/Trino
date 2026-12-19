@@ -318,6 +318,41 @@ def train_cmd(
     )
 
 
+@app.command("calibrate")
+def calibrate_cmd(
+    run_id: str = typer.Option(..., "--run-id"),
+    runs_dir: str | None = typer.Option(None, "--runs-dir"),
+    force: bool = typer.Option(False, "--force", help="Recompute even if calibration.json exists."),
+    num_workers: int = typer.Option(2, "--num-workers", help="DataLoader workers."),
+) -> None:
+    """Fit temperature T and rejection threshold tau on validation (T1.7).
+
+    Writes runs/{run_id}/calibration.json and uploads it to trino-runs.
+    Only validation data is used; the test split stays untouched (RN-09).
+    """
+    from trino_ml.train import calibrate as calibrate_mod
+
+    settings = Settings()
+    configs = load_configs()
+    runs_root = Path(runs_dir) if runs_dir else paths.runs_dir()
+    summary = calibrate_mod.run_calibrate(
+        settings,
+        configs,
+        paths.data_dir(),
+        runs_root,
+        run_id,
+        force=force,
+        num_workers=num_workers,
+    )
+    if summary.get("skipped"):
+        raise typer.Exit(code=0)
+    typer.echo(
+        f"calibrate done: run_id={summary['run_id']} "
+        f"T={summary['temperature']:.4f} tau={summary['tau']:.6f} "
+        f"ece={summary['ece']:.4f}"
+    )
+
+
 @app.command("spike-export")
 def spike_export_cmd(out: str | None = None) -> None:
     """Export spike_model.onnx, spike_input.wav and spike_expected.json."""
