@@ -341,6 +341,7 @@ def run_export(
         )
 
     eval_dir = run_dir / "eval"
+    eval_dir.mkdir(parents=True, exist_ok=True)
     metrics_path = eval_dir / "metrics.json"
     cm_path = eval_dir / "confusion_matrix.png"
     for path, remote in (

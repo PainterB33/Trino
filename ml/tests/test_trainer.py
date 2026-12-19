@@ -311,3 +311,19 @@ def test_run_training_aborts_on_nonfinite_loss(env, monkeypatch) -> None:
     # aborted before any checkpoint was written
     assert not (runs_root / run_id / "last.pt").exists()
     assert not (runs_root / run_id / "metrics.json").exists()
+
+
+def test_download_remote_creates_parent_dirs(tmp_path: Path, monkeypatch) -> None:
+    """Regression (T1.9): eval artifacts live under runs/{id}/eval/, which may
+    not exist locally yet; _download_remote must create the parent dirs
+    instead of failing silently inside its except."""
+    import huggingface_hub
+
+    cached = tmp_path / "cached.bin"
+    cached.write_bytes(b"payload")
+    monkeypatch.setattr(huggingface_hub, "hf_hub_download", lambda **kw: str(cached))
+
+    settings = Settings(hf_token=None, hf_data_repo=None, hf_runs_repo=None)
+    dest = tmp_path / "runs" / "exp-04" / "eval" / "metrics.json"
+    assert trainer._download_remote(settings, "repo", "runs/exp-04/eval/metrics.json", dest)
+    assert dest.read_bytes() == b"payload"

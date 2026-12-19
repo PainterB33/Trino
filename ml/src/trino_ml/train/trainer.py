@@ -187,6 +187,7 @@ def _download_remote(settings: Settings, repo_id: str, path_in_repo: str, dest: 
             repo_type=settings.hf_runs_repo_type,
             token=settings.hf_token,
         )
+        dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(Path(got).read_bytes())
         return True
     except Exception:  # noqa: BLE001 - resume is best-effort
