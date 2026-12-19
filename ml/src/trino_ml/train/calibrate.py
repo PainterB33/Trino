@@ -175,7 +175,7 @@ def risk_coverage_curve(
     return out
 
 
-class _PathDataset(Dataset):
+class PathDataset(Dataset):
     """FLAC windows addressed by explicit paths (negative groups)."""
 
     def __init__(
@@ -197,7 +197,7 @@ class _PathDataset(Dataset):
         return torch.from_numpy(audio), label
 
 
-class _SyntheticDataset(Dataset):
+class SyntheticDataset(Dataset):
     """Deterministic synthetic negatives generated on the fly (R4)."""
 
     def __init__(
@@ -225,15 +225,17 @@ class _SyntheticDataset(Dataset):
         return torch.from_numpy(audio), self.no_bird_idx
 
 
-def _negative_val_items(data_dir: Path, no_bird_idx: int) -> dict[str, list[tuple[Path, int]]]:
-    """Validation negatives grouped for per-source false-acceptance stats."""
+def negative_items(
+    data_dir: Path, split: str, no_bird_idx: int
+) -> dict[str, list[tuple[Path, int]]]:
+    """Negative windows of one split grouped for per-source stats."""
     pq = data_dir / "negatives" / "windows.parquet"
     if not pq.exists():
         raise FileNotFoundError(f"{pq} not found; run 'trino-ml data pull' first.")
     df = pd.read_parquet(pq)
-    df = df[df["split"] == "val"]
+    df = df[df["split"] == split]
     if df.empty:
-        raise ValueError("no validation negatives found in negatives/windows.parquet")
+        raise ValueError(f"no {split} negatives found in negatives/windows.parquet")
     groups: dict[str, list[tuple[Path, int]]] = {}
     for row in df.sort_values("window_id").itertuples(index=False):
         source = str(row.source)
@@ -351,12 +353,12 @@ def run_calibrate(
     bird_logits, bird_y = _collect_logits(model, bird_ds, device, num_workers)
     print(f"  birds val: {len(bird_y)} windows", flush=True)
 
-    neg_groups = _negative_val_items(data_dir, no_bird_idx)
+    neg_groups = negative_items(data_dir, "val", no_bird_idx)
     neg_logits_parts, neg_y_parts, neg_group_names = [], [], []
     for group, items in sorted(neg_groups.items()):
         logits, ys = _collect_logits(
             model,
-            _PathDataset(items, audio.sample_rate, audio.window_samples),
+            PathDataset(items, audio.sample_rate, audio.window_samples),
             device,
             num_workers,
         )
@@ -368,7 +370,7 @@ def run_calibrate(
     neg_y = np.concatenate(neg_y_parts)
     neg_group_arr = np.asarray(neg_group_names)
 
-    synth_ds = _SyntheticDataset(
+    synth_ds = SyntheticDataset(
         synthetic_per_kind,
         audio.seed + 1_000_003,
         audio.sample_rate,

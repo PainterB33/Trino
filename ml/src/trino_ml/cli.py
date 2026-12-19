@@ -353,6 +353,51 @@ def calibrate_cmd(
     )
 
 
+@app.command("evaluate")
+def evaluate_cmd(
+    run_id: str = typer.Option(..., "--run-id"),
+    final: bool = typer.Option(False, "--final", help="Run the one-shot test evaluation (RN-09)."),
+    allow_rerun: bool = typer.Option(
+        False,
+        "--allow-rerun",
+        help="Re-run even if runs/{run_id}/eval/ already exists.",
+    ),
+    runs_dir: str | None = typer.Option(None, "--runs-dir"),
+    num_workers: int = typer.Option(2, "--num-workers", help="DataLoader workers."),
+) -> None:
+    """One-shot test/field/rejection evaluation; writes runs/{run_id}/eval/
+    and uploads it to trino-runs (T1.8)."""
+    if not final:
+        typer.echo(
+            "[FAIL] evaluate only runs with --final: it measures the held-out "
+            "test split once per run (RN-09)"
+        )
+        raise typer.Exit(code=1)
+    from trino_ml.train import evaluate as evaluate_mod
+
+    settings = Settings()
+    configs = load_configs()
+    runs_root = Path(runs_dir) if runs_dir else paths.runs_dir()
+    summary = evaluate_mod.run_evaluate(
+        settings,
+        configs,
+        paths.data_dir(),
+        runs_root,
+        run_id,
+        final=True,
+        allow_rerun=allow_rerun,
+        num_workers=num_workers,
+    )
+    if summary.get("skipped"):
+        raise typer.Exit(code=0)
+    typer.echo(
+        f"evaluate done: run_id={summary['run_id']} model={summary['model']} "
+        f"top1={summary['top1']:.4f} top3={summary['top3']:.4f} "
+        f"f1={summary['f1_macro']:.4f} field_top3={summary['field_top3']:.4f} "
+        f"fa={summary['false_acceptance']:.4f} coverage={summary['bird_coverage']:.4f}"
+    )
+
+
 @app.command("spike-export")
 def spike_export_cmd(out: str | None = None) -> None:
     """Export spike_model.onnx, spike_input.wav and spike_expected.json."""
