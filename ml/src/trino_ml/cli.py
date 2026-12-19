@@ -398,6 +398,39 @@ def evaluate_cmd(
     )
 
 
+@app.command("export")
+def export_cmd(
+    run_id: str = typer.Option(..., "--run-id"),
+    runs_dir: str | None = typer.Option(None, "--runs-dir"),
+    force: bool = typer.Option(False, "--force", help="Re-export even if bundle.zip exists."),
+    golden_clips: int = typer.Option(100, "--golden-clips", help="Focal test clips in golden/."),
+) -> None:
+    """Export a finished torch run to ONNX and pack bundle.zip for the app
+    (T1.9). Requires evaluate --final and calibrate to have run first."""
+    from trino_ml.train import export as export_mod
+
+    settings = Settings()
+    configs = load_configs()
+    runs_root = Path(runs_dir) if runs_dir else paths.runs_dir()
+    summary = export_mod.run_export(
+        settings,
+        configs,
+        paths.data_dir(),
+        runs_root,
+        run_id,
+        force=force,
+        golden_n=golden_clips,
+    )
+    if summary.get("skipped"):
+        raise typer.Exit(code=0)
+    typer.echo(
+        f"export done: run_id={summary['run_id']} model={summary['model']} "
+        f"onnx={summary['onnx_mb']:.1f} MB bundle={summary['bundle_mb']:.1f} MB "
+        f"parity_max_diff={summary['max_parity_diff']:.2e} "
+        f"golden={summary['golden_clips']}"
+    )
+
+
 @app.command("spike-export")
 def spike_export_cmd(out: str | None = None) -> None:
     """Export spike_model.onnx, spike_input.wav and spike_expected.json."""
