@@ -1,0 +1,30 @@
+# Training-time dataset and augmentation settings.
+# Experiment configs (exp_NN_*.yaml) override single keys on top of
+# this file; audio.yaml stays frozen.
+dataset:
+  samples_per_epoch: null        # null -> number of windows in the split
+  max_windows_per_recording: 4   # cap of windows per recording per epoch
+  synthetic_prob: 0.1            # fraction of no_bird draws that are synthetic
+  include_negatives: true
+  balance_power: 0.5             # class quota weight = freq^-power (0.5 = sqrt)
+
+augment:
+  time_shift: true      # random circular shift (+-2 s)
+  gain: true            # random gain +-6 dB
+  additive_noise: true  # ESC-50 train windows at SNR 10-30 dB
+  lowpass: true         # random low-pass, cutoff 6-16 kHz (all classes)
+  eq_tilt: true         # random spectral tilt
+  speaker: false        # 200 Hz-8 kHz band + short synthetic reverb (off: exp-04 winner)
+  spec_augment: true    # applied on the log-mel after the front-end
+
+# Loop / optimizer hyperparameters. `null` means "model default"
+# (cnn lr=1e-3, effnet lr=3e-4, effnet head-only stage = 2 epochs).
+training:
+  epochs: 25                  # max epochs; early stop on val F1 may end sooner
+  patience: 5                 # early-stop patience on val F1 macro
+  batch_size: 64
+  lr: null                    # null -> per-model default
+  head_only_epochs: null      # null -> 2 (effnet stage 1); ignored by cnn
+  max_batches_per_epoch: null # null -> full epoch (smoke caps at 8)
+  val_max_batches: null       # null -> full val split (smoke caps at 4)
+  pretrained: true            # ImageNet init for effnet; ignored by cnn

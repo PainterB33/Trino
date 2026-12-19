@@ -1,4 +1,4 @@
-"""Dataset lock, pull and status (T0.11, RNF-016).
+"""Dataset lock, pull and status.
 
 `data lock` seals trino-data: per-folder file counts and bytes, row counts of
 the parquet manifests, sha256 of the CSV/parquet manifests, the sha of the

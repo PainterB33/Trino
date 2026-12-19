@@ -1,4 +1,4 @@
-"""Bird-window extraction (R4): 5 s FLAC windows centered on detected events,
+"""Bird-window extraction: 5 s FLAC windows centered on detected events,
 leakage-free splits, per-species caps to respect the size budget."""
 
 import json
@@ -23,7 +23,7 @@ HOP_LONG_EVENT_S = 2.5
 MERGE_GAP_S = 5.0
 MAX_WINDOWS_PER_RECORDING = 2
 SMOKE_MAX_RECORDINGS = 200
-EST_BYTES_PER_WINDOW = 180_000  # measured ~172 KB/window on BirdSet NES (T0.8)
+EST_BYTES_PER_WINDOW = 180_000  # measured ~172 KB/window on BirdSet NES
 AUDIO_SUFFIXES = {".ogg", ".flac", ".wav"}
 
 

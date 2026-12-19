@@ -1,4 +1,4 @@
-"""Environment-variable configuration (R7). No secrets in the repo."""
+"""Environment-variable configuration. No secrets in the repo."""
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict

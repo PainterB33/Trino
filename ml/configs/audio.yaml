@@ -1,5 +1,4 @@
-# Fixed audio parameters (reference R2 of the development guide).
-# Frozen at T1.6; until then they only change with Thomas's approval.
+# Fixed audio parameters. Changing them requires re-exporting the model.
 sample_rate: 32000          # Hz, mono
 window_seconds: 5
 window_samples: 160000      # 5 s * 32000 Hz

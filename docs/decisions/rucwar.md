@@ -1,6 +1,4 @@
-# `rucwar` vs `rucwar1` decision (T0.6)
-
-Consulted on: 2026-12-16.
+# `rucwar` vs `rucwar1` decision
 
 ## The question
 
@@ -35,7 +33,7 @@ The eBird taxonomy lists them as **two different species**:
 - The digit in `rucwar1` is only an eBird disambiguation suffix (the base
   code `rucwar` was already taken), not a subspecies or group code.
 
-Counts in `species_counts.csv` (after T0.5 filters):
+Counts in `species_counts.csv` (after the license/author filters):
 `rucwar` 135 recordings / 31 authors; `rucwar1` 174 recordings / 68 authors.
 
 ## Options
@@ -55,6 +53,6 @@ empty and N = 61 after the `yebela1` exclusion (not 62, and not 60).
 
 ## Decision
 
-**Thomas decided: keep both** (2026-12-16). `merge` stays empty in
-`species.yaml`; the album keeps `rucwar` and `rucwar1` as separate species.
-Final N = 61 (the original 62 minus `yebela1`).
+**Keep both.** `merge` stays empty in `species.yaml`; the album keeps
+`rucwar` and `rucwar1` as separate species. Final N = 61 (the original 62
+minus `yebela1`).

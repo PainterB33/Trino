@@ -16,3 +16,7 @@ def compact_dir() -> Path:
 
 def data_dir() -> Path:
     return Path(os.environ.get("TRINO_DATA_DIR", "/content/data"))
+
+
+def runs_dir() -> Path:
+    return Path(os.environ.get("TRINO_RUNS_DIR", "/content/runs"))

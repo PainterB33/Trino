@@ -1,0 +1,7 @@
+# Experiment 04 — no speaker simulation for effnet.
+# Single change vs train.yaml: augment.speaker true -> false.
+# Speaker sim band-limits audio to 200 Hz-8 kHz plus synthetic reverb.
+# Many songbirds vocalize above 8 kHz (audio.yaml fmax is 15 kHz), so
+# this ablation tests whether the band-limit hurts high-frequency species.
+augment:
+  speaker: false

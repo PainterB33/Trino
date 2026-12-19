@@ -1,6 +1,4 @@
-# How BirdSet is loaded (T0.5 decision)
-
-Consulted on: 2026-12-16.
+# How BirdSet is loaded
 
 ## What is on Hugging Face
 
@@ -18,9 +16,9 @@ relevant branches:
 2. Hugging Face itself no longer serves the dataset: it responds
    `Dataset scripts are no longer supported, but found BirdSet.py`. The
    dataset card notes that BirdSet supports `datasets<=3.6.0` and Colab ships
-   `datasets==5.0.1`. The guide's plan A (datasets 2.x + trust_remote_code)
-   is unviable without forcing a `datasets` downgrade in Colab, which could
-   break other preinstalled packages.
+   `datasets==5.0.1`. The originally planned approach (datasets 2.x +
+   trust_remote_code) is unviable without forcing a `datasets` downgrade
+   in Colab, which could break other preinstalled packages.
 3. Project rule: remote code is never executed. Downloading concrete files
    by sha is safer and more auditable than running an entire script.
 
@@ -43,10 +41,10 @@ relevant branches:
   `detected_events` ([start, end] pairs in s, from bambird),
   `event_cluster`, `peaks`, `recordist`, `order`, `species_group`, `genus`.
 - `test_5s` is for soundscapes: in the script `ebird_code` comes out `None`
-  and the multilabel labels are in `ebird_code_multilabel`. It will be used
-  at T0.10.
+  and the multilabel labels are in `ebird_code_multilabel`. It is reserved
+  for field evaluation.
 - Revision pinned in `sources.yaml`: `806ed2cda4ddcbe6efa194ccafff930aa0e557ce`
-  (head of the `data` branch on 2026-12-16).
+  (head of the `data` branch when pinned).
 
 ## Decision
 
@@ -55,19 +53,19 @@ Plan B: direct file download with `huggingface_hub.hf_hub_download`
 `trino-ml data fetch-birdset` command downloads the 3 metadata parquets and
 the 22 audio shards into `/content/raw/birdset/NES/`; with `--smoke` it
 downloads only the metadata and the first train shard (~1.1 GB). tar.gz
-extraction will be done on demand by the task that needs it (T0.8), not at
-download time.
+extraction is done on demand when the audio is needed, not at download
+time.
 
 `trino-ml data manifest` only needs `NES_metadata_train.parquet`
 (3 MB): the manifest can be built in full even without the audio.
 
-## `yebela1` exclusion (Thomas's decision, T0.5)
+## `yebela1` exclusion
 
-When building the manifest with the guide's filters (no ND license, no
+When building the manifest with the album filters (no ND license, no
 author), `yebela1` was left with only 11 of its 195 NES recordings: 184 have
 no `recordist`. Since they fall below `min_recordings: 80`, the species is
-left out of the album and **N = 61** (not 62 as Annex A suggested, which
-counts unfiltered recordings). The project was not extended to recover
-authors via the xeno-canto API. `yebela1` moves to `out_of_album_codes` in
-`species.yaml` and can serve as an informative "other bird". Full details in
-`docs/DATA_CARD.md`.
+left out of the album and **N = 61** (not 62 as the unfiltered album list
+suggested, which counts recordings before filtering). The project was not
+extended to recover authors via the xeno-canto API. `yebela1` moves to
+`out_of_album_codes` in `species.yaml` and can serve as an informative
+"other bird". Full details in `docs/DATA_CARD.md`.

@@ -13,10 +13,13 @@ venv/
 /data/
 /runs/
 /golden/
+/spike/
 *.pt
 *.flac
 *.ogg
 *.wav
+*.onnx
+!app/app/src/main/assets/model/model.onnx
 
 # Secrets and local config
 .env

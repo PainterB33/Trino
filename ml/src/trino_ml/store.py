@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from huggingface_hub import HfApi
+from huggingface_hub import CommitOperationAdd, HfApi
 
 from trino_ml.settings import Settings
 
@@ -31,5 +31,28 @@ def upload_file(
         path_in_repo=path_in_repo,
         repo_id=repo_id,
         repo_type=repo_type,
+        commit_message=commit_message,
+    )
+
+
+def upload_files(
+    files: list[tuple[Path, str]],
+    repo_id: str,
+    repo_type: str,
+    settings: Settings,
+    commit_message: str,
+) -> None:
+    """Upload several files in a single repo commit.
+
+    `files` is a list of (local_path, path_in_repo). One commit per call —
+    HF rate-limits commit creation, so callers should batch per epoch.
+    """
+    api_for(settings).create_commit(
+        repo_id=repo_id,
+        repo_type=repo_type,
+        operations=[
+            CommitOperationAdd(path_in_repo=path_in_repo, path_or_fileobj=str(local_path))
+            for local_path, path_in_repo in files
+        ],
         commit_message=commit_message,
     )

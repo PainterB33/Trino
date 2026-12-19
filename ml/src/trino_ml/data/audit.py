@@ -1,4 +1,4 @@
-"""Leakage audit for splits.csv (R4 / RN-09).
+"""Leakage audit for splits.csv.
 
 Hard failures: a recording_id appearing in more than one split, and
 duplicate audio files by content hash (when an audio dir is given).

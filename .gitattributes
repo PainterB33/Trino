@@ -11,5 +11,5 @@
 *.flac binary
 *.ogg binary
 *.wav binary
-*.onnx binary
+*.onnx filter=lfs diff=lfs merge=lfs -text
 *.zip binary

@@ -1,0 +1,6 @@
+# Experiment 01 — longer cosine schedule for effnet.
+# Single change vs train.yaml: training.epochs 25 -> 40.
+# effnet-001 early-stopped at epoch 19 while F1 was still improving;
+# a longer schedule slows the LR decay and gives the backbone more room.
+training:
+  epochs: 40

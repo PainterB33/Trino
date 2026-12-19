@@ -1,4 +1,4 @@
-"""Negative-class windows (R4): ESC-50 non-bird classes + MUSAN music/speech.
+"""Negative-class windows: ESC-50 non-bird classes + MUSAN music/speech.
 
 ESC-50 (GitHub, pinned revision): 5 s clips at 44.1 kHz. Bird-related classes
 (chirping_birds, rooster, hen, crow) are excluded so they cannot leak into the

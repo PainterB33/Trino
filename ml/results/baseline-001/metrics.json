@@ -1,0 +1,129 @@
+{
+  "run_id": "baseline-001",
+  "model": "baseline",
+  "checkpoint": "model.joblib",
+  "created_utc": "2026-12-19T16:10:07+00:00",
+  "git_commit": "f1a1a868b2a7c3d587c997b02ed21e68c85bfefe",
+  "n_classes": 62,
+  "labels": [
+    "acowoo",
+    "andsol1",
+    "azaspi1",
+    "banana",
+    "blhsal1",
+    "bobfly1",
+    "bugtan",
+    "butsal1",
+    "ccbfin",
+    "clcrob",
+    "colcha1",
+    "compau",
+    "compot1",
+    "cotfly1",
+    "ducfly",
+    "goftyr1",
+    "grekis",
+    "grnjay",
+    "grtgra",
+    "gryhaw2",
+    "gycwor1",
+    "houwre",
+    "laufal1",
+    "linwoo1",
+    "littin1",
+    "melbla1",
+    "melwar1",
+    "obnthr1",
+    "oliwoo1",
+    "orcpar",
+    "plawre1",
+    "rawwre1",
+    "rcatan1",
+    "rinkin1",
+    "roahaw",
+    "rotbec",
+    "rtlhum",
+    "ruboro1",
+    "rubwre1",
+    "rucspa1",
+    "rucwar",
+    "rucwar1",
+    "rumfly1",
+    "sibtan2",
+    "sltred",
+    "socfly1",
+    "squcuc1",
+    "sthwoo1",
+    "strsal1",
+    "tenwar",
+    "trokin",
+    "trsowl",
+    "wewpew",
+    "whfpar1",
+    "whiwre1",
+    "whtdov",
+    "yebori1",
+    "yefgra1",
+    "yehcar1",
+    "yelwar",
+    "yetvir",
+    "no_bird"
+  ],
+  "no_bird_index": 61,
+  "calibration": {
+    "source": "fitted_on_validation",
+    "temperature": 1.4553881461401081,
+    "tau": 0.4520546820750743,
+    "ece": 0.06028202159079843
+  },
+  "focal_test": {
+    "n_windows": 1963,
+    "no_bird_argmax_rate": 0.012226184411614875,
+    "top1": 0.39938869077941924,
+    "top3": 0.6067244014263882,
+    "f1_macro": 0.3702801420733067
+  },
+  "recordings": {
+    "n_recordings": 1963,
+    "top1": 0.39938869077941924,
+    "top3": 0.6067244014263882,
+    "f1_macro": 0.3702801420733067
+  },
+  "field": {
+    "n_segments": 1615,
+    "top3_accuracy": 0.3622291021671827,
+    "evaluable_species": 29,
+    "evaluable_min_segments": 10
+  },
+  "rejection": {
+    "n_negatives": 628,
+    "false_acceptance": 0.05573248407643312,
+    "by_group": {
+      "esc50": {
+        "n": 262,
+        "false_acceptance": 0.10305343511450382
+      },
+      "musan_music": {
+        "n": 55,
+        "false_acceptance": 0.01818181818181818
+      },
+      "musan_speech": {
+        "n": 55,
+        "false_acceptance": 0.0
+      },
+      "synthetic": {
+        "n": 256,
+        "false_acceptance": 0.02734375
+      }
+    },
+    "bird_coverage": 0.24910850738665308,
+    "rnf004_max_false_acceptance": 0.1
+  },
+  "artifacts": [
+    "metrics.json",
+    "confusion_matrix.png",
+    "per_species.csv",
+    "field.csv",
+    "report.md"
+  ]
+}
