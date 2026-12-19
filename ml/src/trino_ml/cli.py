@@ -448,6 +448,38 @@ def spike_export_cmd(out: str | None = None) -> None:
     )
 
 
+@app.command("import-run")
+def import_run_cmd(
+    bundle: str = typer.Argument(..., help="Path to bundle.zip downloaded from trino-runs."),
+    repo_root: str | None = typer.Option(
+        None, "--repo-root", help="Repo root (default: current directory)."
+    ),
+) -> None:
+    """Validate bundle.zip and install the model, metrics and golden set
+    into the repo (T1.10). Run from the repo root after downloading
+    exports/{run_id}/bundle.zip from Hugging Face."""
+    from trino_ml import importer
+
+    root = Path(repo_root) if repo_root else Path.cwd()
+    summary = importer.import_run(Path(bundle), root)
+    typer.echo(
+        f"import-run done: run_id={summary['run_id']} kind={summary['model_kind']} "
+        f"labels={summary['n_labels']} golden={summary['golden_clips']} "
+        f"onnx={summary['onnx_mb']:.1f} MB"
+    )
+    typer.echo(f"  model -> {summary['destinations']['model']}")
+    typer.echo(f"  metrics -> {summary['destinations']['results']} and site/data/")
+    typer.echo(f"  golden_expected.json -> {summary['destinations']['evidence']}")
+    typer.echo(f"  golden clips -> {summary['destinations']['golden']} (gitignored)")
+    if summary["needs_git_add_f"]:
+        typer.echo(
+            "warning: .gitignore blocks these paths; stage them with:",
+            err=True,
+        )
+        for rel in summary["needs_git_add_f"]:
+            typer.echo(f"  git add -f {rel}", err=True)
+
+
 @app.command("audit-splits")
 def audit_splits_cmd(
     splits_path: str | None = None,

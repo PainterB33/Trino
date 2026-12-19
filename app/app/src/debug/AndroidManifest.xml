@@ -5,6 +5,9 @@
         <activity
             android:name=".SpikeActivity"
             android:exported="true" />
+        <activity
+            android:name=".ParityActivity"
+            android:exported="true" />
     </application>
 
 </manifest>
