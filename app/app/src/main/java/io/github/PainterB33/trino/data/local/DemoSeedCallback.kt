@@ -69,6 +69,7 @@ class DemoSeedCallback
                 deleted = getBoolean("deleted"),
                 updatedAt = Instant.parse(getString("updatedAt")).toEpochMilli(),
                 syncState = getString("syncState"),
+                inferenceMs = if (isNull("inferenceMs")) null else getDouble("inferenceMs"),
             )
 
         private fun JSONObject.toDiscoveryEntity(): DiscoveryEntity =

@@ -27,6 +27,7 @@ data class ListeningEntity(
     val deleted: Boolean,
     val updatedAt: Long,
     val syncState: String,
+    val inferenceMs: Double?,
 )
 
 /**

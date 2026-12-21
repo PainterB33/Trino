@@ -66,6 +66,7 @@ def main() -> None:
                 "timestamp": iso(timestamp),
                 "modelVersion": model_version,
                 "durationMs": 5000,
+                "inferenceMs": round(rng.uniform(30.0, 300.0), 1),
                 "lat": None,
                 "lon": None,
                 "deleted": False,

@@ -23,6 +23,7 @@ fun ListeningRecord.toEntity(): ListeningEntity =
         deleted = deleted,
         updatedAt = updatedAt.toEpochMilli(),
         syncState = syncState.name,
+        inferenceMs = inferenceMs,
     )
 
 fun ListeningEntity.toDomain(): ListeningRecord =
@@ -41,6 +42,7 @@ fun ListeningEntity.toDomain(): ListeningRecord =
         deleted = deleted,
         updatedAt = Instant.ofEpochMilli(updatedAt),
         syncState = SyncState.valueOf(syncState),
+        inferenceMs = inferenceMs,
     )
 
 fun Discovery.toEntity(): DiscoveryEntity =

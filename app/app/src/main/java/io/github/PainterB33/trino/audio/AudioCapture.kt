@@ -36,7 +36,7 @@ class AudioCapture
     @Inject
     constructor(
         @param:ApplicationContext private val context: Context,
-    ) {
+    ) : AudioSource {
         sealed interface CaptureState {
             data object Idle : CaptureState
 
@@ -62,7 +62,7 @@ class AudioCapture
          * [CaptureState.Failed] (and an empty flow) when the permission is
          * missing or no usable input config exists — it never crashes.
          */
-        fun start(): Flow<FloatArray> =
+        override fun start(): Flow<FloatArray> =
             callbackFlow {
                 if (!hasMicPermission()) {
                     _state.value = CaptureState.Failed("microphone permission not granted")

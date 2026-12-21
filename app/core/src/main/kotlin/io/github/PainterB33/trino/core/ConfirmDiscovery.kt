@@ -13,6 +13,8 @@ data class ConfirmationRequest(
     val timestamp: Instant? = null,
     val lat: Double? = null,
     val lon: Double? = null,
+    /** Model inference latency in milliseconds, when measured. */
+    val inferenceMs: Double? = null,
 )
 
 /** Result of [ConfirmDiscovery.confirm]. */
@@ -57,6 +59,7 @@ class ConfirmDiscovery(
                 lat = request.lat,
                 lon = request.lon,
                 updatedAt = timestamp,
+                inferenceMs = request.inferenceMs,
             )
 
         var discovery: Discovery? = null

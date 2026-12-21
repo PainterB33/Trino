@@ -28,6 +28,8 @@ data class ListeningRecord(
     val deleted: Boolean = false,
     val updatedAt: Instant,
     val syncState: SyncState = SyncState.PENDING,
+    /** Wall time the model inference took, in milliseconds. */
+    val inferenceMs: Double? = null,
 )
 
 /** A species discovered once per owner; the key is (ownerId, speciesCode). */
