@@ -94,14 +94,15 @@ class AudioCapture
         private fun openSession(): Session? {
             val audioManager = context.getSystemService(AudioManager::class.java)
             val source =
-                if (audioManager
-                        ?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED)
-                        ?.equals("true", ignoreCase = true) == true
-                ) {
-                    MediaRecorder.AudioSource.UNPROCESSED
-                } else {
-                    MediaRecorder.AudioSource.VOICE_RECOGNITION
-                }
+                MicSourceOverride.forcedSource
+                    ?: if (audioManager
+                            ?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED)
+                            ?.equals("true", ignoreCase = true) == true
+                    ) {
+                        MediaRecorder.AudioSource.UNPROCESSED
+                    } else {
+                        MediaRecorder.AudioSource.VOICE_RECOGNITION
+                    }
             for (rate in SAMPLE_RATE_CANDIDATES) {
                 openSessionAt(rate, source)?.let { return it }
             }

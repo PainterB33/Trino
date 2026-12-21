@@ -11,6 +11,9 @@
         <activity
             android:name=".SpectrogramActivity"
             android:exported="true" />
+        <activity
+            android:name=".InferenceLogActivity"
+            android:exported="true" />
     </application>
 
 </manifest>
