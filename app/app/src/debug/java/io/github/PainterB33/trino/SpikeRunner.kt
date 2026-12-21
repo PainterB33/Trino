@@ -26,9 +26,10 @@ internal object SpikeRunner {
     fun run(assets: AssetManager): SpikeResult {
         val modelBytes = assets.open(MODEL_ASSET).use { it.readBytes() }
         val samples = parseWavFloat32(assets.open(WAV_ASSET).use { it.readBytes() })
-        val expected = parseExpectedLogits(
-            assets.open(JSON_ASSET).bufferedReader().use { it.readText() }
-        )
+        val expected =
+            parseExpectedLogits(
+                assets.open(JSON_ASSET).bufferedReader().use { it.readText() },
+            )
 
         val env = ai.onnxruntime.OrtEnvironment.getEnvironment()
         ai.onnxruntime.OrtSession.SessionOptions().use { options ->
@@ -76,7 +77,10 @@ internal object SpikeRunner {
         return FloatArray(array.length()) { array.getDouble(it).toFloat() }
     }
 
-    private fun maxAbsDiff(a: FloatArray, b: FloatArray): Float {
+    private fun maxAbsDiff(
+        a: FloatArray,
+        b: FloatArray,
+    ): Float {
         require(a.size == b.size) { "logits size mismatch" }
         var max = 0f
         for (i in a.indices) {

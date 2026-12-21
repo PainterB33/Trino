@@ -45,12 +45,13 @@ private fun ParityScreen() {
 
     LaunchedEffect(Unit) {
         try {
-            report = withContext(Dispatchers.IO) {
-                ParityRunner.run(context) { done, t ->
-                    progress = done
-                    total = t
+            report =
+                withContext(Dispatchers.IO) {
+                    ParityRunner.run(context) { done, t ->
+                        progress = done
+                        total = t
+                    }
                 }
-            }
         } catch (e: Exception) {
             error = e.message ?: e.javaClass.simpleName
         }

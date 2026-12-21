@@ -44,13 +44,14 @@ internal object ParityRunner {
         context: Context,
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     ): ParityReport {
-        val goldenDir = findGoldenDir(context)
-            ?: error(
-                "golden set not found. Push it with:\n" +
-                    "  adb push golden /sdcard/Android/data/" +
-                    "${context.packageName}/files/$GOLDEN_DIR_NAME\n" +
-                    "or to /sdcard/Download/$GOLDEN_DIR_NAME (needs all-files access)."
-            )
+        val goldenDir =
+            findGoldenDir(context)
+                ?: error(
+                    "golden set not found. Push it with:\n" +
+                        "  adb push golden /sdcard/Android/data/" +
+                        "${context.packageName}/files/$GOLDEN_DIR_NAME\n" +
+                        "or to /sdcard/Download/$GOLDEN_DIR_NAME (needs all-files access).",
+                )
         val expected = JSONObject(File(goldenDir, "golden_expected.json").readText())
         val clips = expected.getJSONArray("clips")
         val windowSamples = expected.getInt("window_samples")
@@ -74,13 +75,14 @@ internal object ParityRunner {
     }
 
     private fun findGoldenDir(context: Context): File? {
-        val candidates = listOf(
-            File(context.getExternalFilesDir(null), GOLDEN_DIR_NAME),
-            File(
-                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                GOLDEN_DIR_NAME,
-            ),
-        )
+        val candidates =
+            listOf(
+                File(context.getExternalFilesDir(null), GOLDEN_DIR_NAME),
+                File(
+                    Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                    GOLDEN_DIR_NAME,
+                ),
+            )
         return candidates.firstOrNull { File(it, "golden_expected.json").isFile }
     }
 
@@ -93,8 +95,8 @@ internal object ParityRunner {
         onProgress: (Int, Int) -> Unit,
     ): ParityReport {
         val total = clips.length()
-        var top1_32 = 0
-        var top1_48 = 0
+        var top1At32k = 0
+        var top1At48k = 0
         var maxDiff32 = 0f
         var maxDiff48 = 0f
         val inferenceNanos = ArrayList<Long>(total * 2)
@@ -110,7 +112,7 @@ internal object ParityRunner {
                 val logits32 = infer(session, env, samples32, inferenceNanos, warmup = !warmed)
                 warmed = true
 
-                if (argmax(logits32) == clip.getInt("top1_idx")) top1_32++
+                if (argmax(logits32) == clip.getInt("top1_idx")) top1At32k++
                 maxDiff32 = maxOf(maxDiff32, maxAbsDiff(logits32, clip.getJSONArray("logits")))
 
                 val decoded48 = decodePcm(File(goldenDir, clip.getString("file_48k")).path)
@@ -120,7 +122,7 @@ internal object ParityRunner {
                 val samples48 = toModelInput(decoded48.samples, decoded48.sampleRate, windowSamples)
                 val logits48 = infer(session, env, samples48, inferenceNanos)
 
-                if (argmax(logits48) == clip.getInt("top1_idx_48k")) top1_48++
+                if (argmax(logits48) == clip.getInt("top1_idx_48k")) top1At48k++
                 maxDiff48 = maxOf(maxDiff48, maxAbsDiff(logits48, clip.getJSONArray("logits_48k")))
             } catch (e: Exception) {
                 errors.add("$id: ${e.message ?: e.javaClass.simpleName}")
@@ -131,16 +133,17 @@ internal object ParityRunner {
         val times = inferenceNanos.sorted()
         return ParityReport(
             clipsTotal = total,
-            top1Match32 = top1_32,
-            top1Match48 = top1_48,
+            top1Match32 = top1At32k,
+            top1Match48 = top1At48k,
             maxDiff32 = maxDiff32,
             maxDiff48 = maxDiff48,
             meanInferenceMs = if (times.isEmpty()) 0.0 else times.average() / 1_000_000.0,
-            p95InferenceMs = if (times.isEmpty()) {
-                0.0
-            } else {
-                times[(times.size * 95 / 100).coerceAtMost(times.size - 1)] / 1_000_000.0
-            },
+            p95InferenceMs =
+                if (times.isEmpty()) {
+                    0.0
+                } else {
+                    times[(times.size * 95 / 100).coerceAtMost(times.size - 1)] / 1_000_000.0
+                },
             inferenceRuns = times.size,
             goldenDir = goldenDir.absolutePath,
             errors = errors,
@@ -148,15 +151,20 @@ internal object ParityRunner {
     }
 
     /** Bring decoded PCM to the model window: resample 48 kHz, pad/truncate. */
-    private fun toModelInput(samples: DoubleArray, sampleRate: Int, windowSamples: Int): FloatArray {
-        val at32k = if (sampleRate == FirResampler.INPUT_SAMPLE_RATE) {
-            FirResampler.resample48to32k(samples)
-        } else {
-            require(sampleRate == FirResampler.OUTPUT_SAMPLE_RATE) {
-                "unexpected sample rate $sampleRate (expected 32000 or 48000)"
+    private fun toModelInput(
+        samples: DoubleArray,
+        sampleRate: Int,
+        windowSamples: Int,
+    ): FloatArray {
+        val at32k =
+            if (sampleRate == FirResampler.INPUT_SAMPLE_RATE) {
+                FirResampler.resample48to32k(samples)
+            } else {
+                require(sampleRate == FirResampler.OUTPUT_SAMPLE_RATE) {
+                    "unexpected sample rate $sampleRate (expected 32000 or 48000)"
+                }
+                samples
             }
-            samples
-        }
         val out = FloatArray(windowSamples)
         val n = minOf(at32k.size, windowSamples)
         for (i in 0 until n) out[i] = at32k[i].toFloat()
@@ -187,7 +195,10 @@ internal object ParityRunner {
         error("unreachable")
     }
 
-    private fun maxAbsDiff(a: FloatArray, expected: org.json.JSONArray): Float {
+    private fun maxAbsDiff(
+        a: FloatArray,
+        expected: org.json.JSONArray,
+    ): Float {
         var max = 0f
         for (i in a.indices) {
             max = maxOf(max, kotlin.math.abs(a[i] - expected.getDouble(i).toFloat()))
@@ -201,7 +212,10 @@ internal object ParityRunner {
         return best
     }
 
-    private class Pcm(val samples: DoubleArray, val sampleRate: Int)
+    private class Pcm(
+        val samples: DoubleArray,
+        val sampleRate: Int,
+    )
 
     /** Decode an audio file to mono PCM via MediaExtractor + MediaCodec. */
     private fun decodePcm(path: String): Pcm {
@@ -237,16 +251,21 @@ internal object ParityRunner {
         }
     }
 
-    private fun decodeLoop(extractor: MediaExtractor, codec: MediaCodec): Pcm {
+    private fun decodeLoop(
+        extractor: MediaExtractor,
+        codec: MediaCodec,
+    ): Pcm {
         val out = ByteArrayOutputStream(1 shl 20)
         var inputDone = false
         var outputDone = false
-        var sampleRate = runCatching {
-            codec.outputFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-        }.getOrDefault(0)
-        var isFloat = runCatching {
-            codec.outputFormat.getInteger(MediaFormat.KEY_PCM_ENCODING) == PCM_ENCODING_FLOAT
-        }.getOrDefault(false)
+        var sampleRate =
+            runCatching {
+                codec.outputFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+            }.getOrDefault(0)
+        var isFloat =
+            runCatching {
+                codec.outputFormat.getInteger(MediaFormat.KEY_PCM_ENCODING) == PCM_ENCODING_FLOAT
+            }.getOrDefault(false)
         val bufferInfo = MediaCodec.BufferInfo()
         val timeoutUs = 10_000L
 
@@ -269,24 +288,26 @@ internal object ParityRunner {
                 MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
                     val f = codec.outputFormat
                     sampleRate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-                    isFloat = runCatching {
-                        f.getInteger(MediaFormat.KEY_PCM_ENCODING) == PCM_ENCODING_FLOAT
-                    }.getOrDefault(false)
+                    isFloat =
+                        runCatching {
+                            f.getInteger(MediaFormat.KEY_PCM_ENCODING) == PCM_ENCODING_FLOAT
+                        }.getOrDefault(false)
                 }
-                else -> if (outIndex >= 0) {
-                    if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0) {
-                        val buffer = codec.getOutputBuffer(outIndex)!!
-                        val chunk = ByteArray(bufferInfo.size)
-                        buffer.position(bufferInfo.offset)
-                        buffer.limit(bufferInfo.offset + bufferInfo.size)
-                        buffer.get(chunk)
-                        out.write(chunk)
+                else ->
+                    if (outIndex >= 0) {
+                        if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0) {
+                            val buffer = codec.getOutputBuffer(outIndex)!!
+                            val chunk = ByteArray(bufferInfo.size)
+                            buffer.position(bufferInfo.offset)
+                            buffer.limit(bufferInfo.offset + bufferInfo.size)
+                            buffer.get(chunk)
+                            out.write(chunk)
+                        }
+                        codec.releaseOutputBuffer(outIndex, false)
+                        if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) {
+                            outputDone = true
+                        }
                     }
-                    codec.releaseOutputBuffer(outIndex, false)
-                    if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) {
-                        outputDone = true
-                    }
-                }
             }
         }
 

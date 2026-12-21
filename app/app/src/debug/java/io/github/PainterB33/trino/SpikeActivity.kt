@@ -39,9 +39,10 @@ private fun SpikeScreen() {
 
     LaunchedEffect(Unit) {
         try {
-            result = withContext(Dispatchers.IO) {
-                SpikeRunner.run(context.assets)
-            }
+            result =
+                withContext(Dispatchers.IO) {
+                    SpikeRunner.run(context.assets)
+                }
         } catch (e: Exception) {
             error = e.message ?: e.javaClass.simpleName
         }
@@ -57,10 +58,12 @@ private fun SpikeScreen() {
                     buildString {
                         appendLine("max |logits diff| vs PC: ${"%.6f".format(r.maxAbsDiff)}")
                         appendLine("top-1 match: ${if (r.top1Match) "YES" else "NO"}")
-                        appendLine("inference: ${"%.1f".format(r.meanInferenceMs)} ms " +
-                            "(mean of ${r.timedRuns}, warmup ${r.warmupRuns})")
+                        appendLine(
+                            "inference: ${"%.1f".format(r.meanInferenceMs)} ms " +
+                                "(mean of ${r.timedRuns}, warmup ${r.warmupRuns})",
+                        )
                         appendLine("model: ${r.onnxBytes / 1_000_000} MB")
-                    }
+                    },
                 )
             }
             else -> Text("Running ONNX inference...")
