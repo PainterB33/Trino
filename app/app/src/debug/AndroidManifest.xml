@@ -8,6 +8,9 @@
         <activity
             android:name=".ParityActivity"
             android:exported="true" />
+        <activity
+            android:name=".SpectrogramActivity"
+            android:exported="true" />
     </application>
 
 </manifest>
