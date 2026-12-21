@@ -144,15 +144,19 @@ class ListenController
                     discoveryBanner = discovery ?: _ui.value.discoveryBanner,
                     silent = false,
                 )
-            if (tick.result is RecognitionResult.Accepted) {
-                // Once a species is accepted the identification is done:
-                // stop listening so the result does not keep flipping.
+            // A confident verdict ends the session: an accepted species
+            // is the answer, and a confident not-a-bird is final too —
+            // staying alive would only give noise more chances to flip
+            // the result. Only Uncertain keeps listening.
+            if (tick.result is RecognitionResult.Accepted ||
+                tick.result == RecognitionResult.NotBird
+            ) {
                 stop()
                 return
             }
             // Give up honestly instead of guessing forever: after enough
-            // analyzed windows (or silent stretches) without an
-            // acceptance, end the session and keep the last message.
+            // analyzed windows (or silent stretches) without a verdict,
+            // end the session and keep the last message.
             eventsWithoutAccept++
             if (eventsWithoutAccept >= MAX_EVENTS_WITHOUT_ACCEPT) {
                 stop()
@@ -165,9 +169,9 @@ class ListenController
 
             /**
              * Pipeline events (~1/s: inferences or silence gates) without
-             * an Accepted result before the session stops on its own —
-             * roughly 30 s of listening.
+             * a verdict before the session stops on its own — roughly
+             * 20 s of listening.
              */
-            const val MAX_EVENTS_WITHOUT_ACCEPT = 30
+            const val MAX_EVENTS_WITHOUT_ACCEPT = 20
         }
     }
