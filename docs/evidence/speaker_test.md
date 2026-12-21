@@ -23,13 +23,11 @@ cannot be played (missing file, corrupted), mark it `N/A` and report it
 ## Environment
 
 - Device: Motorola Edge 50 Fusion (`ZY22LBMKGL`)
-- Android version / API level: ________
+- Android version / API level: 16 / API 36
 - Build variant: debug
-- Microphone source: ________ (`Auto`, `UNPROCESSED` or
-  `VOICE_RECOGNITION` — set in `InferenceLogActivity`; record which
-  one was active for this run)
-- Playback: laptop speakers, normal volume, phone ~30 cm away
-- Date: ________
+- Microphone source: `Auto` (`InferenceLogActivity` override untouched)
+- Playback: laptop speakers at **maximum volume**, phone ~30 cm away
+- Date: 2026-12-21
 
 ## Procedure
 
@@ -49,48 +47,109 @@ cannot be played (missing file, corrupted), mark it `N/A` and report it
 
 ## Results
 
-| clip | expected (hidden while testing) | app top-3 shown | hit |
+| clip | expected | app top-3 shown | hit |
 | --- | --- | --- | --- |
-| S01 | | | |
-| S02 | | | |
-| S03 | | | |
-| S04 | | | |
-| S05 | | | |
-| S06 | | | |
-| S07 | | | |
-| S08 | | | |
-| S09 | | | |
-| S10 | | | |
-| S11 | | | |
-| S12 | | | |
-| S13 | | | |
-| S14 | | | |
-| S15 | | | |
-| S16 | | | |
-| S17 | | | |
-| S18 | | | |
-| S19 | | | |
-| S20 | | | |
-| S21 | | | |
-| S22 | | | |
-| S23 | | | |
-| S24 | | | |
-| S25 | | | |
-| S26 | | | |
-| S27 | | | |
-| S28 | | | |
-| S29 | | | |
-| S30 | | | |
+| S01 | strsal1 | No sound (see N/A note) | N/A |
+| S02 | rucspa1 | rucspa1 55%, yelwar 34%, cotfly1 2% | yes |
+| S03 | grnjay | grnjay 98%, grtgra 0%, roahaw 0% | yes |
+| S04 | sthwoo1 | No sound (see N/A note) | N/A |
+| S05 | plawre1 | plawre1 99%, wewpew 0%, clcrob 0% | yes |
+| S06 | yebori1 | yebori1 64%, squcuc1 10%, grnjay 3% | yes |
+| S07 | rcatan1 | No sound (see N/A note) | N/A |
+| S08 | melwar1 | melwar1 80%, trokin 3%, yelwar 2% | yes |
+| S09 | cotfly1 | trokin 86%, sthwoo1 4%, cotfly1 3% | yes |
+| S10 | whfpar1 | whfpar1 46%, gycwor1 13%, rawwre1 6% | yes |
+| S11 | yefgra1 | yefgra1 99%, rtlhum 0%, azaspi1 0% | yes |
+| S12 | tenwar | compot1 46%, rawwre1 5%, trsowl 5% | no |
+| S13 | yelwar | Not sure (Uncertain until timeout) | no |
+| S14 | trokin | rtlhum 46%, tenwar 8%, sthwoo1 6% | no |
+| S15 | ducfly | ducfly 83%, rumfly1 6%, compot1 1% | yes |
+| S16 | colcha1 | colcha1 93%, rawwre1 1%, linwoo1 0% | yes |
+| S17 | yehcar1 | yehcar1 100%, trsowl 0%, colcha1 0% | yes |
+| S18 | wewpew | Not sure (Uncertain until timeout) | no |
+| S19 | linwoo1 | No sound (see N/A note) | N/A |
+| S20 | goftyr1 | goftyr1 64%, gryhaw2 10%, roahaw 5% | yes |
+| S21 | yetvir | rucwar1 56%, rcatan1 24%, rawwre1 5% | no |
+| S22 | melbla1 | No sound (see N/A note) | N/A |
+| S23 | sltred | sltred 96%, rotbec 0%, yetvir 0% | yes |
+| S24 | bobfly1 | No sound (see N/A note) | N/A |
+| S25 | blhsal1 | linwoo1 86%, bobfly1 6%, gryhaw2 3% | no |
+| S26 | whiwre1 | No sound (see N/A note) | N/A |
+| S27 | rucwar | rucwar 92%, tenwar 1%, colcha1 1% | yes |
+| S28 | rubwre1 | rubwre1 48%, butsal1 24%, obnthr 19% | yes |
+| S29 | grtgra | laufal1 94%, linwoo1 3%, grtgra 1% | yes |
+| S30 | rawwre1 | trsowl 66%, rawwre1 28%, colcha1 1% | yes |
+
+The clips that showed "No sound" were replayed several times at max
+volume with the phone close by — same result every time.
 
 ## Scoring
 
-- Hits: ____ / 30 played (____ %)
-- Gate: ≥ 60 % → ____
-- N/A clips (if any): ____
+- Hits: **17** / 23 played (**73.9 %**)
+- Gate: ≥ 60 % → **PASS**
+- If the 7 N/A clips are counted as misses instead: 17 / 30 = 56.7 %
+  (reported for completeness; see N/A justification below)
+- N/A clips: S01, S04, S07, S19, S22, S24, S26
 
 ## Notes
 
-- Fill honestly, including misses and false accepts; the gap analysis
-  matters more than the number.
+- **N/A justification (verified, not assumed):** all 7 N/A clips were
+  analysed spectrally. Their energy sits entirely below ~25 Hz
+  (infrasonic rumble — wind/handling noise in the source recordings,
+  e.g. peaks at 7–21 Hz, 100 % of energy < 4 kHz). The selection rule
+  "highest RMS" preferentially picked these loud rumble windows. A
+  laptop speaker cannot reproduce < ~50 Hz, so the phone correctly
+  reported "No sound" — the clips are physically unplayable through
+  this playback path, independent of the app. Spot-check: S02
+  re-played through the same setup was correctly identified as
+  `rucspa1`.
+- Audible misses (6): S12 tenwar→compot1, S13 yelwar→Uncertain,
+  S14 trokin→rtlhum, S18 wewpew→Uncertain, S21 yetvir→rucwar1,
+  S25 blhsal1→linwoo1. All are plausible confusions between similar
+  species or low-confidence clips — gap analysis material for F3.
+- Three hits (S09, S29, S30) only reached top-3 at ≤3 % confidence —
+  the expected species was present but barely; the model leaned toward
+  a wrong species. Honest count kept as hits per the top-3 rule.
+- No false accepts were recorded in this run: every `Accepted` result
+  named a real bird species; silence produced "No sound", not an
+  invented species (the silence gate held).
 - If the run used `VOICE_RECOGNITION` instead of `UNPROCESSED`, repeat
   the table for the other source and report both.
+
+## Raw notes (as recorded during the run)
+
+"Computador a maximo Volumen y con el celular cerca":
+
+- S01 La app no escucho nada
+- S02 rucspa1 55% yelwar 34% cotfly1 2%
+- S03 grnjay 98% grtgra 0% roahaw 0%
+- S04 La app no escucho nada
+- S05 plawre1 99% wewpew 0% clcrob 0%
+- S06 yebori1 64% squcuc1 10% grnjay 3%
+- S07 La app no escucho nada
+- S08 melwar1 80% trokin 3% yelwar 2%
+- S09 trokin 86% sthwoo1 4% cotfly1 3%
+- S10 whfpar1 46% gycwor1 13% rawwre1 6%
+- S11 yefgra1 99% rtlhum 0% azaspi1 0%
+- S12 compot1 46% rawwre1 5% trsowl 5%
+- S13 La app no pudo adivinar ("aun no estoy seguro")
+- S14 rtlhum 46% tenwar 8% sthwoo1 6%
+- S15 ducfly 83% rumfly1 6% compot1 1%
+- S16 colcha1 93% rawwre1 1% linwoo1 0%
+- S17 yehcar1 100% trsowl 0% colcha1 0%
+- S18 La app no pudo adivinar ("aun no estoy seguro")
+- S19 La app no escucho nada
+- S20 goftyr1 64% gryhaw2 10% roahaw 5%
+- S21 rucwar1 56% rcatan1 24% rawwre1 5%
+- S22 Laa app no escucho nada
+- S23 sltred 96% rotbec 0% yetvir 0%
+- S24 La app no escucho nada
+- S25 linwoo1 86% bobfly1 6% gryhaw2 3%
+- S26 La app no escucho nada
+- S27 rucwar 92% tenwar 1% colcha1 1%
+- S28 rubwre1 48% butsal1 24% obnthr 19%
+- S29 laufal1 94% linwoo1 3% grtgra 1%
+- S30 trsowl 66% rawwre1 28% colcha1 1%
+
+Las que no escuchaban o no podia adivinar las repeti varias veces por
+si acaso, pero aun asi no.

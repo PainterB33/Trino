@@ -31,19 +31,19 @@ inferences and are excluded.
 - Device: Motorola Edge 50 Fusion (`ZY22LBMKGL`)
 - Build variant: debug (CPU execution provider, 4 intra-op threads)
 - Model: `exp-04` (`model_version` in model_meta.json)
-- Date: ________
+- Date: 2026-12-21
 
 ## Results
 
 | metric | value |
 | --- | --- |
-| inferences recorded | ____ |
-| mean inferenceMs | ____ ms |
-| p50 | ____ ms |
-| p95 | ____ ms |
-| p99 | ____ ms |
-| max | ____ ms |
-| gate p95 ≤ 3000 ms | ____ |
+| inferences recorded | 201 |
+| mean inferenceMs | 72.0 ms |
+| p50 | 56.1 ms |
+| p95 | 304.8 ms |
+| p99 | 316.7 ms |
+| max | 320.6 ms |
+| gate p95 ≤ 3000 ms | PASS |
 
 ## Notes
 
