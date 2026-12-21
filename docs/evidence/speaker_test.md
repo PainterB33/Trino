@@ -113,6 +113,11 @@ volume with the phone close by — same result every time.
 - No false accepts were recorded in this run: every `Accepted` result
   named a real bird species; silence produced "No sound", not an
   invented species (the silence gate held).
+- Microphone source: `Auto`. Audio-policy logs show this device
+  resolves `Auto` to `UNPROCESSED` (`src:UNPROCESSED` in dumpsys
+  audio), so this run already exercised the unprocessed path.
+  `VOICE_RECOGNITION` was not compared — the automated A/B attempt was
+  abandoned (timing desync); noted as a limitation, not a gate.
 - If the run used `VOICE_RECOGNITION` instead of `UNPROCESSED`, repeat
   the table for the other source and report both.
 
