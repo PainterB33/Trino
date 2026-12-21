@@ -3,23 +3,28 @@ package io.github.PainterB33.trino.ui.spectrogram
 import kotlin.math.roundToInt
 
 /**
- * Custom spectrogram colormap: luminance increases monotonically from
- * black (silence) through indigo, magenta and orange to pale yellow
- * (loud). Values are packed as ARGB ints so this stays usable from JVM
- * tests (no android.graphics dependency).
+ * Custom spectrogram colormap designed for the sky-blue panel
+ * background: silence maps EXACTLY to the panel background color so a
+ * quiet scene shows plain blue, and energy ramps through mint and
+ * light greens to a deep green. On a light background the loud end
+ * must be DARK to keep contrast — the ramp is inverted compared to
+ * the usual dark-theme inferno maps. Keep STOPS[0] in sync with
+ * `spectrogramBackground` in SpectrogramView.
+ * Values are packed as ARGB ints so this stays usable from JVM tests
+ * (no android.graphics dependency).
  */
 object SpectrogramColors {
     private val STOPS =
         listOf(
-            0.00f to 0x000004,
-            0.20f to 0x1B0C41,
-            0.40f to 0x4A0C6B,
-            0.55f to 0x781C6D,
-            0.70f to 0xA52C60,
-            0.82f to 0xCF4446,
-            0.91f to 0xED6925,
-            0.96f to 0xFB9B06,
-            1.00f to 0xFCFFA4,
+            // Must equal spectrogramBackground (0xFFB7DDF2) so silence
+            // renders as the plain panel color.
+            0.00f to 0xB7DDF2,
+            0.15f to 0xC4E6D2,
+            0.35f to 0x93D0A6,
+            0.55f to 0x54B56B,
+            0.75f to 0x2E8F4E,
+            0.88f to 0x1B6B3C,
+            1.00f to 0x0C4A26,
         )
 
     /** Builds a [size]-entry ARGB lookup table, index 0 = quietest. */

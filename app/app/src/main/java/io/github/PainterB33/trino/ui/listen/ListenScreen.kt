@@ -144,6 +144,8 @@ private fun StatusText(ui: ListenController.UiState) {
         when {
             ui.phase == ListenController.Phase.FAILED ->
                 stringResource(R.string.mic_error, ui.failureReason ?: "?")
+            ui.phase == ListenController.Phase.LISTENING && ui.silent ->
+                stringResource(R.string.no_signal_message)
             ui.phase == ListenController.Phase.LISTENING ->
                 stringResource(R.string.listening_status)
             ui.latestResult == null -> stringResource(R.string.listening_idle)

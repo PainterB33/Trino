@@ -15,7 +15,7 @@ class SpectrogramRendererTest {
         pixels: IntArray,
         x: Int,
         r: Int,
-    ): Int = pixels[x * 4 + (4 - 1 - r)]
+    ): Int = pixels[(4 - 1 - r) * 8 + x]
 
     @Test
     fun quietColumnRendersBlackAndLoudRendersBright() {

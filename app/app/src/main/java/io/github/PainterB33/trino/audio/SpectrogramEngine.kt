@@ -46,7 +46,7 @@ class SpectrogramEngine(
 
     /** Feeds one chunk; returns the spectrogram columns it completes. */
     fun process(samples: FloatArray): List<FloatArray> {
-        require(samples.isNotEmpty()) { "cannot process an empty chunk" }
+        if (samples.isEmpty()) return emptyList()
         ensurePendingCapacity(pendingLength + samples.size)
         samples.copyInto(pending, pendingLength)
         pendingLength += samples.size
@@ -85,19 +85,19 @@ class SpectrogramEngine(
     }
 
     private fun columnFromSpectrum(): FloatArray {
-        val sums = DoubleArray(rows)
-        val counts = IntArray(rows)
+        // Max (not mean) per row: a log-frequency row groups many bins and
+        // a tonal source only heats a few of them; averaging in dB would
+        // dilute the peak below the display floor.
+        val peaks = FloatArray(rows) { EMPTY_CELL_DB }
         val half = fftSize / 2
         for (bin in 1..half) {
             val row = binToRow[bin]
             if (row < 0) continue
             val magnitude = hypot(re[bin].toDouble(), im[bin].toDouble()) / fftSize
-            sums[row] += AMPLITUDE_TO_DB * log10(maxOf(magnitude, MAGNITUDE_FLOOR))
-            counts[row]++
+            val db = (AMPLITUDE_TO_DB * log10(maxOf(magnitude, MAGNITUDE_FLOOR))).toFloat()
+            if (db > peaks[row]) peaks[row] = db
         }
-        return FloatArray(rows) { row ->
-            if (counts[row] == 0) EMPTY_CELL_DB else (sums[row] / counts[row]).toFloat()
-        }
+        return peaks
     }
 
     private fun buildBinToRow(

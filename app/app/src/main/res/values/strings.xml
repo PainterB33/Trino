@@ -5,6 +5,7 @@
     <string name="listen_start">Listen</string>
     <string name="listen_stop">Stop</string>
     <string name="listening_status">Listening… play or imitate a bird song</string>
+    <string name="no_signal_message">No sound detected — move closer to the source</string>
     <string name="listening_idle">Tap Listen and play a bird song near the phone</string>
     <string name="candidates_header">Top candidates</string>
     <string name="uncertain_message">Not sure yet — keep listening</string>

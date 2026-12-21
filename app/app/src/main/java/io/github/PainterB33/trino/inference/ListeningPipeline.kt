@@ -39,6 +39,20 @@ class ListeningPipeline
             val confirmation: Confirmation,
         )
 
+        /**
+         * Outcome of feeding one chunk once the pipeline is warm:
+         * [Inferred] carries a completed analysis, [Silent] means the
+         * window's energy stayed below [MIN_WINDOW_RMS] so the model was
+         * never invoked (silence is not a listening and persists nothing).
+         */
+        sealed interface PipelineEvent {
+            data class Inferred(
+                val tick: Tick,
+            ) : PipelineEvent
+
+            data object Silent : PipelineEvent
+        }
+
         class Session internal constructor(
             internal val policy: RecognitionPolicy,
             internal val buffer: CircularBuffer,
@@ -60,14 +74,15 @@ class ListeningPipeline
             )
 
         /**
-         * Feeds one audio chunk. Returns a [Tick] when an inference just
-         * completed, null otherwise.
+         * Feeds one audio chunk. Returns a [PipelineEvent] when an
+         * analysis point was reached (inference or silence gate), null
+         * otherwise.
          */
         suspend fun processChunk(
             session: Session,
             chunk: FloatArray,
             ownerId: String,
-        ): Tick? {
+        ): PipelineEvent? {
             session.buffer.write(chunk)
             session.samplesSinceWindow += chunk.size
             if (!session.buffer.isFull || session.samplesSinceWindow < INFER_EVERY_SAMPLES) {
@@ -75,6 +90,18 @@ class ListeningPipeline
             }
             session.samplesSinceWindow = 0
             val window = session.buffer.latest(modelMeta.windowSamples)
+            return if (rms(window) < MIN_WINDOW_RMS) {
+                PipelineEvent.Silent
+            } else {
+                PipelineEvent.Inferred(infer(session, window, ownerId))
+            }
+        }
+
+        private suspend fun infer(
+            session: Session,
+            window: FloatArray,
+            ownerId: String,
+        ): Tick {
             val startNanos = System.nanoTime()
             val logits = classifier.infer(window)
             val inferenceMs = (System.nanoTime() - startNanos) / NANOS_PER_MS
@@ -93,10 +120,23 @@ class ListeningPipeline
             return Tick(result, inferenceMs, confirmation)
         }
 
+        private fun rms(samples: FloatArray): Double {
+            var sumSquares = 0.0
+            for (sample in samples) sumSquares += sample * sample
+            return kotlin.math.sqrt(sumSquares / samples.size)
+        }
+
         private companion object {
             const val SAMPLE_RATE = 32_000
             const val INFER_EVERY_SAMPLES = SAMPLE_RATE
             const val MILLIS_PER_SECOND = 1_000L
             const val NANOS_PER_MS = 1_000_000.0
+
+            /**
+             * Window RMS below which the audio counts as silence: the
+             * model is never invoked. ~-48 dBFS — room noise on device
+             * measured ~0.001, speech/birdsong sits well above.
+             */
+            const val MIN_WINDOW_RMS = 0.004
         }
     }

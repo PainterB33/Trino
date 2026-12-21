@@ -5,6 +5,7 @@
     <string name="listen_start">Escuchar</string>
     <string name="listen_stop">Detener</string>
     <string name="listening_status">Escuchando… reproduce o imita un canto de ave</string>
+    <string name="no_signal_message">No se escucha nada — acércate a la fuente</string>
     <string name="listening_idle">Toca Escuchar y pon un canto de ave cerca del teléfono</string>
     <string name="candidates_header">Candidatas principales</string>
     <string name="uncertain_message">Aún no estoy seguro — sigue escuchando</string>

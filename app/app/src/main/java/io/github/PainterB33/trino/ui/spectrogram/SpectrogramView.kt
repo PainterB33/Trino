@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.SharedFlow
 
-private val spectrogramBackground = Color(0xFF050510)
+private val spectrogramBackground = Color(0xFFB7DDF2)
 private const val COLUMNS_PER_RENDER = 2
 
 /**

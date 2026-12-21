@@ -34,7 +34,10 @@ class ListeningSession
             flow {
                 val session = pipeline.newSession()
                 audioSource.start().collect { chunk ->
-                    pipeline.processChunk(session, chunk, ownerId)?.let { emit(it) }
+                    when (val event = pipeline.processChunk(session, chunk, ownerId)) {
+                        is ListeningPipeline.PipelineEvent.Inferred -> emit(event.tick)
+                        else -> Unit
+                    }
                 }
             }
     }

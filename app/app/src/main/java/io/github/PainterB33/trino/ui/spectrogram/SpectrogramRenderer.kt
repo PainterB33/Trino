@@ -1,5 +1,7 @@
 package io.github.PainterB33.trino.ui.spectrogram
 
+import kotlin.math.pow
+
 /**
  * Turns spectrogram columns into ARGB pixels for the Canvas.
  *
@@ -60,8 +62,13 @@ class SpectrogramRenderer(
             val storage = if (filled < width) x else (nextColumn + x) % width
             val base = storage * rows
             for (r in 0 until rows) {
-                val t = ((columns[base + r] - DB_FLOOR) / DISPLAY_RANGE).toFloat().coerceIn(0f, 1f)
-                pixels[x * rows + (rows - 1 - r)] = lut[(t * (lut.size - 1)).toInt()]
+                val linear =
+                    ((columns[base + r] - DB_FLOOR) / DISPLAY_RANGE).toFloat().coerceIn(0f, 1f)
+                // Gamma lift: quiet signals sit in the dark half of the
+                // colormap; boosting them keeps faint birds visible.
+                val t = linear.pow(GAMMA)
+                // Bitmap.setPixels expects row-major pixels[y * width + x].
+                pixels[(rows - 1 - r) * width + x] = lut[(t * (lut.size - 1)).toInt()]
             }
         }
         return pixels
@@ -70,8 +77,9 @@ class SpectrogramRenderer(
     private companion object {
         const val DEFAULT_WIDTH = 512
         const val DEFAULT_ROWS = 128
-        const val DB_FLOOR = -80f
-        const val DISPLAY_RANGE = 80f
+        const val DB_FLOOR = -95f
+        const val DISPLAY_RANGE = 95f
         const val EMPTY_CELL_DB = -120f
+        const val GAMMA = 0.7f
     }
 }

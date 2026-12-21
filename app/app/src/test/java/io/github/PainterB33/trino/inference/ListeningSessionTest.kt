@@ -102,7 +102,11 @@ class ListeningSessionTest {
     private fun chunkFlow(
         chunks: Int,
         samplesPerChunk: Int = 1_000,
-    ): Flow<FloatArray> = flow { repeat(chunks) { emit(FloatArray(samplesPerChunk)) } }
+        amplitude: Float = SIGNAL_AMPLITUDE,
+    ): Flow<FloatArray> =
+        flow {
+            repeat(chunks) { emit(FloatArray(samplesPerChunk) { amplitude }) }
+        }
 
     @Test
     fun infersEverySecondOnceWindowIsFullAndRecordsLatency() =
@@ -160,4 +164,24 @@ class ListeningSessionTest {
             assertEquals(ListeningOutcome.NOT_BIRD, repository.listenings.first().outcome)
             assertTrue(repository.discoveries.isEmpty())
         }
+
+    @Test
+    fun silentWindowsNeverReachTheModel() =
+        runBlocking {
+            val classifier = FakeClassifier(FloatArray(3) { if (it == 0) 10f else 0f })
+            val repository = FakeRepository()
+            val ticks =
+                session(classifier, chunkFlow(chunks = 70, amplitude = 0f), repository)
+                    .listen("owner")
+                    .toList()
+
+            assertTrue(ticks.isEmpty())
+            assertEquals(0, classifier.calls)
+            assertTrue(repository.listenings.isEmpty())
+        }
+
+    private companion object {
+        /** Above ListeningPipeline.MIN_WINDOW_RMS so windows are "heard". */
+        const val SIGNAL_AMPLITUDE = 0.05f
+    }
 }
