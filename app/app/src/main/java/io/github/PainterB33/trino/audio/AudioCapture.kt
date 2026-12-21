@@ -83,7 +83,9 @@ class AudioCapture
                     job.cancel()
                     runCatching { session.record.stop() }
                     session.record.release()
-                    _state.value = CaptureState.Idle
+                    if (_state.value !is CaptureState.Failed) {
+                        _state.value = CaptureState.Idle
+                    }
                 }
             }
 
@@ -189,12 +191,21 @@ class AudioCapture
                 record.startRecording()
             } catch (_: IllegalStateException) {
                 _state.value = CaptureState.Failed("AudioRecord failed to start")
+                close()
                 return
             }
             while (isActive) {
                 val floats = readChunk(record, shorts) ?: break
                 val out = session.resampler?.process(floats) ?: floats
                 send(out)
+            }
+            // The loop only exits on cancel or a dead input; in the latter
+            // case close the flow so collectors are not left hanging.
+            if (isActive) {
+                if (_state.value !is CaptureState.Failed) {
+                    _state.value = CaptureState.Failed("audio input stopped")
+                }
+                close()
             }
         }
 
