@@ -13,12 +13,16 @@ import kotlin.math.abs
  * match to float64 round-off; 1e-9 leaves ample margin.
  */
 class FirResamplerTest {
-
     private fun readCsv(name: String): DoubleArray {
-        val stream = FirResamplerTest::class.java.getResourceAsStream("/audio/$name")
-            ?: error("missing test resource /audio/$name")
+        val stream =
+            FirResamplerTest::class.java.getResourceAsStream("/audio/$name")
+                ?: error("missing test resource /audio/$name")
         return stream.bufferedReader().use { reader ->
-            reader.lineSequence().map { it.trim().toDouble() }.toList().toDoubleArray()
+            reader
+                .lineSequence()
+                .map { it.trim().toDouble() }
+                .toList()
+                .toDoubleArray()
         }
     }
 

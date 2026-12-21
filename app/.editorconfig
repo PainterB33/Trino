@@ -1,0 +1,9 @@
+root = true
+
+[*.{kt,kts}]
+max_line_length = 120
+# The applicationId is io.github.PainterB33.trino; the package name cannot
+# be renamed to satisfy the lowercase rule.
+ktlint_standard_package-name = disabled
+# Jetpack Compose convention: @Composable (and @Preview) functions are PascalCase.
+ktlint_function_naming_ignore_when_annotated_with = Composable,Preview

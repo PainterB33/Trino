@@ -1,0 +1,20 @@
+# detekt configuration for the Android app.
+# Builds on the default rule set; only project-specific relaxations live here.
+
+naming:
+  PackageNaming:
+    # The applicationId is io.github.PainterB33.trino; segments may start uppercase.
+    packagePattern: '[a-z]+(\.[a-zA-Z0-9]*)*'
+  FunctionNaming:
+    # Jetpack Compose convention: @Composable functions are PascalCase.
+    functionPattern: '[a-zA-Z][a-zA-Z0-9]*'
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreNamedArgument: true
+
+complexity:
+  NestedBlockDepth:
+    # The FIR resampler keeps its verified scipy-compatible loop nesting.
+    threshold: 6

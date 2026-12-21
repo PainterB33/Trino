@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Trino</string>
+
+    <!-- Listen screen -->
+    <string name="listen_start">Escuchar</string>
+    <string name="listen_stop">Detener</string>
+    <string name="listening_status">Escuchando… reproduce o imita un canto de ave</string>
+    <string name="no_signal_message">No se escucha nada — acércate a la fuente</string>
+    <string name="listening_idle">Toca Escuchar y pon un canto de ave cerca del teléfono</string>
+    <string name="candidates_header">Candidatas principales</string>
+    <string name="uncertain_message">Aún no estoy seguro — sigue escuchando</string>
+    <string name="not_bird_message">Eso no parece un ave</string>
+    <string name="new_discovery">Nueva especie descubierta: %1$s</string>
+    <string name="confidence_format">%1$d%%</string>
+    <string name="mic_error">Micrófono no disponible: %1$s</string>
+
+    <!-- File analysis (RF-004) -->
+    <string name="analyze_file">Analizar archivo de audio</string>
+    <string name="analyzing_file">Analizando archivo…</string>
+    <string name="file_analysis_header">Análisis de archivo (no cambia tu álbum)</string>
+    <string name="file_no_sound">No se detectó canto de ave en el archivo</string>
+    <string name="file_error">No se pudo leer ese archivo de audio</string>
+    <string name="file_too_long">El archivo es muy largo para analizar (máx. ~10 min)</string>
+
+    <!-- Microphone permission -->
+    <string name="perm_rationale_title">Acceso al micrófono</string>
+    <string name="perm_rationale_body">Trino escucha las aves con tu micrófono para reconocer especies y crear tu álbum. El audio se procesa solo en este dispositivo y nunca se sube.</string>
+    <string name="perm_continue">Continuar</string>
+    <string name="perm_not_now">Ahora no</string>
+    <string name="perm_denied_title">Micrófono desactivado</string>
+    <string name="perm_denied_body">Sin el micrófono Trino no puede oír aves, así que la escucha y los nuevos descubrimientos no estarán disponibles. Puedes activar el permiso más tarde en los ajustes del sistema.</string>
+    <string name="perm_denied_hint">Ajustes → Aplicaciones → Trino → Permisos → Micrófono.</string>
+    <string name="perm_open_settings">Abrir ajustes</string>
+    <string name="perm_close">Cerrar</string>
+</resources>

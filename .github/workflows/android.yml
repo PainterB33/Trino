@@ -1,0 +1,34 @@
+name: android
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+      - name: ktlint
+        run: bash ./gradlew ktlintCheck
+      - name: detekt
+        run: bash ./gradlew detekt
+      - name: Android lint
+        run: bash ./gradlew lint
+      - name: JVM unit tests
+        run: bash ./gradlew :app:testDebugUnitTest :core:test
+      - name: assembleDebug
+        run: bash ./gradlew assembleDebug

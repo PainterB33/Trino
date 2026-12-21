@@ -1,0 +1,22 @@
+{
+  "rs48": {
+    "up": 2,
+    "down": 3,
+    "n_taps": 64,
+    "sanity": {
+      "dc_gain": 1.00006,
+      "sine_1k_amp": 0.49997,
+      "max_abs_diff_vs_scipy": 0.857122
+    }
+  },
+  "rs44": {
+    "up": 320,
+    "down": 441,
+    "n_taps": 10240,
+    "sanity": {
+      "dc_gain": 1.000017,
+      "sine_1k_amp": 0.500008,
+      "max_abs_diff_vs_scipy": 0.908397
+    }
+  }
+}
