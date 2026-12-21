@@ -2,6 +2,8 @@ package io.github.PainterB33.trino.ui.listen
 
 import android.app.Activity
 import android.content.Context
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,16 +52,12 @@ import kotlin.math.roundToInt
 @Composable
 fun ListenScreen(
     controller: ListenController,
+    fileController: FileAnalysisController,
     modifier: Modifier = Modifier,
 ) {
     val ui by controller.ui.collectAsState()
     val context = LocalContext.current
-    val view = LocalView.current
-    val keepScreenOn = remember { KeepScreenOn((view.context as Activity).window) }
-    DisposableEffect(ui.phase) {
-        keepScreenOn.setListening(ui.phase == ListenController.Phase.LISTENING)
-        onDispose { keepScreenOn.setListening(false) }
-    }
+    KeepScreenOnWhileListening(ui.phase)
 
     val micGranted = hasMicPermission()
     val permissionFlow = rememberMicPermissionFlow()
@@ -106,6 +104,8 @@ fun ListenScreen(
         SpectrogramView(columns = controller.columns, modifier = Modifier.fillMaxWidth())
 
         ResultSection(ui)
+
+        FileAnalysisSection(fileController)
     }
 
     MicPermissionDialogs(
@@ -116,6 +116,16 @@ fun ListenScreen(
         },
         context = context,
     )
+}
+
+@Composable
+private fun KeepScreenOnWhileListening(phase: ListenController.Phase) {
+    val view = LocalView.current
+    val keepScreenOn = remember { KeepScreenOn((view.context as Activity).window) }
+    DisposableEffect(phase) {
+        keepScreenOn.setListening(phase == ListenController.Phase.LISTENING)
+        onDispose { keepScreenOn.setListening(false) }
+    }
 }
 
 @Composable
@@ -172,8 +182,12 @@ private fun StatusText(ui: ListenController.UiState) {
 
 @Composable
 private fun ResultSection(ui: ListenController.UiState) {
-    when (val result = ui.latestResult) {
-        null -> Unit
+    ui.latestResult?.let { RecognitionResultContent(it) }
+}
+
+@Composable
+private fun RecognitionResultContent(result: RecognitionResult) {
+    when (result) {
         is RecognitionResult.Accepted -> {
             Text(
                 text = stringResource(R.string.candidates_header),
@@ -191,6 +205,72 @@ private fun ResultSection(ui: ListenController.UiState) {
                 text = stringResource(R.string.not_bird_message),
                 style = MaterialTheme.typography.bodyLarge,
             )
+    }
+}
+
+@Composable
+private fun FileAnalysisSection(controller: FileAnalysisController) {
+    val ui by controller.ui.collectAsState()
+    val picker =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) controller.analyze(uri)
+        }
+    Button(
+        onClick = { picker.launch(arrayOf("audio/*")) },
+        enabled = ui.phase != FileAnalysisController.Phase.ANALYZING,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            stringResource(
+                if (ui.phase == FileAnalysisController.Phase.ANALYZING) {
+                    R.string.analyzing_file
+                } else {
+                    R.string.analyze_file
+                },
+            ),
+        )
+    }
+    FileAnalysisResult(ui)
+}
+
+@Composable
+private fun FileAnalysisResult(ui: FileAnalysisController.UiState) {
+    when (ui.phase) {
+        FileAnalysisController.Phase.IDLE,
+        FileAnalysisController.Phase.ANALYZING,
+        -> Unit
+        FileAnalysisController.Phase.FAILED ->
+            Text(
+                text =
+                    stringResource(
+                        if (ui.failure == FileAnalysisController.Failure.TOO_LONG) {
+                            R.string.file_too_long
+                        } else {
+                            R.string.file_error
+                        },
+                    ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        FileAnalysisController.Phase.DONE -> {
+            Text(
+                text = stringResource(R.string.file_analysis_header),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            val result = ui.result
+            if (result == null) {
+                Text(
+                    text = stringResource(R.string.file_no_sound),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                RecognitionResultContent(result)
+            }
+        }
     }
 }
 

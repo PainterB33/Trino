@@ -14,6 +14,14 @@
     <string name="confidence_format">%1$d%%</string>
     <string name="mic_error">Microphone unavailable: %1$s</string>
 
+    <!-- File analysis (RF-004) -->
+    <string name="analyze_file">Analyze audio file</string>
+    <string name="analyzing_file">Analyzing file…</string>
+    <string name="file_analysis_header">File analysis (does not change your album)</string>
+    <string name="file_no_sound">No bird sound detected in the file</string>
+    <string name="file_error">Could not read that audio file</string>
+    <string name="file_too_long">File is too long to analyze (max ~10 min)</string>
+
     <!-- Microphone permission -->
     <string name="perm_rationale_title">Microphone access</string>
     <string name="perm_rationale_body">Trino listens to birds through your microphone to recognize species and build your album. Audio is processed on this device only and is never uploaded.</string>

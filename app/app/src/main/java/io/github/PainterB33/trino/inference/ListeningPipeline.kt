@@ -82,6 +82,7 @@ class ListeningPipeline
             session: Session,
             chunk: FloatArray,
             ownerId: String,
+            origin: ListeningOrigin = ListeningOrigin.MIC,
         ): PipelineEvent? {
             if (chunk.isNotEmpty()) {
                 session.buffer.write(chunk)
@@ -95,7 +96,7 @@ class ListeningPipeline
             return if (rms(window) < MIN_WINDOW_RMS) {
                 PipelineEvent.Silent
             } else {
-                PipelineEvent.Inferred(infer(session, window, ownerId))
+                PipelineEvent.Inferred(infer(session, window, ownerId, origin))
             }
         }
 
@@ -103,6 +104,7 @@ class ListeningPipeline
             session: Session,
             window: FloatArray,
             ownerId: String,
+            origin: ListeningOrigin,
         ): Tick {
             val startNanos = System.nanoTime()
             val logits = classifier.infer(window)
@@ -113,7 +115,7 @@ class ListeningPipeline
                     ConfirmationRequest(
                         ownerId = ownerId,
                         result = result,
-                        origin = ListeningOrigin.MIC,
+                        origin = origin,
                         modelVersion = classifier.modelVersion,
                         durationMs = session.durationMs,
                         inferenceMs = inferenceMs,

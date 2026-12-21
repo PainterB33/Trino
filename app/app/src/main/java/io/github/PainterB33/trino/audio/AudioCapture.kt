@@ -97,15 +97,31 @@ class AudioCapture
             // Raw UNPROCESSED first (no AGC/noise-suppression coloring the
             // spectrogram); devices that can't open it fall back to the
             // platform-preferred source. A debug override wins outright.
+            // Devices that explicitly report no UNPROCESSED support skip
+            // straight to the fallback — some HALs accept the source but
+            // deliver digital silence.
             val sources =
                 MicSourceOverride.forcedSource?.let { intArrayOf(it) }
-                    ?: intArrayOf(MediaRecorder.AudioSource.UNPROCESSED, autoSource())
+                    ?: preferredSources()
             for (source in sources) {
                 for (rate in SAMPLE_RATE_CANDIDATES) {
                     openSessionAt(rate, source)?.let { return it }
                 }
             }
             return null
+        }
+
+        private fun preferredSources(): IntArray {
+            val audioManager = context.getSystemService(AudioManager::class.java)
+            val unprocessedBlocked =
+                audioManager
+                    ?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED)
+                    ?.equals("false", ignoreCase = true) == true
+            return if (unprocessedBlocked) {
+                intArrayOf(autoSource())
+            } else {
+                intArrayOf(MediaRecorder.AudioSource.UNPROCESSED, autoSource()).distinct().toIntArray()
+            }
         }
 
         private fun autoSource(): Int {

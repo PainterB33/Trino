@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import dagger.hilt.android.AndroidEntryPoint
+import io.github.PainterB33.trino.ui.listen.FileAnalysisController
 import io.github.PainterB33.trino.ui.listen.ListenController
 import io.github.PainterB33.trino.ui.listen.ListenScreen
 import io.github.PainterB33.trino.ui.theme.AppTheme
@@ -18,13 +19,19 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var listenController: ListenController
 
+    @Inject
+    lateinit var fileAnalysisController: FileAnalysisController
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             AppTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    ListenScreen(controller = listenController)
+                    ListenScreen(
+                        controller = listenController,
+                        fileController = fileAnalysisController,
+                    )
                 }
             }
         }
@@ -35,5 +42,6 @@ class MainActivity : ComponentActivity() {
         // No background listening: the mic and inference stop when the
         // app leaves the foreground.
         listenController.stop()
+        fileAnalysisController.reset()
     }
 }
