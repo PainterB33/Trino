@@ -19,9 +19,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import io.github.PainterB33.trino.R
 
 /**
  * Microphone permission flow for the listening screen.
@@ -64,19 +66,15 @@ fun MicPermissionRationaleDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Microphone access") },
+        title = { Text(stringResource(R.string.perm_rationale_title)) },
         text = {
-            Text(
-                "Trino listens to birds through your microphone to recognize " +
-                    "species and build your album. Audio is processed on this " +
-                    "device only and is never uploaded.",
-            )
+            Text(stringResource(R.string.perm_rationale_body))
         },
         confirmButton = {
-            Button(onClick = onContinue) { Text("Continue") }
+            Button(onClick = onContinue) { Text(stringResource(R.string.perm_continue)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Not now") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.perm_not_now)) }
         },
     )
 }
@@ -88,25 +86,21 @@ fun MicPermissionDeniedDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Microphone is off") },
+        title = { Text(stringResource(R.string.perm_denied_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.perm_denied_body))
                 Text(
-                    "Without the microphone Trino cannot hear birds, so " +
-                        "listening and new discoveries are unavailable. " +
-                        "You can turn the permission on later in system settings.",
-                )
-                Text(
-                    "Open Settings → Apps → Trino → Permissions → Microphone.",
+                    stringResource(R.string.perm_denied_hint),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
         },
         confirmButton = {
-            Button(onClick = onOpenSettings) { Text("Open settings") }
+            Button(onClick = onOpenSettings) { Text(stringResource(R.string.perm_open_settings)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Close") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.perm_close)) }
         },
     )
 }

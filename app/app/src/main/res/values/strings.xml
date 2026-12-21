@@ -1,3 +1,26 @@
 <resources>
-    <string name="app_name">app</string>
+    <string name="app_name">Trino</string>
+
+    <!-- Listen screen -->
+    <string name="listen_start">Listen</string>
+    <string name="listen_stop">Stop</string>
+    <string name="listening_status">Listening… play or imitate a bird song</string>
+    <string name="listening_idle">Tap Listen and play a bird song near the phone</string>
+    <string name="candidates_header">Top candidates</string>
+    <string name="uncertain_message">Not sure yet — keep listening</string>
+    <string name="not_bird_message">That does not sound like a bird</string>
+    <string name="new_discovery">New species discovered: %1$s</string>
+    <string name="confidence_format">%1$d%%</string>
+    <string name="mic_error">Microphone unavailable: %1$s</string>
+
+    <!-- Microphone permission -->
+    <string name="perm_rationale_title">Microphone access</string>
+    <string name="perm_rationale_body">Trino listens to birds through your microphone to recognize species and build your album. Audio is processed on this device only and is never uploaded.</string>
+    <string name="perm_continue">Continue</string>
+    <string name="perm_not_now">Not now</string>
+    <string name="perm_denied_title">Microphone is off</string>
+    <string name="perm_denied_body">Without the microphone Trino cannot hear birds, so listening and new discoveries are unavailable. You can turn the permission on later in system settings.</string>
+    <string name="perm_denied_hint">Open Settings → Apps → Trino → Permissions → Microphone.</string>
+    <string name="perm_open_settings">Open settings</string>
+    <string name="perm_close">Close</string>
 </resources>

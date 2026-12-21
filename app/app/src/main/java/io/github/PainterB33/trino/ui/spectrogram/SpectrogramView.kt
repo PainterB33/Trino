@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.SharedFlow
 
 private val spectrogramBackground = Color(0xFF050510)
+private const val COLUMNS_PER_RENDER = 2
 
 /**
  * Live scrolling spectrogram. Collects dB columns from [columns],
@@ -42,12 +43,25 @@ fun SpectrogramView(
             Bitmap.createBitmap(renderer.width, renderer.rows, Bitmap.Config.ARGB_8888)
         }
     var frame by remember { mutableStateOf<ImageBitmap?>(null) }
+    var columnsSinceRender = 0
 
     LaunchedEffect(columns) {
         columns.collect { column ->
             renderer.push(column)
-            if (renderer.isDirty) {
-                bitmap.setPixels(renderer.renderPixels(), 0, renderer.width, 0, 0, renderer.width, renderer.rows)
+            // Render every other column: ~31 fps from the 62.5 col/s
+            // engine, which is smooth without doubling the redraw cost.
+            columnsSinceRender++
+            if (renderer.isDirty && columnsSinceRender >= COLUMNS_PER_RENDER) {
+                columnsSinceRender = 0
+                bitmap.setPixels(
+                    renderer.renderPixels(),
+                    0,
+                    renderer.width,
+                    0,
+                    0,
+                    renderer.width,
+                    renderer.rows,
+                )
                 renderer.consumeDirty()
                 frame = bitmap.asImageBitmap()
             }
