@@ -27,8 +27,10 @@ import javax.inject.Singleton
  * Microphone capture for the listening pipeline.
  *
  * Tries 32000 Hz first (the model rate); falls back to 48000 or 44100 and
- * resamples to 32 kHz with [PolyphaseResampler]. Source is UNPROCESSED
- * when the device reports support, otherwise VOICE_RECOGNITION.
+ * resamples to 32 kHz with [PolyphaseResampler]. Source prefers raw
+ * UNPROCESSED and falls back to the platform-preferred source
+ * (UNPROCESSED if reported, else VOICE_RECOGNITION) when it cannot
+ * be opened.
  * Emits mono FloatArray chunks of ~100 ms at 32 kHz on [Dispatchers.IO].
  */
 @Singleton
@@ -92,21 +94,30 @@ class AudioCapture
         )
 
         private fun openSession(): Session? {
-            val audioManager = context.getSystemService(AudioManager::class.java)
-            val source =
-                MicSourceOverride.forcedSource
-                    ?: if (audioManager
-                            ?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED)
-                            ?.equals("true", ignoreCase = true) == true
-                    ) {
-                        MediaRecorder.AudioSource.UNPROCESSED
-                    } else {
-                        MediaRecorder.AudioSource.VOICE_RECOGNITION
-                    }
-            for (rate in SAMPLE_RATE_CANDIDATES) {
-                openSessionAt(rate, source)?.let { return it }
+            // Raw UNPROCESSED first (no AGC/noise-suppression coloring the
+            // spectrogram); devices that can't open it fall back to the
+            // platform-preferred source. A debug override wins outright.
+            val sources =
+                MicSourceOverride.forcedSource?.let { intArrayOf(it) }
+                    ?: intArrayOf(MediaRecorder.AudioSource.UNPROCESSED, autoSource())
+            for (source in sources) {
+                for (rate in SAMPLE_RATE_CANDIDATES) {
+                    openSessionAt(rate, source)?.let { return it }
+                }
             }
             return null
+        }
+
+        private fun autoSource(): Int {
+            val audioManager = context.getSystemService(AudioManager::class.java)
+            return if (audioManager
+                    ?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED)
+                    ?.equals("true", ignoreCase = true) == true
+            ) {
+                MediaRecorder.AudioSource.UNPROCESSED
+            } else {
+                MediaRecorder.AudioSource.VOICE_RECOGNITION
+            }
         }
 
         private fun openSessionAt(

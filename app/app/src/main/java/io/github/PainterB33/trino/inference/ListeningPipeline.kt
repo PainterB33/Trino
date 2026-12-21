@@ -83,9 +83,10 @@ class ListeningPipeline
             chunk: FloatArray,
             ownerId: String,
         ): PipelineEvent? {
-            if (chunk.isEmpty()) return null
-            session.buffer.write(chunk)
-            session.samplesSinceWindow += chunk.size
+            if (chunk.isNotEmpty()) {
+                session.buffer.write(chunk)
+                session.samplesSinceWindow += chunk.size
+            }
             if (!session.buffer.isFull || session.samplesSinceWindow < INFER_EVERY_SAMPLES) {
                 return null
             }
