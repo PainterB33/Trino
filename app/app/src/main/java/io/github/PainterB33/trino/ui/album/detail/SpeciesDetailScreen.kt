@@ -77,7 +77,10 @@ fun SpeciesDetailScreen(
                 modifier = Modifier.padding(top = TrinoSpacing.xl),
             )
         } else {
-            DetailHero(entry = entry)
+            DetailHero(
+                entry = entry,
+                contentDescription = entry.info?.displayName(locale),
+            )
             NamesCard(entry = entry, locale = locale)
             PlayerCard(info = entry.info)
             CreditsCard(info = entry.info)
@@ -113,7 +116,10 @@ private fun DetailTopBar(
 }
 
 @Composable
-private fun DetailHero(entry: AlbumEntry) {
+private fun DetailHero(
+    entry: AlbumEntry,
+    contentDescription: String?,
+) {
     val colors = trinoColors
     val photo = rememberSpeciesPhoto(entry.info?.photo?.file)
     Box(
@@ -127,7 +133,7 @@ private fun DetailHero(entry: AlbumEntry) {
         if (photo != null) {
             Image(
                 bitmap = photo,
-                contentDescription = null,
+                contentDescription = contentDescription,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
             )

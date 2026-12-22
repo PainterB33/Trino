@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.PainterB33.trino.R
@@ -53,6 +54,9 @@ fun AlbumCard(
         modifier =
             modifier
                 .fillMaxWidth()
+                // One semantics node per ficha: TalkBack reads the whole
+                // card (names + specimen tag) as a single announcement.
+                .semantics(mergeDescendants = true, properties = {})
                 .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = MaterialTheme.shapes.medium,
         color = colors.paper,

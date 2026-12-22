@@ -24,6 +24,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.data.species.SpeciesInfo
@@ -58,6 +60,14 @@ fun PlayerCard(info: SpeciesInfo) {
             ) {
                 PlayButton(
                     playing = state == SamplePlayer.State.PLAYING,
+                    contentDescription =
+                        stringResource(
+                            if (state == SamplePlayer.State.PLAYING) {
+                                R.string.detail_pause
+                            } else {
+                                R.string.detail_play
+                            },
+                        ),
                     onClick = { player.toggle(info.sample.file) },
                 )
                 Text(
@@ -80,6 +90,7 @@ fun PlayerCard(info: SpeciesInfo) {
 @Composable
 private fun PlayButton(
     playing: Boolean,
+    contentDescription: String,
     onClick: () -> Unit,
 ) {
     val colors = trinoColors
@@ -87,6 +98,7 @@ private fun PlayButton(
         modifier =
             Modifier
                 .size(PLAY_BUTTON_SIZE)
+                .semantics { this.contentDescription = contentDescription }
                 .clickable(role = Role.Button, onClick = onClick),
         shape = CircleShape,
         color = colors.aqua,
@@ -148,7 +160,8 @@ private fun CreditRow(
             Text(
                 text = stringResource(R.string.detail_view_source),
                 style = MaterialTheme.typography.labelMedium,
-                color = colors.clay,
+                // clayDeep keeps ≥4.5:1 contrast on paper (AA for small text)
+                color = colors.clayDeep,
             )
         }
     }

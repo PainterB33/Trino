@@ -1,10 +1,10 @@
 package io.github.PainterB33.trino.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -44,10 +44,13 @@ fun TrinoChip(
             BorderStroke(CHIP_BORDER, colors.mist.copy(alpha = CHIP_BORDER_ALPHA))
         }
 
+    // selectable (not clickable) exposes the checked state to TalkBack;
+    // RadioButton fits these single-choice groups.
     Surface(
         modifier =
-            modifier.clickable(
-                role = Role.Checkbox,
+            modifier.selectable(
+                selected = selected,
+                role = Role.RadioButton,
                 onClick = onClick,
             ),
         shape = shape,

@@ -2,6 +2,7 @@ package io.github.PainterB33.trino.ui.listen
 
 import android.provider.Settings
 import android.view.HapticFeedbackConstants
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateIntAsState
@@ -104,19 +105,13 @@ fun DiscoveryCelebration(
             )
         }
     val progress = remember { Animatable(0f) }
-    LaunchedEffect(discovery.speciesCode) {
-        view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
-        if (animatorScale > 0f) {
-            progress.animateTo(
-                1f,
-                tween(durationMillis = (REVEAL_MS * animatorScale).toInt(), easing = FastOutSlowInEasing),
-            )
-        } else {
-            progress.snapTo(1f)
-        }
-        delay(HOLD_MS)
-        onDismiss()
-    }
+    CelebrationEffect(
+        speciesCode = discovery.speciesCode,
+        animatorScale = animatorScale,
+        progress = progress,
+        view = view,
+        onDismiss = onDismiss,
+    )
 
     Box(
         Modifier
@@ -142,6 +137,41 @@ fun DiscoveryCelebration(
                     .align(Alignment.BottomCenter)
                     .padding(bottom = TrinoSpacing.lg),
         )
+    }
+}
+
+/** Reveal animation + haptic + timed dismiss (skipped under TalkBack). */
+@Composable
+private fun CelebrationEffect(
+    speciesCode: String,
+    animatorScale: Float,
+    progress: Animatable<Float, *>,
+    view: android.view.View,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    val touchExploration =
+        remember {
+            context
+                .getSystemService(AccessibilityManager::class.java)
+                ?.isTouchExplorationEnabled == true
+        }
+    LaunchedEffect(speciesCode) {
+        view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+        if (animatorScale > 0f) {
+            progress.animateTo(
+                1f,
+                tween(durationMillis = (REVEAL_MS * animatorScale).toInt(), easing = FastOutSlowInEasing),
+            )
+        } else {
+            progress.snapTo(1f)
+        }
+        // Screen-reader users need time to reach the ficha: with touch
+        // exploration on, the overlay stays until «Done» is activated.
+        if (!touchExploration) {
+            delay(HOLD_MS)
+            onDismiss()
+        }
     }
 }
 
