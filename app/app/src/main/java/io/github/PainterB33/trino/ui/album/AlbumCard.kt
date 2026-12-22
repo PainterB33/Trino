@@ -122,7 +122,7 @@ private fun PendingPanel(
     lockModifier: Modifier = Modifier,
 ) {
     Icon(
-        painter = painterResource(R.drawable.ic_bird),
+        painter = painterResource(R.drawable.ic_nature_bird_perched),
         contentDescription = null,
         tint = colors.paper,
         modifier = Modifier.size(PENDING_BIRD_SIZE),

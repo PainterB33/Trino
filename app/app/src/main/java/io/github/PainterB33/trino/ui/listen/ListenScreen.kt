@@ -2,12 +2,16 @@ package io.github.PainterB33.trino.ui.listen
 
 import android.app.Activity
 import android.content.Context
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -20,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.ui.KeepScreenOn
@@ -58,31 +63,32 @@ fun ListenScreen(
         Column(
             Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = TrinoSpacing.md),
             verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
         ) {
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineMedium,
-                color = trinoColors.mist,
-                modifier = Modifier.padding(top = TrinoSpacing.sm),
-            )
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = TrinoSpacing.sm),
+                shape = MaterialTheme.shapes.medium,
+                color = trinoColors.nightRaised,
+                border = BorderStroke(1.dp, trinoColors.nightLine),
+            ) {
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = trinoColors.mist,
+                    modifier = Modifier.padding(TrinoSpacing.md),
+                )
+            }
 
             ListenControls(ui, controller)
 
             StatusText(ui)
 
-            Text(
-                text = stringResource(R.string.spectrogram_title),
-                style = MaterialTheme.typography.labelLarge,
-                color = trinoColors.mist,
-            )
-            SpectrogramView(columns = controller.columns, modifier = Modifier.fillMaxWidth())
-
-            ui.latestResult?.let { result ->
-                RecognitionResultCards(result, catalog, locale)
-            }
-
+            // The confirm card must stay near the top: below the
+            // spectrogram + result cards it was clipped off-screen.
             ui.pendingDiscovery?.let { pending ->
                 albumUi.entries
                     .firstOrNull { it.code == pending.speciesCode }
@@ -94,6 +100,17 @@ fun ListenScreen(
                             onDismiss = controller::dismissPendingDiscovery,
                         )
                     }
+            }
+
+            Text(
+                text = stringResource(R.string.spectrogram_title),
+                style = MaterialTheme.typography.labelLarge,
+                color = trinoColors.mist,
+            )
+            SpectrogramView(columns = controller.columns, modifier = Modifier.fillMaxWidth())
+
+            ui.latestResult?.let { result ->
+                RecognitionResultCards(result, catalog, locale)
             }
         }
 

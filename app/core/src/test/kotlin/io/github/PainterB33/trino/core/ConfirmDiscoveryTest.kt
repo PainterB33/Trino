@@ -128,12 +128,13 @@ class ConfirmDiscoveryTest {
         }
 
     @Test
-    fun fileOriginNeverCreatesDiscovery() =
+    fun fileOriginCreatesPendingDiscoveryLikeMic() =
         runBlocking {
             val repository = FakeAlbumRepository()
             val confirmation = useCase(repository).confirm(request(origin = ListeningOrigin.FILE))
 
-            assertNull(confirmation.pendingDiscovery)
+            assertNotNull(confirmation.pendingDiscovery)
+            assertEquals("aaa", confirmation.pendingDiscovery!!.speciesCode)
             assertEquals(ListeningOrigin.FILE, confirmation.listening.origin)
             assertEquals(1, repository.listenings.size)
             assertEquals(0, repository.discoveries.size)

@@ -167,6 +167,7 @@ private fun TrinoNavHost(
             UploadScreen(
                 controller = screens.fileAnalysisController,
                 catalog = screens.speciesCatalog,
+                albumController = screens.albumController,
             )
         }
         composable(TrinoDestinations.ALBUM) {

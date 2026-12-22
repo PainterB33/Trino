@@ -2,15 +2,20 @@ package io.github.PainterB33.trino.ui.listen
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -20,6 +25,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
+import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.components.NatureFrame
 import io.github.PainterB33.trino.ui.components.TrinoButton
 import io.github.PainterB33.trino.ui.components.TrinoButtonVariant
@@ -29,16 +35,18 @@ import java.util.Locale
 
 /**
  * Upload tab: analyze an audio file picked from the device. Results are
- * shown here only — they never mix with live-mic results and never
- * change the album (ListeningOrigin.FILE).
+ * shown here only — they never mix with live-mic results. A file can
+ * also discover a new species, but only after the user confirms it.
  */
 @Composable
 fun UploadScreen(
     controller: FileAnalysisController,
     catalog: SpeciesCatalog,
+    albumController: AlbumController,
     modifier: Modifier = Modifier,
 ) {
     val ui by controller.ui.collectAsState()
+    val albumUi by albumController.ui.collectAsState()
     val locale = LocalConfiguration.current.locales[0]
     val picker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -49,6 +57,7 @@ fun UploadScreen(
         Column(
             Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = TrinoSpacing.md),
             verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
         ) {
@@ -85,26 +94,80 @@ fun UploadScreen(
                 FileAnalysisController.Phase.DONE -> UploadResult(ui, catalog, locale)
                 FileAnalysisController.Phase.IDLE -> Unit
             }
+
+            PendingDiscoveryCard(ui, albumUi, locale, controller)
         }
+
+        CelebrationOverlay(ui, catalog, albumUi, locale, controller::dismissCelebration)
+    }
+}
+
+@Composable
+private fun CelebrationOverlay(
+    ui: FileAnalysisController.UiState,
+    catalog: SpeciesCatalog,
+    albumUi: AlbumController.UiState,
+    locale: Locale,
+    onDismiss: () -> Unit,
+) {
+    ui.celebration?.let { discovery ->
+        DiscoveryCelebration(
+            discovery = discovery,
+            catalog = catalog,
+            album = albumUi,
+            locale = locale,
+            onDismiss = onDismiss,
+        )
+    }
+}
+
+@Composable
+private fun PendingDiscoveryCard(
+    ui: FileAnalysisController.UiState,
+    albumUi: AlbumController.UiState,
+    locale: Locale,
+    controller: FileAnalysisController,
+) {
+    ui.pendingDiscovery?.let { pending ->
+        albumUi.entries
+            .firstOrNull { it.code == pending.speciesCode }
+            ?.let { entry ->
+                DiscoveryConfirmCard(
+                    entry = entry,
+                    locale = locale,
+                    onConfirm = controller::confirmPendingDiscovery,
+                    onDismiss = controller::dismissPendingDiscovery,
+                )
+            }
     }
 }
 
 @Composable
 private fun UploadHeader() {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(TrinoSpacing.xs),
-        modifier = Modifier.padding(top = TrinoSpacing.sm),
+    val colors = trinoColors
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = TrinoSpacing.sm),
+        shape = MaterialTheme.shapes.medium,
+        color = colors.nightRaised,
+        border = BorderStroke(1.dp, colors.nightLine),
     ) {
-        Text(
-            text = stringResource(R.string.nav_upload),
-            style = MaterialTheme.typography.headlineMedium,
-            color = trinoColors.mist,
-        )
-        Text(
-            text = stringResource(R.string.file_analysis_header),
-            style = MaterialTheme.typography.bodyMedium,
-            color = trinoColors.mist,
-        )
+        Column(
+            verticalArrangement = Arrangement.spacedBy(TrinoSpacing.xs),
+            modifier = Modifier.padding(TrinoSpacing.md),
+        ) {
+            Text(
+                text = stringResource(R.string.nav_upload),
+                style = MaterialTheme.typography.headlineMedium,
+                color = colors.mist,
+            )
+            Text(
+                text = stringResource(R.string.file_analysis_header),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.mist,
+            )
+        }
     }
 }
 

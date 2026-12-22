@@ -35,11 +35,11 @@ data class Confirmation(
  * Applies the album rules after each recognition:
  *
  * - Every analysis appends a [ListeningRecord] to the history.
- * - A MIC [RecognitionResult.Accepted] for a species that is not yet
- *   discovered produces a [Confirmation.pendingDiscovery] that only
- *   becomes a real [Discovery] when the user confirms it through
- *   [persistDiscovery]. FILE and DEMO origins are marked by their
- *   origin and never produce discoveries.
+ * - A MIC or FILE [RecognitionResult.Accepted] for a species that is
+ *   not yet discovered produces a [Confirmation.pendingDiscovery]
+ *   that only becomes a real [Discovery] when the user confirms it
+ *   through [persistDiscovery]. DEMO origins never produce
+ *   discoveries.
  * - The listening is persisted immediately; the discovery is written
  *   in its own atomic insert before any UI animation, so a
  *   force-close cannot lose a confirmed discovery.
@@ -71,7 +71,7 @@ class ConfirmDiscovery(
 
         var pendingDiscovery: Discovery? = null
         var alreadyDiscovered = false
-        if (request.origin == ListeningOrigin.MIC && topCandidate != null) {
+        if (request.origin != ListeningOrigin.DEMO && topCandidate != null) {
             if (repository.existsDiscovery(request.ownerId, topCandidate.speciesCode)) {
                 alreadyDiscovered = true
             } else {
