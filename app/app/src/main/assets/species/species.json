@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-22T14:37:04+00:00",
+  "generated_utc": "2026-12-22T17:37:18+00:00",
   "n_species": 61,
   "species": [
     {
@@ -17,9 +17,9 @@
       },
       "sample": {
         "file": "samples/acowoo.ogg",
-        "author": "Andres Angulo",
+        "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/331588"
+        "url": "https://xeno-canto.org/616747"
       }
     },
     {
@@ -36,9 +36,9 @@
       },
       "sample": {
         "file": "samples/andsol1.ogg",
-        "author": "Oswaldo Cortes",
+        "author": "Oscar Humberto Marín Gómez & Colección Ornitológica Universidad del Quindío",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/365442"
+        "url": "https://xeno-canto.org/816052"
       }
     },
     {
@@ -55,9 +55,9 @@
       },
       "sample": {
         "file": "samples/azaspi1.ogg",
-        "author": "Andres Angulo",
+        "author": "Richard Dunn",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/330071"
+        "url": "https://xeno-canto.org/345968"
       }
     },
     {
@@ -74,9 +74,9 @@
       },
       "sample": {
         "file": "samples/banana.ogg",
-        "author": "Guy Kirwan",
+        "author": "Sue Riffe",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/316989"
+        "url": "https://xeno-canto.org/690662"
       }
     },
     {
@@ -93,9 +93,9 @@
       },
       "sample": {
         "file": "samples/blhsal1.ogg",
-        "author": "Charlie Vogt",
+        "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/618941"
+        "url": "https://xeno-canto.org/334869"
       }
     },
     {
@@ -112,9 +112,9 @@
       },
       "sample": {
         "file": "samples/bobfly1.ogg",
-        "author": "Andres Angulo",
+        "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/380719"
+        "url": "https://xeno-canto.org/497675"
       }
     },
     {
@@ -131,9 +131,9 @@
       },
       "sample": {
         "file": "samples/bugtan.ogg",
-        "author": "Alejandro Pinto-Gómez",
-        "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/315080"
+        "author": "Niels Krabbe",
+        "license": "CC BY-SA 4.0",
+        "url": "https://xeno-canto.org/243187"
       }
     },
     {
@@ -150,9 +150,9 @@
       },
       "sample": {
         "file": "samples/butsal1.ogg",
-        "author": "Marcelo Araya-Salas",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/153984"
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/862318"
       }
     },
     {
@@ -169,9 +169,9 @@
       },
       "sample": {
         "file": "samples/ccbfin.ogg",
-        "author": "Joseph Tobias and Nathalie Seddon",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/63194"
+        "author": "Niels Krabbe",
+        "license": "CC BY-SA 4.0",
+        "url": "https://xeno-canto.org/250502"
       }
     },
     {
@@ -181,16 +181,16 @@
       "name_en": "Clay-colored Thrush",
       "photo": {
         "file": "photos/clcrob.webp",
-        "author": "Rodolfo Salinas Villarreal",
+        "author": "EDMILSON FERNANDO JARQUIN LOPEZ",
         "license": "CC BY",
-        "url": "https://www.inaturalist.org/observations/53752946",
+        "url": "https://www.inaturalist.org/observations/258095121",
         "title": "Clay-colored Thrush (Turdus grayi)"
       },
       "sample": {
         "file": "samples/clcrob.ogg",
-        "author": "Marcelo Araya-Salas",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/154089"
+        "author": "Manuel Grosselet",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/429418"
       }
     },
     {
@@ -207,9 +207,9 @@
       },
       "sample": {
         "file": "samples/colcha1.ogg",
-        "author": "A Edwar H Guarín",
+        "author": "Ross Gallardy",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/673562"
+        "url": "https://xeno-canto.org/353889"
       }
     },
     {
@@ -226,9 +226,9 @@
       },
       "sample": {
         "file": "samples/compau.ogg",
-        "author": "Antonio Silveira",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/144472"
+        "author": "Scott Olmstead",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/694951"
       }
     },
     {
@@ -245,9 +245,9 @@
       },
       "sample": {
         "file": "samples/compot1.ogg",
-        "author": "Bruno Lima",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/171042"
+        "author": "Marcelo Jordani Feliti",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/452470"
       }
     },
     {
@@ -264,9 +264,9 @@
       },
       "sample": {
         "file": "samples/cotfly1.ogg",
-        "author": "Oliver Komar",
+        "author": "Oscar Ramírez Alán",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/186428"
+        "url": "https://xeno-canto.org/180510"
       }
     },
     {
@@ -283,9 +283,9 @@
       },
       "sample": {
         "file": "samples/ducfly.ogg",
-        "author": "Oscar H. Marín-Gómez",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/128023"
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/441627"
       }
     },
     {
@@ -302,9 +302,9 @@
       },
       "sample": {
         "file": "samples/goftyr1.ogg",
-        "author": "Andres Angulo",
+        "author": "David Monroy Rengifo",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/411427"
+        "url": "https://xeno-canto.org/569957"
       }
     },
     {
@@ -321,9 +321,9 @@
       },
       "sample": {
         "file": "samples/grekis.ogg",
-        "author": "Manuel Grosselet",
+        "author": "Martin St-Michel",
         "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/129297"
+        "url": "https://xeno-canto.org/135770"
       }
     },
     {
@@ -340,9 +340,9 @@
       },
       "sample": {
         "file": "samples/grnjay.ogg",
-        "author": "Andres Angulo",
+        "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/437288"
+        "url": "https://xeno-canto.org/334500"
       }
     },
     {
@@ -359,9 +359,9 @@
       },
       "sample": {
         "file": "samples/grtgra.ogg",
-        "author": "Albert Lastukhin",
-        "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/376445"
+        "author": "Pablo Bolaños Sittler",
+        "license": "CC BY-NC-SA 3.0",
+        "url": "https://xeno-canto.org/135592"
       }
     },
     {
@@ -378,9 +378,9 @@
       },
       "sample": {
         "file": "samples/gryhaw2.ogg",
-        "author": "Oliver Komar",
+        "author": "David Vander Pluym",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/182830"
+        "url": "https://xeno-canto.org/255325"
       }
     },
     {
@@ -397,9 +397,9 @@
       },
       "sample": {
         "file": "samples/gycwor1.ogg",
-        "author": "Francisco contreras",
+        "author": "Mateus Gonçalves Santos",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/588311"
+        "url": "https://xeno-canto.org/843813"
       }
     },
     {
@@ -416,9 +416,9 @@
       },
       "sample": {
         "file": "samples/houwre.ogg",
-        "author": "Marcelo Araya-Salas",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/154187"
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/190094"
       }
     },
     {
@@ -435,9 +435,9 @@
       },
       "sample": {
         "file": "samples/laufal1.ogg",
-        "author": "Eric DeFonso",
+        "author": "Yair Guillermo Molina M. & Rossmayra Marulanda",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/206690"
+        "url": "https://xeno-canto.org/335012"
       }
     },
     {
@@ -454,9 +454,9 @@
       },
       "sample": {
         "file": "samples/linwoo1.ogg",
-        "author": "Franco Vushurovich",
+        "author": "Nunes-de-Almeida",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/475559"
+        "url": "https://xeno-canto.org/499703"
       }
     },
     {
@@ -473,9 +473,9 @@
       },
       "sample": {
         "file": "samples/littin1.ogg",
-        "author": "Nunes D'Acosta",
+        "author": "Olivier Claessens",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/354095"
+        "url": "https://xeno-canto.org/282307"
       }
     },
     {
@@ -492,9 +492,9 @@
       },
       "sample": {
         "file": "samples/melbla1.ogg",
-        "author": "Oswaldo Cortes",
+        "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/208964"
+        "url": "https://xeno-canto.org/333663"
       }
     },
     {
@@ -511,9 +511,9 @@
       },
       "sample": {
         "file": "samples/melwar1.ogg",
-        "author": "Lüthi Thomas",
+        "author": "Stanislas Wroza",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/253322"
+        "url": "https://xeno-canto.org/556892"
       }
     },
     {
@@ -530,9 +530,9 @@
       },
       "sample": {
         "file": "samples/obnthr1.ogg",
-        "author": "Paul Driver",
+        "author": "Jerome Fischer",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/775172"
+        "url": "https://xeno-canto.org/442576"
       }
     },
     {
@@ -549,9 +549,9 @@
       },
       "sample": {
         "file": "samples/oliwoo1.ogg",
-        "author": "Eric DeFonso",
+        "author": "JAYRSON ARAUJO DE OLIVEIRA",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/246803"
+        "url": "https://xeno-canto.org/541162"
       }
     },
     {
@@ -568,9 +568,9 @@
       },
       "sample": {
         "file": "samples/orcpar.ogg",
-        "author": "Rosa Elena Albornoz",
-        "license": "CC0 1.0",
-        "url": "https://xeno-canto.org/822729"
+        "author": "Manuel Grosselet",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/385743"
       }
     },
     {
@@ -587,9 +587,9 @@
       },
       "sample": {
         "file": "samples/plawre1.ogg",
-        "author": "Marcelo Araya-Salas",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/154173"
+        "author": "Odirlei Vieira da Fonseca",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/498291"
       }
     },
     {
@@ -606,9 +606,9 @@
       },
       "sample": {
         "file": "samples/rawwre1.ogg",
-        "author": "Marcelo Araya-Salas",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/154175"
+        "author": "Joe Klaiber",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/197500"
       }
     },
     {
@@ -625,9 +625,9 @@
       },
       "sample": {
         "file": "samples/rcatan1.ogg",
-        "author": "Charlie Vogt",
+        "author": "Nunes-de-Almeida",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/619593"
+        "url": "https://xeno-canto.org/499695"
       }
     },
     {
@@ -644,9 +644,9 @@
       },
       "sample": {
         "file": "samples/rinkin1.ogg",
-        "author": "Sjoerd Mayer",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/1860"
+        "author": "Leonardo Ordóñez-Delgado",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/276787"
       }
     },
     {
@@ -663,9 +663,9 @@
       },
       "sample": {
         "file": "samples/roahaw.ogg",
-        "author": "Charlie Vogt",
-        "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/690454"
+        "author": "Mauricio Álvarez Rebolledo (Colección de Sonidos Ambientales - Instituto Humboldt)",
+        "license": "CC BY-NC-SA 3.0",
+        "url": "https://xeno-canto.org/117962"
       }
     },
     {
@@ -684,7 +684,7 @@
         "file": "samples/rotbec.ogg",
         "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/439852"
+        "url": "https://xeno-canto.org/502242"
       }
     },
     {
@@ -701,9 +701,9 @@
       },
       "sample": {
         "file": "samples/rtlhum.ogg",
-        "author": "Kent Livezey",
+        "author": "Scott Olmstead",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/459977"
+        "url": "https://xeno-canto.org/403296"
       }
     },
     {
@@ -720,9 +720,9 @@
       },
       "sample": {
         "file": "samples/ruboro1.ogg",
-        "author": "Oscar Humberto Marín Gómez",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/245536"
+        "author": "Rosendo Fraga",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/435849"
       }
     },
     {
@@ -739,9 +739,9 @@
       },
       "sample": {
         "file": "samples/rubwre1.ogg",
-        "author": "Rosa Elena Albornoz",
-        "license": "CC0 1.0",
-        "url": "https://xeno-canto.org/801093"
+        "author": "Nick Athanas",
+        "license": "CC BY-NC-SA 3.0",
+        "url": "https://xeno-canto.org/46542"
       }
     },
     {
@@ -758,9 +758,9 @@
       },
       "sample": {
         "file": "samples/rucspa1.ogg",
-        "author": "Ana María Duque Ortiz",
+        "author": "Barry Edmonston",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/837843"
+        "url": "https://xeno-canto.org/855181"
       }
     },
     {
@@ -777,9 +777,9 @@
       },
       "sample": {
         "file": "samples/rucwar.ogg",
-        "author": "Paul Driver",
+        "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/797364"
+        "url": "https://xeno-canto.org/353587"
       }
     },
     {
@@ -796,9 +796,9 @@
       },
       "sample": {
         "file": "samples/rucwar1.ogg",
-        "author": "Allen T. Chartier",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/9771"
+        "author": "Nunes-de-Almeida",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/544520"
       }
     },
     {
@@ -815,9 +815,9 @@
       },
       "sample": {
         "file": "samples/rumfly1.ogg",
-        "author": "Andrea Lopera-Salazar",
+        "author": "JAYRSON ARAUJO DE OLIVEIRA",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/432827"
+        "url": "https://xeno-canto.org/755191"
       }
     },
     {
@@ -834,9 +834,9 @@
       },
       "sample": {
         "file": "samples/sibtan2.ogg",
-        "author": "Antonio Silveira",
+        "author": "Oscar Humberto Marín Gómez & Juan Pablo López",
         "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/144860"
+        "url": "https://xeno-canto.org/244868"
       }
     },
     {
@@ -853,9 +853,9 @@
       },
       "sample": {
         "file": "samples/sltred.ogg",
-        "author": "Charlie Vogt",
+        "author": "Yair Guillermo Molina Martínez.",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/493912"
+        "url": "https://xeno-canto.org/423751"
       }
     },
     {
@@ -872,9 +872,9 @@
       },
       "sample": {
         "file": "samples/socfly1.ogg",
-        "author": "Joserley Carlos",
+        "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/562096"
+        "url": "https://xeno-canto.org/441811"
       }
     },
     {
@@ -891,9 +891,9 @@
       },
       "sample": {
         "file": "samples/squcuc1.ogg",
-        "author": "Henk Hoogenboom, Javier Barrio, Willem-Pier Vellinga",
+        "author": "Oscar Humberto Marín Gómez & Luis Hernán Carrasco Guanay",
         "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/244"
+        "url": "https://xeno-canto.org/245289"
       }
     },
     {
@@ -929,9 +929,9 @@
       },
       "sample": {
         "file": "samples/strsal1.ogg",
-        "author": "Charlie Vogt",
+        "author": "Yair Guillermo Molina Martínez.",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/690479"
+        "url": "https://xeno-canto.org/423768"
       }
     },
     {
@@ -948,9 +948,9 @@
       },
       "sample": {
         "file": "samples/tenwar.ogg",
-        "author": "Valerie Heemstra",
+        "author": "Mayron McKewy Mejía",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/815120"
+        "url": "https://xeno-canto.org/234528"
       }
     },
     {
@@ -967,9 +967,9 @@
       },
       "sample": {
         "file": "samples/trokin.ogg",
-        "author": "Allen T. Chartier",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/8845"
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/446378"
       }
     },
     {
@@ -986,9 +986,9 @@
       },
       "sample": {
         "file": "samples/trsowl.ogg",
-        "author": "Fernando Igor de Godoy",
+        "author": "Jerome Fischer",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/329226"
+        "url": "https://xeno-canto.org/480084"
       }
     },
     {
@@ -1005,9 +1005,9 @@
       },
       "sample": {
         "file": "samples/wewpew.ogg",
-        "author": "Charlie Vogt",
+        "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/617252"
+        "url": "https://xeno-canto.org/323694"
       }
     },
     {
@@ -1024,9 +1024,9 @@
       },
       "sample": {
         "file": "samples/whfpar1.ogg",
-        "author": "Paul Driver",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/137808"
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/499531"
       }
     },
     {
@@ -1043,9 +1043,9 @@
       },
       "sample": {
         "file": "samples/whiwre1.ogg",
-        "author": "Andres Angulo",
+        "author": "Yair Guillermo Molina Martínez.",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/457559"
+        "url": "https://xeno-canto.org/424587"
       }
     },
     {
@@ -1062,9 +1062,9 @@
       },
       "sample": {
         "file": "samples/whtdov.ogg",
-        "author": "Antonio de Almeida Correia Junior",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/166268"
+        "author": "Meena Haribal",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/211071"
       }
     },
     {
@@ -1081,9 +1081,9 @@
       },
       "sample": {
         "file": "samples/yebori1.ogg",
-        "author": "Kent Livezey",
+        "author": "Mauricio Cuellar Ramirez (@Birding.travel)",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/456256"
+        "url": "https://xeno-canto.org/697640"
       }
     },
     {
@@ -1100,9 +1100,9 @@
       },
       "sample": {
         "file": "samples/yefgra1.ogg",
-        "author": "Niels Poul Dreyer",
+        "author": "Matt Wistrand",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/405562"
+        "url": "https://xeno-canto.org/560375"
       }
     },
     {
@@ -1119,9 +1119,9 @@
       },
       "sample": {
         "file": "samples/yehcar1.ogg",
-        "author": "Michel Giraud-Audine",
-        "license": "CC BY-NC-SA 3.0",
-        "url": "https://xeno-canto.org/151433"
+        "author": "Guillermo Funes",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/199019"
       }
     },
     {
@@ -1138,9 +1138,9 @@
       },
       "sample": {
         "file": "samples/yelwar.ogg",
-        "author": "Eric Hough",
+        "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/755648"
+        "url": "https://xeno-canto.org/451098"
       }
     },
     {
@@ -1157,9 +1157,9 @@
       },
       "sample": {
         "file": "samples/yetvir.ogg",
-        "author": "Eric DeFonso",
+        "author": "Richard E. Webster",
         "license": "CC BY-NC-SA 4.0",
-        "url": "https://xeno-canto.org/372011"
+        "url": "https://xeno-canto.org/827637"
       }
     }
   ]
