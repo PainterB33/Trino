@@ -1,0 +1,382 @@
+# Species media credits.
+#
+# One entry per album species (keys are eBird codes). `build-species`
+# fails while any credit field is empty, so every species needs:
+#
+#   photos/<code>.webp   - photo shipped in the app (640 px wide, <=80 KB,
+#                          WebP; Wikimedia Commons CC BY/BY-SA/CC0 or
+#                          iNaturalist CC BY/CC0 only)
+#   file                 - path relative to app/app/src/main/assets/species/
+#                          (default: photos/<code>.webp)
+#   author, license, url - credit data shown on the species sheet
+#   title                - short caption/title of the photo
+#
+# Sample songs are credited separately in samples_credits.csv (generated
+# by `trino-ml data samples`); do not add them here.
+photos:
+  acowoo:
+    file: photos/acowoo.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  andsol1:
+    file: photos/andsol1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  azaspi1:
+    file: photos/azaspi1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  banana:
+    file: photos/banana.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  blhsal1:
+    file: photos/blhsal1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  bobfly1:
+    file: photos/bobfly1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  bugtan:
+    file: photos/bugtan.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  butsal1:
+    file: photos/butsal1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  ccbfin:
+    file: photos/ccbfin.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  clcrob:
+    file: photos/clcrob.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  colcha1:
+    file: photos/colcha1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  compau:
+    file: photos/compau.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  compot1:
+    file: photos/compot1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  cotfly1:
+    file: photos/cotfly1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  ducfly:
+    file: photos/ducfly.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  goftyr1:
+    file: photos/goftyr1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  grekis:
+    file: photos/grekis.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  grnjay:
+    file: photos/grnjay.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  grtgra:
+    file: photos/grtgra.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  gryhaw2:
+    file: photos/gryhaw2.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  gycwor1:
+    file: photos/gycwor1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  houwre:
+    file: photos/houwre.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  laufal1:
+    file: photos/laufal1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  linwoo1:
+    file: photos/linwoo1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  littin1:
+    file: photos/littin1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  melbla1:
+    file: photos/melbla1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  melwar1:
+    file: photos/melwar1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  obnthr1:
+    file: photos/obnthr1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  oliwoo1:
+    file: photos/oliwoo1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  orcpar:
+    file: photos/orcpar.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  plawre1:
+    file: photos/plawre1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  rawwre1:
+    file: photos/rawwre1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  rcatan1:
+    file: photos/rcatan1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  rinkin1:
+    file: photos/rinkin1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  roahaw:
+    file: photos/roahaw.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  rotbec:
+    file: photos/rotbec.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  rtlhum:
+    file: photos/rtlhum.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  ruboro1:
+    file: photos/ruboro1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  rubwre1:
+    file: photos/rubwre1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  rucspa1:
+    file: photos/rucspa1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  rucwar:
+    file: photos/rucwar.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  rucwar1:
+    file: photos/rucwar1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  rumfly1:
+    file: photos/rumfly1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  sibtan2:
+    file: photos/sibtan2.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  sltred:
+    file: photos/sltred.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  socfly1:
+    file: photos/socfly1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  squcuc1:
+    file: photos/squcuc1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  sthwoo1:
+    file: photos/sthwoo1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  strsal1:
+    file: photos/strsal1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  tenwar:
+    file: photos/tenwar.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  trokin:
+    file: photos/trokin.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  trsowl:
+    file: photos/trsowl.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  wewpew:
+    file: photos/wewpew.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  whfpar1:
+    file: photos/whfpar1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  whiwre1:
+    file: photos/whiwre1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  whtdov:
+    file: photos/whtdov.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  yebori1:
+    file: photos/yebori1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  yefgra1:
+    file: photos/yefgra1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  yehcar1:
+    file: photos/yehcar1.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  yelwar:
+    file: photos/yelwar.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
+  yetvir:
+    file: photos/yetvir.webp
+    author: ""
+    license: ""
+    url: ""
+    title: ""
