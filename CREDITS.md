@@ -16,6 +16,13 @@ Bundled in the app under the SIL Open Font License 1.1 (license texts in
   (team@latofonts.com) with Reserved Font Name "Lato".
   https://fonts.google.com/specimen/Lato
 
+## Icons
+
+Interface icons in `app/app/src/main/res/drawable/` are derived from
+**Material Icons** (mic, menu book, flutter dash, lock, arrow back,
+play, pause), licensed under the Apache License 2.0.
+https://fonts.google.com/icons
+
 ## Datasets, photos and sounds
 
 Species photos, sample songs and dataset/model credits are listed in the

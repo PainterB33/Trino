@@ -2,6 +2,7 @@ package io.github.PainterB33.trino.ui.album
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,6 +40,7 @@ fun AlbumCard(
     entry: AlbumEntry,
     displayName: String,
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
 ) {
     val colors = trinoColors
     // Pending fichas never decode the photo: the slot shows a flat
@@ -48,7 +50,10 @@ fun AlbumCard(
             file = if (entry.discovered) entry.info?.photo?.file else null,
         )
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = MaterialTheme.shapes.medium,
         color = colors.paper,
     ) {
@@ -131,27 +136,6 @@ private fun PendingPanel(
                 .padding(TrinoSpacing.xs)
                 .size(LOCK_SIZE),
     )
-}
-
-/** Small paper tag pinned to the photo corner with the ficha number. */
-@Composable
-private fun SpecimenTag(
-    number: Int,
-    modifier: Modifier = Modifier,
-) {
-    val colors = trinoColors
-    Surface(
-        modifier = modifier.padding(TrinoSpacing.xs),
-        shape = MaterialTheme.shapes.extraSmall,
-        color = colors.paper,
-    ) {
-        Text(
-            text = stringResource(R.string.album_specimen_number, number),
-            style = MaterialTheme.typography.labelSmall,
-            color = colors.ink,
-            modifier = Modifier.padding(horizontal = TrinoSpacing.xs, vertical = TrinoSpacing.xxs),
-        )
-    }
 }
 
 @Composable

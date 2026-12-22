@@ -16,13 +16,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.album.AlbumScreen
+import io.github.PainterB33.trino.ui.album.detail.SpeciesDetailScreen
 import io.github.PainterB33.trino.ui.listen.FileAnalysisController
 import io.github.PainterB33.trino.ui.listen.ListenController
 import io.github.PainterB33.trino.ui.listen.ListenScreen
@@ -70,58 +74,120 @@ fun TrinoApp(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val colors = trinoColors
-    val destinations = topLevelDestinations(colors)
 
     Scaffold(
         containerColor = colors.night,
         bottomBar = {
-            NavigationBar(containerColor = colors.nightRaised) {
-                destinations.forEach { destination ->
-                    NavigationBarItem(
-                        selected = currentRoute == destination.route,
-                        onClick = {
-                            navController.navigate(destination.route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                painter = painterResource(destination.iconRes),
-                                contentDescription = stringResource(destination.labelRes),
-                            )
-                        },
-                        label = { Text(stringResource(destination.labelRes)) },
-                        colors =
-                            NavigationBarItemDefaults.colors(
-                                selectedIconColor = destination.accent,
-                                selectedTextColor = destination.accent,
-                                indicatorColor = destination.accent.copy(alpha = INDICATOR_ALPHA),
-                                unselectedIconColor = colors.mist,
-                                unselectedTextColor = colors.mist,
-                            ),
-                    )
-                }
-            }
+            TrinoBottomBar(
+                currentRoute = currentRoute,
+                destinations = topLevelDestinations(colors),
+                onNavigate = { route ->
+                    navController.navigate(route) {
+                        popUpTo(navController.graph.findStartDestination().id) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+            )
         },
     ) { innerPadding ->
-        NavHost(
+        TrinoNavHost(
             navController = navController,
-            startDestination = TrinoDestinations.LISTEN,
             modifier = Modifier.padding(innerPadding),
-        ) {
-            composable(TrinoDestinations.LISTEN) {
-                ListenScreen(
-                    controller = listenController,
-                    fileController = fileAnalysisController,
-                )
-            }
-            composable(TrinoDestinations.ALBUM) {
-                AlbumScreen(controller = albumController)
-            }
+            listenController = listenController,
+            fileAnalysisController = fileAnalysisController,
+            albumController = albumController,
+        )
+    }
+}
+
+@Composable
+private fun TrinoBottomBar(
+    currentRoute: String?,
+    destinations: List<TopLevelDestination>,
+    onNavigate: (String) -> Unit,
+) {
+    val colors = trinoColors
+    NavigationBar(containerColor = colors.nightRaised) {
+        destinations.forEach { destination ->
+            NavigationBarItem(
+                selected = isDestinationSelected(currentRoute, destination.route),
+                onClick = { onNavigate(destination.route) },
+                icon = {
+                    Icon(
+                        painter = painterResource(destination.iconRes),
+                        contentDescription = stringResource(destination.labelRes),
+                    )
+                },
+                label = { Text(stringResource(destination.labelRes)) },
+                colors =
+                    NavigationBarItemDefaults.colors(
+                        selectedIconColor = destination.accent,
+                        selectedTextColor = destination.accent,
+                        indicatorColor = destination.accent.copy(alpha = INDICATOR_ALPHA),
+                        unselectedIconColor = colors.mist,
+                        unselectedTextColor = colors.mist,
+                    ),
+            )
         }
     }
 }
+
+@Composable
+private fun TrinoNavHost(
+    navController: NavHostController,
+    modifier: Modifier,
+    listenController: ListenController,
+    fileAnalysisController: FileAnalysisController,
+    albumController: AlbumController,
+) {
+    NavHost(
+        navController = navController,
+        startDestination = TrinoDestinations.LISTEN,
+        modifier = modifier,
+    ) {
+        composable(TrinoDestinations.LISTEN) {
+            ListenScreen(
+                controller = listenController,
+                fileController = fileAnalysisController,
+            )
+        }
+        composable(TrinoDestinations.ALBUM) {
+            AlbumScreen(
+                controller = albumController,
+                onSpeciesClick = { code ->
+                    navController.navigate(TrinoDestinations.speciesRoute(code))
+                },
+            )
+        }
+        composable(
+            route = TrinoDestinations.SPECIES,
+            arguments =
+                listOf(
+                    navArgument(TrinoDestinations.SPECIES_ARG) {
+                        type = NavType.StringType
+                    },
+                ),
+        ) { backStackEntry ->
+            SpeciesDetailScreen(
+                albumController = albumController,
+                speciesCode =
+                    backStackEntry.arguments?.getString(TrinoDestinations.SPECIES_ARG),
+                onBack = { navController.popBackStack() },
+            )
+        }
+    }
+}
+
+/** The album tab stays highlighted while a species ficha is on top. */
+private fun isDestinationSelected(
+    currentRoute: String?,
+    destinationRoute: String,
+): Boolean =
+    currentRoute == destinationRoute ||
+        (
+            destinationRoute == TrinoDestinations.ALBUM &&
+                currentRoute == TrinoDestinations.SPECIES
+        )

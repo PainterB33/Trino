@@ -48,6 +48,19 @@
     <string name="album_empty_search">Ninguna especie coincide con la búsqueda</string>
     <string name="album_specimen_number">Nº %1$d</string>
 
+    <!-- Ficha de especie -->
+    <string name="detail_back">Atrás</string>
+    <string name="detail_scientific_name">Nombre científico</string>
+    <string name="detail_first_discovered">Primer descubrimiento</string>
+    <string name="detail_sample_song">Canto de ejemplo</string>
+    <string name="detail_play">Reproducir muestra</string>
+    <string name="detail_pause">Pausar</string>
+    <string name="detail_photo_credit">Foto: %1$s — %2$s</string>
+    <string name="detail_song_credit">Canto: %1$s — %2$s</string>
+    <string name="detail_view_source">Ver fuente</string>
+    <string name="detail_not_discovered">Esta especie aún no está en tu álbum</string>
+    <string name="detail_credits">Créditos</string>
+
     <!-- Catálogo de diseño (debug) -->
     <string name="catalog_title">Catálogo de diseño</string>
     <string name="catalog_subtitle">Cuaderno de campo nocturno — tokens y componentes</string>

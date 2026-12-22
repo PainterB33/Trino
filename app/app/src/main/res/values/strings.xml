@@ -48,6 +48,19 @@
     <string name="album_empty_search">No species match your search</string>
     <string name="album_specimen_number">Nº %1$d</string>
 
+    <!-- Species detail (ficha) -->
+    <string name="detail_back">Back</string>
+    <string name="detail_scientific_name">Scientific name</string>
+    <string name="detail_first_discovered">First discovered</string>
+    <string name="detail_sample_song">Sample song</string>
+    <string name="detail_play">Play sample</string>
+    <string name="detail_pause">Pause</string>
+    <string name="detail_photo_credit">Photo: %1$s — %2$s</string>
+    <string name="detail_song_credit">Song: %1$s — %2$s</string>
+    <string name="detail_view_source">View source</string>
+    <string name="detail_not_discovered">This species is not in your album yet</string>
+    <string name="detail_credits">Credits</string>
+
     <!-- Design catalog (debug) -->
     <string name="catalog_title">Design catalog</string>
     <string name="catalog_subtitle">Field notebook at night — tokens and components</string>

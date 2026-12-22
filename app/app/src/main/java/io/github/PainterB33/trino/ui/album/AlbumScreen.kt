@@ -52,6 +52,7 @@ private enum class AlbumFilter {
 fun AlbumScreen(
     controller: AlbumController,
     modifier: Modifier = Modifier,
+    onSpeciesClick: (String) -> Unit = {},
 ) {
     val ui by controller.ui.collectAsState()
     val locale = LocalConfiguration.current.locales[0]
@@ -77,7 +78,11 @@ fun AlbumScreen(
             filter = filter,
             onFilterChange = { filter = it },
         )
-        AlbumGrid(entries = visible, localeLanguage = locale.language)
+        AlbumGrid(
+            entries = visible,
+            localeLanguage = locale.language,
+            onSpeciesClick = onSpeciesClick,
+        )
     }
 }
 
@@ -154,6 +159,7 @@ private fun AlbumFilter.accent(colors: TrinoColors): ChipAccent? =
 private fun AlbumGrid(
     entries: List<AlbumEntry>,
     localeLanguage: String,
+    onSpeciesClick: (String) -> Unit,
 ) {
     val colors = trinoColors
     if (entries.isEmpty()) {
@@ -180,6 +186,12 @@ private fun AlbumGrid(
             AlbumCard(
                 entry = entry,
                 displayName = entry.info?.displayName(Locale(localeLanguage)) ?: entry.code,
+                onClick =
+                    if (entry.discovered) {
+                        { onSpeciesClick(entry.code) }
+                    } else {
+                        null
+                    },
             )
         }
     }

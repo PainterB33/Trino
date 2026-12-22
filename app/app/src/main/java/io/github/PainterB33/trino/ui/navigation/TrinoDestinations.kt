@@ -4,4 +4,11 @@ package io.github.PainterB33.trino.ui.navigation
 object TrinoDestinations {
     const val LISTEN = "listen"
     const val ALBUM = "album"
+
+    /** Species ficha pushed on top of the album tab. */
+    const val SPECIES = "album/{code}"
+
+    const val SPECIES_ARG = "code"
+
+    fun speciesRoute(code: String): String = "album/$code"
 }
