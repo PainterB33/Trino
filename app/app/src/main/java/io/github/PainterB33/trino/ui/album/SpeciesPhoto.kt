@@ -30,7 +30,7 @@ private const val ASSET_ROOT = "species/"
 
 /**
  * Loads `species/{file}` from assets as an [ImageBitmap], or null when
- * the file is missing. [sampleSize] > 1 decodes smaller (silhouettes).
+ * the file is missing. [sampleSize] > 1 decodes smaller.
  * Results are cached by asset path.
  */
 suspend fun loadSpeciesPhoto(

@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -25,26 +26,32 @@ import io.github.PainterB33.trino.ui.album.AlbumScreen
 import io.github.PainterB33.trino.ui.listen.FileAnalysisController
 import io.github.PainterB33.trino.ui.listen.ListenController
 import io.github.PainterB33.trino.ui.listen.ListenScreen
+import io.github.PainterB33.trino.ui.theme.TrinoColors
 import io.github.PainterB33.trino.ui.theme.trinoColors
 
-/** One entry of the bottom navigation bar. */
+private const val INDICATOR_ALPHA = 0.3f
+
+/** One entry of the bottom navigation bar; [accent] marks the selected tab. */
 private data class TopLevelDestination(
     val route: String,
     @param:DrawableRes val iconRes: Int,
     @param:StringRes val labelRes: Int,
+    val accent: Color,
 )
 
-private val TOP_LEVEL_DESTINATIONS =
+private fun topLevelDestinations(colors: TrinoColors): List<TopLevelDestination> =
     listOf(
         TopLevelDestination(
             route = TrinoDestinations.LISTEN,
             iconRes = R.drawable.ic_nav_listen,
             labelRes = R.string.nav_listen,
+            accent = colors.leaf,
         ),
         TopLevelDestination(
             route = TrinoDestinations.ALBUM,
             iconRes = R.drawable.ic_nav_album,
             labelRes = R.string.nav_album,
+            accent = colors.aqua,
         ),
     )
 
@@ -63,12 +70,13 @@ fun TrinoApp(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val colors = trinoColors
+    val destinations = topLevelDestinations(colors)
 
     Scaffold(
         containerColor = colors.night,
         bottomBar = {
-            NavigationBar(containerColor = colors.night) {
-                TOP_LEVEL_DESTINATIONS.forEach { destination ->
+            NavigationBar(containerColor = colors.nightRaised) {
+                destinations.forEach { destination ->
                     NavigationBarItem(
                         selected = currentRoute == destination.route,
                         onClick = {
@@ -89,9 +97,9 @@ fun TrinoApp(
                         label = { Text(stringResource(destination.labelRes)) },
                         colors =
                             NavigationBarItemDefaults.colors(
-                                selectedIconColor = colors.leaf,
-                                selectedTextColor = colors.paper,
-                                indicatorColor = colors.leafDeep,
+                                selectedIconColor = destination.accent,
+                                selectedTextColor = destination.accent,
+                                indicatorColor = destination.accent.copy(alpha = INDICATOR_ALPHA),
                                 unselectedIconColor = colors.mist,
                                 unselectedTextColor = colors.mist,
                             ),

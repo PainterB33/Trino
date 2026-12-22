@@ -8,18 +8,20 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.ui.album.AlbumController.AlbumEntry
 import io.github.PainterB33.trino.ui.theme.TrinoColors
@@ -28,9 +30,9 @@ import io.github.PainterB33.trino.ui.theme.trinoColors
 
 /**
  * One album cell: a paper ficha with the species photo on top and the
- * specimen number as a tag. Undiscovered species show a dark grayscale
- * silhouette and only their catalog number — the name stays hidden
- * until the species is discovered.
+ * specimen number as a tag. Undiscovered species show a flat panel with
+ * a bird glyph and a lock badge — the name stays hidden until the
+ * species is discovered.
  */
 @Composable
 fun AlbumCard(
@@ -39,10 +41,11 @@ fun AlbumCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = trinoColors
+    // Pending fichas never decode the photo: the slot shows a flat
+    // "undiscovered" panel instead, which also saves memory.
     val photo =
         rememberSpeciesPhoto(
-            file = entry.info?.photo?.file,
-            sampleSize = if (entry.discovered) 1 else SILHOUETTE_SAMPLE_SIZE,
+            file = if (entry.discovered) entry.info?.photo?.file else null,
         )
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -67,27 +70,15 @@ private fun PhotoArea(
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(PHOTO_ASPECT)
-                .background(colors.paperShade),
+                .background(if (entry.discovered) colors.paperShade else colors.mistDeep),
         contentAlignment = Alignment.Center,
     ) {
-        if (photo != null) {
-            Image(
-                bitmap = photo,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                colorFilter =
-                    if (entry.discovered) {
-                        null
-                    } else {
-                        ColorFilter.colorMatrix(silhouetteMatrix())
-                    },
-                modifier = Modifier.fillMaxWidth(),
-            )
+        if (entry.discovered) {
+            DiscoveredPhoto(code = entry.code, photo = photo, colors = colors)
         } else {
-            Text(
-                text = entry.code.take(CODE_INITIALS).uppercase(),
-                style = MaterialTheme.typography.titleMedium,
-                color = colors.inkSoft,
+            PendingPanel(
+                colors = colors,
+                lockModifier = Modifier.align(Alignment.TopEnd),
             )
         }
         SpecimenTag(
@@ -95,6 +86,51 @@ private fun PhotoArea(
             modifier = Modifier.align(Alignment.BottomStart),
         )
     }
+}
+
+@Composable
+private fun DiscoveredPhoto(
+    code: String,
+    photo: ImageBitmap?,
+    colors: TrinoColors,
+) {
+    if (photo != null) {
+        Image(
+            bitmap = photo,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    } else {
+        Text(
+            text = code.take(CODE_INITIALS).uppercase(),
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.inkSoft,
+        )
+    }
+}
+
+/** Flat panel for an undiscovered specimen: bird glyph + lock badge. */
+@Composable
+private fun PendingPanel(
+    colors: TrinoColors,
+    lockModifier: Modifier = Modifier,
+) {
+    Icon(
+        painter = painterResource(R.drawable.ic_bird),
+        contentDescription = null,
+        tint = colors.paper,
+        modifier = Modifier.size(PENDING_BIRD_SIZE),
+    )
+    Icon(
+        painter = painterResource(R.drawable.ic_lock),
+        contentDescription = null,
+        tint = colors.paper,
+        modifier =
+            lockModifier
+                .padding(TrinoSpacing.xs)
+                .size(LOCK_SIZE),
+    )
 }
 
 /** Small paper tag pinned to the photo corner with the ficha number. */
@@ -155,38 +191,7 @@ private fun TextBlock(
     }
 }
 
-/** Dark grayscale matrix used for the undiscovered silhouette. */
-private fun silhouetteMatrix(): ColorMatrix =
-    ColorMatrix(
-        floatArrayOf(
-            SILHOUETTE_GRAY_R,
-            0f,
-            0f,
-            0f,
-            SILHOUETTE_DARK,
-            0f,
-            SILHOUETTE_GRAY_G,
-            0f,
-            0f,
-            SILHOUETTE_DARK,
-            0f,
-            0f,
-            SILHOUETTE_GRAY_B,
-            0f,
-            SILHOUETTE_DARK,
-            0f,
-            0f,
-            0f,
-            1f,
-            0f,
-        ),
-    )
-
 private const val PHOTO_ASPECT = 1.25f
-private const val SILHOUETTE_SAMPLE_SIZE = 2
-private const val SILHOUETTE_DARK = -40f
-private const val SILHOUETTE_LEVEL = 0.45f
-private const val SILHOUETTE_GRAY_R = 0.299f * SILHOUETTE_LEVEL
-private const val SILHOUETTE_GRAY_G = 0.587f * SILHOUETTE_LEVEL
-private const val SILHOUETTE_GRAY_B = 0.114f * SILHOUETTE_LEVEL
 private const val CODE_INITIALS = 2
+private val PENDING_BIRD_SIZE = 56.dp
+private val LOCK_SIZE = 16.dp

@@ -4,11 +4,13 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -16,8 +18,10 @@ import io.github.PainterB33.trino.ui.theme.TrinoSpacing
 import io.github.PainterB33.trino.ui.theme.trinoColors
 
 /**
- * Filter/choice chip for the night page. Selected state fills with amber
- * and reads as ink; unselected is a hairline mist outline.
+ * Filter/choice chip for the night page. Selected state fills with the
+ * accent container color (leaf by default) and reads as its content
+ * color; unselected is a raised night surface with a mist hairline so
+ * it stays visible against the page.
  */
 @Composable
 fun TrinoChip(
@@ -25,14 +29,14 @@ fun TrinoChip(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true,
+    accent: ChipAccent? = null,
 ) {
     val colors = trinoColors
     val shape = RoundedCornerShape(CHIP_CORNER)
     val background =
-        if (selected) colors.leaf else colors.paper.copy(alpha = UNSELECTED_FILL_ALPHA)
+        if (selected) accent?.container ?: colors.leaf else colors.nightRaised
     val contentColor =
-        if (selected) colors.onLeaf else colors.mist
+        if (selected) accent?.content ?: colors.onLeaf else colors.mist
     val border =
         if (selected) {
             null
@@ -42,13 +46,10 @@ fun TrinoChip(
 
     Surface(
         modifier =
-            modifier
-                .heightIn(min = MIN_TOUCH_TARGET)
-                .clickable(
-                    enabled = enabled,
-                    role = Role.Checkbox,
-                    onClick = onClick,
-                ),
+            modifier.clickable(
+                role = Role.Checkbox,
+                onClick = onClick,
+            ),
         shape = shape,
         color = background,
         border = border,
@@ -56,8 +57,12 @@ fun TrinoChip(
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium,
-            color = if (enabled) contentColor else contentColor.copy(alpha = DISABLED_ALPHA),
-            modifier = Modifier.padding(horizontal = TrinoSpacing.md, vertical = TrinoSpacing.xs),
+            color = contentColor,
+            modifier =
+                Modifier
+                    .heightIn(min = MIN_TOUCH_TARGET)
+                    .wrapContentHeight(Alignment.CenterVertically)
+                    .padding(horizontal = TrinoSpacing.md, vertical = TrinoSpacing.xs),
         )
     }
 }
@@ -65,6 +70,4 @@ fun TrinoChip(
 private val CHIP_CORNER = 10.dp
 private val CHIP_BORDER = 1.dp
 private val MIN_TOUCH_TARGET = 48.dp
-private const val UNSELECTED_FILL_ALPHA = 0.08f
 private const val CHIP_BORDER_ALPHA = 0.6f
-private const val DISABLED_ALPHA = 0.38f

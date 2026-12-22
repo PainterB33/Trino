@@ -29,7 +29,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.ui.album.AlbumController.AlbumEntry
+import io.github.PainterB33.trino.ui.components.ChipAccent
 import io.github.PainterB33.trino.ui.components.TrinoChip
+import io.github.PainterB33.trino.ui.theme.TrinoColors
 import io.github.PainterB33.trino.ui.theme.TrinoSpacing
 import io.github.PainterB33.trino.ui.theme.trinoColors
 import java.util.Locale
@@ -43,8 +45,8 @@ private enum class AlbumFilter {
 
 /**
  * Album tab: progress header, name search, discovered/pending filter
- * and the specimen grid. Undiscovered fichas stay silhouettes — the
- * species name is revealed only after discovery.
+ * and the specimen grid. Undiscovered fichas stay locked placeholders —
+ * the species name is revealed only after discovery.
  */
 @Composable
 fun AlbumScreen(
@@ -123,9 +125,9 @@ private fun AlbumControls(
                 unfocusedTextColor = colors.paper,
                 focusedPlaceholderColor = colors.mist,
                 unfocusedPlaceholderColor = colors.mist,
-                cursorColor = colors.leaf,
-                focusedIndicatorColor = colors.leaf,
-                unfocusedIndicatorColor = colors.nightLine,
+                cursorColor = colors.aqua,
+                focusedIndicatorColor = colors.aqua,
+                unfocusedIndicatorColor = colors.aqua.copy(alpha = UNFOCUSED_LINE_ALPHA),
             ),
     )
     Row(horizontalArrangement = Arrangement.spacedBy(TrinoSpacing.xs)) {
@@ -134,10 +136,19 @@ private fun AlbumControls(
                 label = stringResource(option.labelRes()),
                 selected = filter == option,
                 onClick = { onFilterChange(option) },
+                accent = option.accent(colors),
             )
         }
     }
 }
+
+/** Accent identity per filter: aqua for all, leaf for discovered, sun for pending. */
+private fun AlbumFilter.accent(colors: TrinoColors): ChipAccent? =
+    when (this) {
+        AlbumFilter.ALL -> ChipAccent(container = colors.aqua, content = colors.night)
+        AlbumFilter.DISCOVERED -> null
+        AlbumFilter.PENDING -> ChipAccent(container = colors.sun, content = colors.onSun)
+    }
 
 @Composable
 private fun AlbumGrid(
@@ -214,3 +225,4 @@ private fun AlbumFilter.labelRes(): Int =
     }
 
 private val GRID_MIN_CELL = 160.dp
+private const val UNFOCUSED_LINE_ALPHA = 0.35f
