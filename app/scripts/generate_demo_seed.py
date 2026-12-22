@@ -21,7 +21,7 @@ APP_DIR = Path(__file__).resolve().parent.parent / "app"
 META_PATH = APP_DIR / "src/main/assets/model/model_meta.json"
 OUT_PATH = APP_DIR / "src/main/assets/demo_seed.json"
 
-OWNER_ID = "demo-user"
+OWNER_ID = "local"
 SEED = 42
 N_SPECIES = 12
 N_UNCERTAIN = 25

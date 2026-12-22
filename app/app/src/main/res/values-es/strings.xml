@@ -8,16 +8,21 @@
     <string name="no_signal_message">No se escucha nada — acércate a la fuente</string>
     <string name="listening_idle">Toca Escuchar y pon un canto de ave cerca del teléfono</string>
     <string name="candidates_header">Candidatas principales</string>
+    <string name="spectrogram_title">Espectrograma</string>
     <string name="uncertain_message">Aún no estoy seguro — sigue escuchando</string>
     <string name="not_bird_message">Eso no parece un ave</string>
-    <string name="new_discovery">Nueva especie descubierta: %1$s</string>
+    <string name="discovery_pending_eyebrow">Posible nueva especie</string>
+    <string name="discovery_confirm">Añadir al álbum</string>
+    <string name="discovery_not_now">Ahora no</string>
+    <string name="discovery_celebration_eyebrow">Nuevo espécimen</string>
+    <string name="discovery_done">Listo</string>
     <string name="confidence_format">%1$d%%</string>
     <string name="mic_error">Micrófono no disponible: %1$s</string>
 
     <!-- File analysis (RF-004) -->
     <string name="analyze_file">Analizar archivo de audio</string>
     <string name="analyzing_file">Analizando archivo…</string>
-    <string name="file_analysis_header">Análisis de archivo (no cambia tu álbum)</string>
+    <string name="file_analysis_header">Elige un archivo de audio para analizar</string>
     <string name="file_no_sound">No se detectó canto de ave en el archivo</string>
     <string name="file_error">No se pudo leer ese archivo de audio</string>
     <string name="file_too_long">El archivo es muy largo para analizar (máx. ~10 min)</string>
@@ -32,4 +37,78 @@
     <string name="perm_denied_hint">Ajustes → Aplicaciones → Trino → Permisos → Micrófono.</string>
     <string name="perm_open_settings">Abrir ajustes</string>
     <string name="perm_close">Cerrar</string>
+
+    <!-- Navegación inferior -->
+    <string name="nav_listen">Escuchar</string>
+    <string name="nav_upload">Subir audio</string>
+    <string name="nav_album">Álbum</string>
+
+    <!-- Pantalla de álbum -->
+    <string name="album_title">Álbum</string>
+    <string name="album_progress">%1$d de %2$d descubiertas</string>
+    <string name="album_search_hint">Buscar especie</string>
+    <string name="album_filter_all">Todas</string>
+    <string name="album_filter_discovered">Descubiertas</string>
+    <string name="album_filter_pending">Pendientes</string>
+    <string name="album_pending">Sin descubrir</string>
+    <string name="album_empty_search">Ninguna especie coincide con la búsqueda</string>
+    <string name="album_specimen_number">Nº %1$d</string>
+
+    <!-- Ficha de especie -->
+    <string name="detail_back">Atrás</string>
+    <string name="detail_scientific_name">Nombre científico</string>
+    <string name="detail_first_discovered">Primer descubrimiento</string>
+    <string name="detail_sample_song">Canto de ejemplo</string>
+    <string name="detail_play">Reproducir muestra</string>
+    <string name="detail_pause">Pausar</string>
+    <string name="detail_photo_credit">Foto: %1$s — %2$s</string>
+    <string name="detail_song_credit">Canto: %1$s — %2$s</string>
+    <string name="detail_view_source">Ver fuente</string>
+    <string name="detail_not_discovered">Esta especie aún no está en tu álbum</string>
+    <string name="detail_credits">Créditos</string>
+
+    <!-- Catálogo de diseño (debug) -->
+    <string name="catalog_title">Catálogo de diseño</string>
+    <string name="catalog_subtitle">Cuaderno de campo nocturno — tokens y componentes</string>
+    <string name="catalog_colors">Colores</string>
+    <string name="catalog_typography">Tipografía</string>
+    <string name="catalog_spacing_shapes">Espaciado y formas</string>
+    <string name="catalog_components">Componentes</string>
+    <string name="catalog_buttons">Botones</string>
+    <string name="catalog_button_primary">Escuchar</string>
+    <string name="catalog_button_secondary">Analizar audio</string>
+    <string name="catalog_button_ghost">Descartar</string>
+    <string name="catalog_button_disabled">No disponible</string>
+    <string name="catalog_chips">Etiquetas</string>
+    <string name="catalog_chip_all">Todas</string>
+    <string name="catalog_chip_discovered">Descubiertas</string>
+    <string name="catalog_chip_pending">Pendientes</string>
+    <string name="catalog_confidence">Barra de confianza</string>
+    <string name="catalog_ficha">Ficha (tarjeta de espécimen)</string>
+    <string name="catalog_eyebrow">Notas de campo</string>
+    <string name="catalog_ficha_body">Una tarjeta de papel cálido con textura sutil: la superficie característica del álbum y las fichas de especie.</string>
+
+    <!-- Pantalla de ajustes -->
+    <string name="nav_settings">Ajustes</string>
+    <string name="settings_language">Idioma</string>
+    <string name="lang_system">Predeterminado del sistema</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="settings_demo_mode">Modo demo</string>
+    <string name="demo_mode_body">Explora la app con datos de ejemplo. Tu álbum real nunca se toca.</string>
+    <string name="demo_banner">Modo demo — datos de ejemplo</string>
+    <string name="settings_credits">Créditos y licencias</string>
+
+    <!-- Pantalla de créditos -->
+    <string name="credits_title">Créditos y licencias</string>
+    <string name="credits_datasets_title">Conjuntos de datos</string>
+    <string name="credits_datasets_body">Vocalizaciones de aves: BirdSet, configuración NES (Hugging Face, DBD-research-group/BirdSet) — CC-BY-NC-4.0. Cada grabación conserva su autor y licencia, y Trino solo usa grabaciones cuya licencia permite redistribuirlas.</string>
+    <string name="credits_media_title">Fotos y cantos</string>
+    <string name="credits_media_body">Las fotos de las especies provienen de iNaturalist y los cantos de ejemplo de xeno-canto, cada uno bajo su propia licencia Creative Commons. El autor y la licencia de cada foto y canto aparecen en su página de especie.</string>
+    <string name="credits_fonts_title">Tipografías</string>
+    <string name="credits_fonts_body">Tipografías Lato y Marcellus — SIL Open Font License 1.1.</string>
+    <string name="credits_libraries_title">Bibliotecas</string>
+    <string name="credits_libraries_body">Kotlin, Jetpack Compose y Material 3, AndroidX (Room, Navigation, DataStore, Lifecycle), Dagger Hilt, ONNX Runtime y Kotlin Coroutines — licencias Apache-2.0 o MIT.</string>
+    <string name="credits_license_title">Licencia</string>
+    <string name="credits_license_body">Trino es gratis para uso no comercial bajo la PolyForm Noncommercial License 1.0.0. Las fotos y cantos de las especies conservan sus propias licencias; consulta la página de cada especie para más detalles.</string>
 </resources>

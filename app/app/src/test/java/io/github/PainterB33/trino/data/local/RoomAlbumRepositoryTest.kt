@@ -126,6 +126,19 @@ class RoomAlbumRepositoryTest {
         }
 
     @Test
+    fun addDiscoveryInsertsOnceAndRejectsDuplicates() =
+        runBlocking {
+            val repository = RoomAlbumRepository(openDatabase("adddisc.db"))
+
+            assertTrue(repository.addDiscovery(discovery(listeningId = "l-1")))
+            assertFalse(repository.addDiscovery(discovery(listeningId = "l-2")))
+
+            val discoveries = repository.observeDiscoveries(OWNER).first()
+            assertEquals(1, discoveries.size)
+            assertEquals("l-1", discoveries[0].listeningId)
+        }
+
+    @Test
     fun markListeningDeletedUpdatesTheRow() =
         runBlocking {
             val repository = RoomAlbumRepository(openDatabase("deleted.db"))

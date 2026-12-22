@@ -1,0 +1,1166 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-22T17:37:18+00:00",
+  "n_species": 61,
+  "species": [
+    {
+      "code": "acowoo",
+      "scientific_name": "Melanerpes formicivorus",
+      "name_es": "Carpintero bellotero",
+      "name_en": "Acorn Woodpecker",
+      "photo": {
+        "file": "photos/acowoo.webp",
+        "author": "Brooke J.",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/335766570",
+        "title": "Acorn Woodpecker (Melanerpes formicivorus)"
+      },
+      "sample": {
+        "file": "samples/acowoo.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/616747"
+      }
+    },
+    {
+      "code": "andsol1",
+      "scientific_name": "Myadestes ralloides",
+      "name_es": "Solitario andino",
+      "name_en": "Andean Solitaire",
+      "photo": {
+        "file": "photos/andsol1.webp",
+        "author": "Ben Costamagna",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/253999883",
+        "title": "Andean Solitaire (Myadestes ralloides)"
+      },
+      "sample": {
+        "file": "samples/andsol1.ogg",
+        "author": "Oscar Humberto Marín Gómez & Colección Ornitológica Universidad del Quindío",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/816052"
+      }
+    },
+    {
+      "code": "azaspi1",
+      "scientific_name": "Synallaxis azarae",
+      "name_es": "Pijuí de Azara",
+      "name_en": "Azara's Spinetail",
+      "photo": {
+        "file": "photos/azaspi1.webp",
+        "author": "Esteban Poveda",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/104973295",
+        "title": "Azara's Spinetail (Synallaxis azarae)"
+      },
+      "sample": {
+        "file": "samples/azaspi1.ogg",
+        "author": "Richard Dunn",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/345968"
+      }
+    },
+    {
+      "code": "banana",
+      "scientific_name": "Coereba flaveola",
+      "name_es": "Platanero",
+      "name_en": "Bananaquit",
+      "photo": {
+        "file": "photos/banana.webp",
+        "author": "froggymum",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/268669758",
+        "title": "Bananaquit (Coereba flaveola)"
+      },
+      "sample": {
+        "file": "samples/banana.ogg",
+        "author": "Sue Riffe",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/690662"
+      }
+    },
+    {
+      "code": "blhsal1",
+      "scientific_name": "Saltator atriceps",
+      "name_es": "Pepitero cabecinegro",
+      "name_en": "Black-headed Saltator",
+      "photo": {
+        "file": "photos/blhsal1.webp",
+        "author": "Grete Pasch",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/336725128",
+        "title": "Black-headed Saltator (Saltator atriceps)"
+      },
+      "sample": {
+        "file": "samples/blhsal1.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/334869"
+      }
+    },
+    {
+      "code": "bobfly1",
+      "scientific_name": "Megarynchus pitangua",
+      "name_es": "Bienteveo pitanguá",
+      "name_en": "Boat-billed Flycatcher",
+      "photo": {
+        "file": "photos/bobfly1.webp",
+        "author": "Ricard Busquets Reverte",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/200238046",
+        "title": "Boat-billed Flycatcher (Megarynchus pitangua)"
+      },
+      "sample": {
+        "file": "samples/bobfly1.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/497675"
+      }
+    },
+    {
+      "code": "bugtan",
+      "scientific_name": "Thraupis episcopus",
+      "name_es": "Tangara azuleja",
+      "name_en": "Blue-gray Tanager",
+      "photo": {
+        "file": "photos/bugtan.webp",
+        "author": "Esteban Poveda",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/102306466",
+        "title": "Blue-gray Tanager (Thraupis episcopus)"
+      },
+      "sample": {
+        "file": "samples/bugtan.ogg",
+        "author": "Niels Krabbe",
+        "license": "CC BY-SA 4.0",
+        "url": "https://xeno-canto.org/243187"
+      }
+    },
+    {
+      "code": "butsal1",
+      "scientific_name": "Saltator maximus",
+      "name_es": "Pepitero gorjicanelo",
+      "name_en": "Buff-throated Saltator",
+      "photo": {
+        "file": "photos/butsal1.webp",
+        "author": "Esteban Poveda",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/62881251",
+        "title": "Buff-throated Saltator (Saltator maximus)"
+      },
+      "sample": {
+        "file": "samples/butsal1.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/862318"
+      }
+    },
+    {
+      "code": "ccbfin",
+      "scientific_name": "Arremon brunneinucha",
+      "name_es": "Cerquero coronicastaño",
+      "name_en": "Chestnut-capped Brushfinch",
+      "photo": {
+        "file": "photos/ccbfin.webp",
+        "author": "Carlos Torrente",
+        "license": "CC BY",
+        "url": "http://colombia.inaturalist.org/observations/5243189",
+        "title": "Chestnut-capped Brushfinch (Arremon brunneinucha)"
+      },
+      "sample": {
+        "file": "samples/ccbfin.ogg",
+        "author": "Niels Krabbe",
+        "license": "CC BY-SA 4.0",
+        "url": "https://xeno-canto.org/250502"
+      }
+    },
+    {
+      "code": "clcrob",
+      "scientific_name": "Turdus grayi",
+      "name_es": "Zorzal pardo",
+      "name_en": "Clay-colored Thrush",
+      "photo": {
+        "file": "photos/clcrob.webp",
+        "author": "EDMILSON FERNANDO JARQUIN LOPEZ",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/258095121",
+        "title": "Clay-colored Thrush (Turdus grayi)"
+      },
+      "sample": {
+        "file": "samples/clcrob.ogg",
+        "author": "Manuel Grosselet",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/429418"
+      }
+    },
+    {
+      "code": "colcha1",
+      "scientific_name": "Ortalis columbiana",
+      "name_es": "Chachalaca colombiana",
+      "name_en": "Colombian Chachalaca",
+      "photo": {
+        "file": "photos/colcha1.webp",
+        "author": "Ryan F. Mandelbaum",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/294500797",
+        "title": "Colombian Chachalaca (Ortalis columbiana)"
+      },
+      "sample": {
+        "file": "samples/colcha1.ogg",
+        "author": "Ross Gallardy",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/353889"
+      }
+    },
+    {
+      "code": "compau",
+      "scientific_name": "Nyctidromus albicollis",
+      "name_es": "Chotacabras pauraque",
+      "name_en": "Common Pauraque",
+      "photo": {
+        "file": "photos/compau.webp",
+        "author": "Helio Lourencini",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/58280414",
+        "title": "Common Pauraque (Nyctidromus albicollis)"
+      },
+      "sample": {
+        "file": "samples/compau.ogg",
+        "author": "Scott Olmstead",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/694951"
+      }
+    },
+    {
+      "code": "compot1",
+      "scientific_name": "Nyctibius griseus",
+      "name_es": "Nictibio urutaú",
+      "name_en": "Common Potoo",
+      "photo": {
+        "file": "photos/compot1.webp",
+        "author": "Bill Levine",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/202806344",
+        "title": "Common Potoo (Nyctibius griseus)"
+      },
+      "sample": {
+        "file": "samples/compot1.ogg",
+        "author": "Marcelo Jordani Feliti",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/452470"
+      }
+    },
+    {
+      "code": "cotfly1",
+      "scientific_name": "Todirostrum cinereum",
+      "name_es": "Titirijí común",
+      "name_en": "Common Tody-Flycatcher",
+      "photo": {
+        "file": "photos/cotfly1.webp",
+        "author": "Adam Jackson",
+        "license": "CC0",
+        "url": "https://www.inaturalist.org/observations/238337807",
+        "title": "Common Tody-Flycatcher (Todirostrum cinereum)"
+      },
+      "sample": {
+        "file": "samples/cotfly1.ogg",
+        "author": "Oscar Ramírez Alán",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/180510"
+      }
+    },
+    {
+      "code": "ducfly",
+      "scientific_name": "Myiarchus tuberculifer",
+      "name_es": "Copetón capirotado",
+      "name_en": "Dusky-capped Flycatcher",
+      "photo": {
+        "file": "photos/ducfly.webp",
+        "author": "avocat",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/266786684",
+        "title": "Dusky-capped Flycatcher (Myiarchus tuberculifer)"
+      },
+      "sample": {
+        "file": "samples/ducfly.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/441627"
+      }
+    },
+    {
+      "code": "goftyr1",
+      "scientific_name": "Zimmerius chrysops",
+      "name_es": "Mosquerito caridorado",
+      "name_en": "Golden-faced Tyrannulet",
+      "photo": {
+        "file": "photos/goftyr1.webp",
+        "author": "Luis G Restrepo",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/221576899",
+        "title": "Golden-faced Tyrannulet (Zimmerius chrysops)"
+      },
+      "sample": {
+        "file": "samples/goftyr1.ogg",
+        "author": "David Monroy Rengifo",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/569957"
+      }
+    },
+    {
+      "code": "grekis",
+      "scientific_name": "Pitangus sulphuratus",
+      "name_es": "Bienteveo común",
+      "name_en": "Great Kiskadee",
+      "photo": {
+        "file": "photos/grekis.webp",
+        "author": "Luis Mora",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/84098084",
+        "title": "Great Kiskadee (Pitangus sulphuratus)"
+      },
+      "sample": {
+        "file": "samples/grekis.ogg",
+        "author": "Martin St-Michel",
+        "license": "CC BY-NC-SA 3.0",
+        "url": "https://xeno-canto.org/135770"
+      }
+    },
+    {
+      "code": "grnjay",
+      "scientific_name": "Cyanocorax yncas",
+      "name_es": "Chara verde",
+      "name_en": "Green Jay",
+      "photo": {
+        "file": "photos/grnjay.webp",
+        "author": "Esteban Poveda",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/68568710",
+        "title": "Green Jay (Cyanocorax yncas)"
+      },
+      "sample": {
+        "file": "samples/grnjay.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/334500"
+      }
+    },
+    {
+      "code": "grtgra",
+      "scientific_name": "Quiscalus mexicanus",
+      "name_es": "Zanate mexicano",
+      "name_en": "Great-tailed Grackle",
+      "photo": {
+        "file": "photos/grtgra.webp",
+        "author": "Diego González Dopico",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/414039014",
+        "title": "Great-tailed Grackle (Quiscalus mexicanus)"
+      },
+      "sample": {
+        "file": "samples/grtgra.ogg",
+        "author": "Pablo Bolaños Sittler",
+        "license": "CC BY-NC-SA 3.0",
+        "url": "https://xeno-canto.org/135592"
+      }
+    },
+    {
+      "code": "gryhaw2",
+      "scientific_name": "Buteo plagiatus",
+      "name_es": "Busardo gris norteño",
+      "name_en": "Gray Hawk",
+      "photo": {
+        "file": "photos/gryhaw2.webp",
+        "author": "Eduardo Chacón Madrigal",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/66680868",
+        "title": "Gray Hawk (Buteo plagiatus)"
+      },
+      "sample": {
+        "file": "samples/gryhaw2.ogg",
+        "author": "David Vander Pluym",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/255325"
+      }
+    },
+    {
+      "code": "gycwor1",
+      "scientific_name": "Aramides cajaneus",
+      "name_es": "Cotara chiricote",
+      "name_en": "Gray-cowled Wood-Rail",
+      "photo": {
+        "file": "photos/gycwor1.webp",
+        "author": "Christoph Moning",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/135252627",
+        "title": "Gray-cowled Wood-Rail (Aramides cajaneus)"
+      },
+      "sample": {
+        "file": "samples/gycwor1.ogg",
+        "author": "Mateus Gonçalves Santos",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/843813"
+      }
+    },
+    {
+      "code": "houwre",
+      "scientific_name": "Troglodytes aedon",
+      "name_es": "Chochín criollo norteño",
+      "name_en": "Northern House Wren",
+      "photo": {
+        "file": "photos/houwre.webp",
+        "author": "Bill Keim",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/7357735",
+        "title": "Northern House Wren (Troglodytes aedon)"
+      },
+      "sample": {
+        "file": "samples/houwre.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/190094"
+      }
+    },
+    {
+      "code": "laufal1",
+      "scientific_name": "Herpetotheres cachinnans",
+      "name_es": "Halcón reidor",
+      "name_en": "Laughing Falcon",
+      "photo": {
+        "file": "photos/laufal1.webp",
+        "author": "Dan Fitzgerald (Fitz)",
+        "license": "CC0",
+        "url": "https://www.inaturalist.org/observations/7199164",
+        "title": "Laughing Falcon (Herpetotheres cachinnans)"
+      },
+      "sample": {
+        "file": "samples/laufal1.ogg",
+        "author": "Yair Guillermo Molina M. & Rossmayra Marulanda",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/335012"
+      }
+    },
+    {
+      "code": "linwoo1",
+      "scientific_name": "Dryocopus lineatus",
+      "name_es": "Picamaderos listado",
+      "name_en": "Lineated Woodpecker",
+      "photo": {
+        "file": "photos/linwoo1.webp",
+        "author": "Juan Rey",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/39516471",
+        "title": "Lineated Woodpecker (Dryocopus lineatus)"
+      },
+      "sample": {
+        "file": "samples/linwoo1.ogg",
+        "author": "Nunes-de-Almeida",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/499703"
+      }
+    },
+    {
+      "code": "littin1",
+      "scientific_name": "Crypturellus soui",
+      "name_es": "Tinamú chico",
+      "name_en": "Little Tinamou",
+      "photo": {
+        "file": "photos/littin1.webp",
+        "author": "lallen",
+        "license": "CC0",
+        "url": "https://www.inaturalist.org/observations/330125810",
+        "title": "Little Tinamou (Crypturellus soui)"
+      },
+      "sample": {
+        "file": "samples/littin1.ogg",
+        "author": "Olivier Claessens",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/282307"
+      }
+    },
+    {
+      "code": "melbla1",
+      "scientific_name": "Dives dives",
+      "name_es": "Zanate cantor",
+      "name_en": "Melodious Blackbird",
+      "photo": {
+        "file": "photos/melbla1.webp",
+        "author": "Adam Jackson",
+        "license": "CC0",
+        "url": "https://www.inaturalist.org/observations/247374150",
+        "title": "Melodious Blackbird (Dives dives)"
+      },
+      "sample": {
+        "file": "samples/melbla1.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/333663"
+      }
+    },
+    {
+      "code": "melwar1",
+      "scientific_name": "Hippolais polyglotta",
+      "name_es": "Zarcero políglota",
+      "name_en": "Melodious Warbler",
+      "photo": {
+        "file": "photos/melwar1.webp",
+        "author": "Donald Davesne",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/78287971",
+        "title": "Melodious Warbler (Hippolais polyglotta)"
+      },
+      "sample": {
+        "file": "samples/melwar1.ogg",
+        "author": "Stanislas Wroza",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/556892"
+      }
+    },
+    {
+      "code": "obnthr1",
+      "scientific_name": "Catharus aurantiirostris",
+      "name_es": "Zorzalito piquigualdo",
+      "name_en": "Orange-billed Nightingale-Thrush",
+      "photo": {
+        "file": "photos/obnthr1.webp",
+        "author": "maureen_c-m",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/213870659",
+        "title": "Orange-billed Nightingale-Thrush (Catharus aurantiirostris)"
+      },
+      "sample": {
+        "file": "samples/obnthr1.ogg",
+        "author": "Jerome Fischer",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/442576"
+      }
+    },
+    {
+      "code": "oliwoo1",
+      "scientific_name": "Sittasomus griseicapillus",
+      "name_es": "Trepatroncos oliváceo",
+      "name_en": "Olivaceous Woodcreeper",
+      "photo": {
+        "file": "photos/oliwoo1.webp",
+        "author": "Gaspar",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/285813177",
+        "title": "Olivaceous Woodcreeper (Sittasomus griseicapillus)"
+      },
+      "sample": {
+        "file": "samples/oliwoo1.ogg",
+        "author": "JAYRSON ARAUJO DE OLIVEIRA",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/541162"
+      }
+    },
+    {
+      "code": "orcpar",
+      "scientific_name": "Brotogeris jugularis",
+      "name_es": "Catita churica",
+      "name_en": "Orange-chinned Parakeet",
+      "photo": {
+        "file": "photos/orcpar.webp",
+        "author": "Anthony Batista",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/255339267",
+        "title": "Orange-chinned Parakeet (Brotogeris jugularis)"
+      },
+      "sample": {
+        "file": "samples/orcpar.ogg",
+        "author": "Manuel Grosselet",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/385743"
+      }
+    },
+    {
+      "code": "plawre1",
+      "scientific_name": "Cantorchilus modestus",
+      "name_es": "Cucarachero modesto",
+      "name_en": "Cabanis's Wren",
+      "photo": {
+        "file": "photos/plawre1.webp",
+        "author": "Joe crutwell",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/198454030",
+        "title": "Cabanis's Wren (Cantorchilus modestus)"
+      },
+      "sample": {
+        "file": "samples/plawre1.ogg",
+        "author": "Odirlei Vieira da Fonseca",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/498291"
+      }
+    },
+    {
+      "code": "rawwre1",
+      "scientific_name": "Thryophilus rufalbus",
+      "name_es": "Cucarachero rufiblanco",
+      "name_en": "Rufous-and-white Wren",
+      "photo": {
+        "file": "photos/rawwre1.webp",
+        "author": "Karen (with occasional help from Mike)",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/20868137",
+        "title": "Rufous-and-white Wren (Thryophilus rufalbus)"
+      },
+      "sample": {
+        "file": "samples/rawwre1.ogg",
+        "author": "Joe Klaiber",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/197500"
+      }
+    },
+    {
+      "code": "rcatan1",
+      "scientific_name": "Habia rubica",
+      "name_es": "Habia coronirroja",
+      "name_en": "Red-crowned Ant-Tanager",
+      "photo": {
+        "file": "photos/rcatan1.webp",
+        "author": "Arabella Willing",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/365207360",
+        "title": "Red-crowned Ant-Tanager (Habia rubica)"
+      },
+      "sample": {
+        "file": "samples/rcatan1.ogg",
+        "author": "Nunes-de-Almeida",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/499695"
+      }
+    },
+    {
+      "code": "rinkin1",
+      "scientific_name": "Megaceryle torquata",
+      "name_es": "Martín gigante neotropical",
+      "name_en": "Ringed Kingfisher",
+      "photo": {
+        "file": "photos/rinkin1.webp",
+        "author": "Katherin Solis-Lufí",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/147390937",
+        "title": "Ringed Kingfisher (Megaceryle torquata)"
+      },
+      "sample": {
+        "file": "samples/rinkin1.ogg",
+        "author": "Leonardo Ordóñez-Delgado",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/276787"
+      }
+    },
+    {
+      "code": "roahaw",
+      "scientific_name": "Rupornis magnirostris",
+      "name_es": "Busardo caminero",
+      "name_en": "Roadside Hawk",
+      "photo": {
+        "file": "photos/roahaw.webp",
+        "author": "Fernando Pérez Peralta",
+        "license": "CC0",
+        "url": "https://www.inaturalist.org/observations/44208556",
+        "title": "Roadside Hawk (Rupornis magnirostris)"
+      },
+      "sample": {
+        "file": "samples/roahaw.ogg",
+        "author": "Mauricio Álvarez Rebolledo (Colección de Sonidos Ambientales - Instituto Humboldt)",
+        "license": "CC BY-NC-SA 3.0",
+        "url": "https://xeno-canto.org/117962"
+      }
+    },
+    {
+      "code": "rotbec",
+      "scientific_name": "Pachyramphus aglaiae",
+      "name_es": "Anambé degollado",
+      "name_en": "Rose-throated Becard",
+      "photo": {
+        "file": "photos/rotbec.webp",
+        "author": "Audrey Whitlock",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/418030637",
+        "title": "Rose-throated Becard (Pachyramphus aglaiae)"
+      },
+      "sample": {
+        "file": "samples/rotbec.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/502242"
+      }
+    },
+    {
+      "code": "rtlhum",
+      "scientific_name": "Amazilia tzacatl",
+      "name_es": "Amazilia tzacatl",
+      "name_en": "Rufous-tailed Hummingbird",
+      "photo": {
+        "file": "photos/rtlhum.webp",
+        "author": "Anthony Batista",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/393567100",
+        "title": "Rufous-tailed Hummingbird (Amazilia tzacatl)"
+      },
+      "sample": {
+        "file": "samples/rtlhum.ogg",
+        "author": "Scott Olmstead",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/403296"
+      }
+    },
+    {
+      "code": "ruboro1",
+      "scientific_name": "Psarocolius angustifrons",
+      "name_es": "Cacique dorsirrufo",
+      "name_en": "Russet-backed Oropendola",
+      "photo": {
+        "file": "photos/ruboro1.webp",
+        "author": "Esteban Poveda",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/70352991",
+        "title": "Russet-backed Oropendola (Psarocolius angustifrons)"
+      },
+      "sample": {
+        "file": "samples/ruboro1.ogg",
+        "author": "Rosendo Fraga",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/435849"
+      }
+    },
+    {
+      "code": "rubwre1",
+      "scientific_name": "Pheugopedius rutilus",
+      "name_es": "Cucarachero pechirrufo",
+      "name_en": "Rufous-breasted Wren",
+      "photo": {
+        "file": "photos/rubwre1.webp",
+        "author": "Jay Pruett",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/174370219",
+        "title": "Rufous-breasted Wren (Pheugopedius rutilus)"
+      },
+      "sample": {
+        "file": "samples/rubwre1.ogg",
+        "author": "Nick Athanas",
+        "license": "CC BY-NC-SA 3.0",
+        "url": "https://xeno-canto.org/46542"
+      }
+    },
+    {
+      "code": "rucspa1",
+      "scientific_name": "Zonotrichia capensis",
+      "name_es": "Chingolo común",
+      "name_en": "Rufous-collared Sparrow",
+      "photo": {
+        "file": "photos/rucspa1.webp",
+        "author": "Rajan Rao",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/195851915",
+        "title": "Rufous-collared Sparrow (Zonotrichia capensis)"
+      },
+      "sample": {
+        "file": "samples/rucspa1.ogg",
+        "author": "Barry Edmonston",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/855181"
+      }
+    },
+    {
+      "code": "rucwar",
+      "scientific_name": "Basileuterus rufifrons",
+      "name_es": "Reinita coronirrufa",
+      "name_en": "Rufous-capped Warbler",
+      "photo": {
+        "file": "photos/rucwar.webp",
+        "author": "Dan Vickers",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/257991421",
+        "title": "Rufous-capped Warbler (Basileuterus rufifrons)"
+      },
+      "sample": {
+        "file": "samples/rucwar.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/353587"
+      }
+    },
+    {
+      "code": "rucwar1",
+      "scientific_name": "Myiothlypis coronata",
+      "name_es": "Reinita coronirroja",
+      "name_en": "Russet-crowned Warbler",
+      "photo": {
+        "file": "photos/rucwar1.webp",
+        "author": "Hugo Bernal Hernández",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/199698309",
+        "title": "Russet-crowned Warbler (Myiothlypis coronata)"
+      },
+      "sample": {
+        "file": "samples/rucwar1.ogg",
+        "author": "Nunes-de-Almeida",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/544520"
+      }
+    },
+    {
+      "code": "rumfly1",
+      "scientific_name": "Myiozetetes cayanensis",
+      "name_es": "Bienteveo alicastaño",
+      "name_en": "Rusty-margined Flycatcher",
+      "photo": {
+        "file": "photos/rumfly1.webp",
+        "author": "Darren Obbard",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/240348624",
+        "title": "Rusty-margined Flycatcher (Myiozetetes cayanensis)"
+      },
+      "sample": {
+        "file": "samples/rumfly1.ogg",
+        "author": "JAYRSON ARAUJO DE OLIVEIRA",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/755191"
+      }
+    },
+    {
+      "code": "sibtan2",
+      "scientific_name": "Ramphocelus carbo",
+      "name_es": "Tangara picoplata",
+      "name_en": "Silver-beaked Tanager",
+      "photo": {
+        "file": "photos/sibtan2.webp",
+        "author": "Jean-Paul Boerekamps",
+        "license": "CC0",
+        "url": "https://www.inaturalist.org/observations/74347152",
+        "title": "Silver-beaked Tanager (Ramphocelus carbo)"
+      },
+      "sample": {
+        "file": "samples/sibtan2.ogg",
+        "author": "Oscar Humberto Marín Gómez & Juan Pablo López",
+        "license": "CC BY-NC-SA 3.0",
+        "url": "https://xeno-canto.org/244868"
+      }
+    },
+    {
+      "code": "sltred",
+      "scientific_name": "Myioborus miniatus",
+      "name_es": "Candelita plomiza",
+      "name_en": "Slate-throated Whitestart",
+      "photo": {
+        "file": "photos/sltred.webp",
+        "author": "Dario Taraborelli",
+        "license": "CC0",
+        "url": "https://www.inaturalist.org/observations/235237582",
+        "title": "Slate-throated Whitestart (Myioborus miniatus)"
+      },
+      "sample": {
+        "file": "samples/sltred.ogg",
+        "author": "Yair Guillermo Molina Martínez.",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/423751"
+      }
+    },
+    {
+      "code": "socfly1",
+      "scientific_name": "Myiozetetes similis",
+      "name_es": "Bienteveo sociable",
+      "name_en": "Social Flycatcher",
+      "photo": {
+        "file": "photos/socfly1.webp",
+        "author": "Ricard Busquets Reverte",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/124556083",
+        "title": "Social Flycatcher (Myiozetetes similis)"
+      },
+      "sample": {
+        "file": "samples/socfly1.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/441811"
+      }
+    },
+    {
+      "code": "squcuc1",
+      "scientific_name": "Piaya cayana",
+      "name_es": "Cuco ardilla común",
+      "name_en": "Common Squirrel-Cuckoo",
+      "photo": {
+        "file": "photos/squcuc1.webp",
+        "author": "er-birds",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/348058702",
+        "title": "Common Squirrel-Cuckoo (Piaya cayana)"
+      },
+      "sample": {
+        "file": "samples/squcuc1.ogg",
+        "author": "Oscar Humberto Marín Gómez & Luis Hernán Carrasco Guanay",
+        "license": "CC BY-NC-SA 3.0",
+        "url": "https://xeno-canto.org/245289"
+      }
+    },
+    {
+      "code": "sthwoo1",
+      "scientific_name": "Lepidocolaptes souleyetii",
+      "name_es": "Trepatroncos cabecirrayado",
+      "name_en": "Streak-headed Woodcreeper",
+      "photo": {
+        "file": "photos/sthwoo1.webp",
+        "author": "melianie_max_and_asker",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/8376465",
+        "title": "Streak-headed Woodcreeper (Lepidocolaptes souleyetii)"
+      },
+      "sample": {
+        "file": "samples/sthwoo1.ogg",
+        "author": "Andrés Uribe",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/490973"
+      }
+    },
+    {
+      "code": "strsal1",
+      "scientific_name": "Saltator striatipectus",
+      "name_es": "Pepitero listado",
+      "name_en": "Streaked Saltator",
+      "photo": {
+        "file": "photos/strsal1.webp",
+        "author": "Anthony Batista",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/332614081",
+        "title": "Streaked Saltator (Saltator striatipectus)"
+      },
+      "sample": {
+        "file": "samples/strsal1.ogg",
+        "author": "Yair Guillermo Molina Martínez.",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/423768"
+      }
+    },
+    {
+      "code": "tenwar",
+      "scientific_name": "Leiothlypis peregrina",
+      "name_es": "Reinita de Tennessee",
+      "name_en": "Tennessee Warbler",
+      "photo": {
+        "file": "photos/tenwar.webp",
+        "author": "froggymum",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/411867291",
+        "title": "Tennessee Warbler (Leiothlypis peregrina)"
+      },
+      "sample": {
+        "file": "samples/tenwar.ogg",
+        "author": "Mayron McKewy Mejía",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/234528"
+      }
+    },
+    {
+      "code": "trokin",
+      "scientific_name": "Tyrannus melancholicus",
+      "name_es": "Tirano melancólico",
+      "name_en": "Tropical Kingbird",
+      "photo": {
+        "file": "photos/trokin.webp",
+        "author": "Gonzalo Romero",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/344318194",
+        "title": "Tropical Kingbird (Tyrannus melancholicus)"
+      },
+      "sample": {
+        "file": "samples/trokin.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/446378"
+      }
+    },
+    {
+      "code": "trsowl",
+      "scientific_name": "Megascops choliba",
+      "name_es": "Autillo chóliba",
+      "name_en": "Tropical Screech-Owl",
+      "photo": {
+        "file": "photos/trsowl.webp",
+        "author": "Valentín Alfano",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/380511738",
+        "title": "Tropical Screech-Owl (Megascops choliba)"
+      },
+      "sample": {
+        "file": "samples/trsowl.ogg",
+        "author": "Jerome Fischer",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/480084"
+      }
+    },
+    {
+      "code": "wewpew",
+      "scientific_name": "Contopus sordidulus",
+      "name_es": "Pibí occidental",
+      "name_en": "Western Wood-Pewee",
+      "photo": {
+        "file": "photos/wewpew.webp",
+        "author": "Jason Alexander",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/253603323",
+        "title": "Western Wood-Pewee (Contopus sordidulus)"
+      },
+      "sample": {
+        "file": "samples/wewpew.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/323694"
+      }
+    },
+    {
+      "code": "whfpar1",
+      "scientific_name": "Amazona albifrons",
+      "name_es": "Amazona frentialba",
+      "name_en": "White-fronted Amazon",
+      "photo": {
+        "file": "photos/whfpar1.webp",
+        "author": "Daniel Pineda Vera",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/196731628",
+        "title": "White-fronted Amazon (Amazona albifrons)"
+      },
+      "sample": {
+        "file": "samples/whfpar1.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/499531"
+      }
+    },
+    {
+      "code": "whiwre1",
+      "scientific_name": "Pheugopedius mystacalis",
+      "name_es": "Cucarachero bigotudo montano",
+      "name_en": "Whiskered Wren",
+      "photo": {
+        "file": "photos/whiwre1.webp",
+        "author": "Álvaro Rivas Godin",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/63602451",
+        "title": "Whiskered Wren (Pheugopedius mystacalis)"
+      },
+      "sample": {
+        "file": "samples/whiwre1.ogg",
+        "author": "Yair Guillermo Molina Martínez.",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/424587"
+      }
+    },
+    {
+      "code": "whtdov",
+      "scientific_name": "Leptotila verreauxi",
+      "name_es": "Paloma montaraz común",
+      "name_en": "White-tipped Dove",
+      "photo": {
+        "file": "photos/whtdov.webp",
+        "author": "Francis Pérez",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/175985344",
+        "title": "White-tipped Dove (Leptotila verreauxi)"
+      },
+      "sample": {
+        "file": "samples/whtdov.ogg",
+        "author": "Meena Haribal",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/211071"
+      }
+    },
+    {
+      "code": "yebori1",
+      "scientific_name": "Icterus chrysater",
+      "name_es": "Turpial dorsidorado",
+      "name_en": "Yellow-backed Oriole",
+      "photo": {
+        "file": "photos/yebori1.webp",
+        "author": "Sebastián de Jesús Herrera Buenfil",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/112735921",
+        "title": "Yellow-backed Oriole (Icterus chrysater)"
+      },
+      "sample": {
+        "file": "samples/yebori1.ogg",
+        "author": "Mauricio Cuellar Ramirez (@Birding.travel)",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/697640"
+      }
+    },
+    {
+      "code": "yefgra1",
+      "scientific_name": "Tiaris olivaceus",
+      "name_es": "Semillero tomeguín",
+      "name_en": "Yellow-faced Grassquit",
+      "photo": {
+        "file": "photos/yefgra1.webp",
+        "author": "rainerburkard",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/316291744",
+        "title": "Yellow-faced Grassquit (Tiaris olivaceus)"
+      },
+      "sample": {
+        "file": "samples/yefgra1.ogg",
+        "author": "Matt Wistrand",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/560375"
+      }
+    },
+    {
+      "code": "yehcar1",
+      "scientific_name": "Daptrius chimachima",
+      "name_es": "Caracara chimachima",
+      "name_en": "Yellow-headed Caracara",
+      "photo": {
+        "file": "photos/yehcar1.webp",
+        "author": "Matt Felperin",
+        "license": "CC BY",
+        "url": "https://www.inaturalist.org/observations/327462577",
+        "title": "Yellow-headed Caracara (Daptrius chimachima)"
+      },
+      "sample": {
+        "file": "samples/yehcar1.ogg",
+        "author": "Guillermo Funes",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/199019"
+      }
+    },
+    {
+      "code": "yelwar",
+      "scientific_name": "Setophaga aestiva/petechia",
+      "name_es": "Reinita amarilla/de manglar",
+      "name_en": "Northern/Mangrove Yellow Warbler",
+      "photo": {
+        "file": "photos/yelwar.webp",
+        "author": "Mirko Schoenitz",
+        "license": "CC0",
+        "url": "https://www.inaturalist.org/observations/13202356",
+        "title": "Northern/Mangrove Yellow Warbler (Setophaga aestiva/petechia)"
+      },
+      "sample": {
+        "file": "samples/yelwar.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/451098"
+      }
+    },
+    {
+      "code": "yetvir",
+      "scientific_name": "Vireo flavifrons",
+      "name_es": "Vireo gorjiamarillo",
+      "name_en": "Yellow-throated Vireo",
+      "photo": {
+        "file": "photos/yetvir.webp",
+        "author": "Chrissy McClarren and Andy Reago",
+        "license": "CC0",
+        "url": "https://www.inaturalist.org/observations/115743471",
+        "title": "Yellow-throated Vireo (Vireo flavifrons)"
+      },
+      "sample": {
+        "file": "samples/yetvir.ogg",
+        "author": "Richard E. Webster",
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://xeno-canto.org/827637"
+      }
+    }
+  ]
+}

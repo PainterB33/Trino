@@ -17,6 +17,14 @@ class FakeAlbumRepository : AlbumRepository {
         if (discovery != null) discoveries += discovery
     }
 
+    override suspend fun addDiscovery(discovery: Discovery): Boolean {
+        val exists =
+            discoveries.any { it.ownerId == discovery.ownerId && it.speciesCode == discovery.speciesCode }
+        if (exists) return false
+        discoveries += discovery
+        return true
+    }
+
     override suspend fun existsDiscovery(
         ownerId: String,
         speciesCode: String,

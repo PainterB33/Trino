@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="390dp"
+    android:height="844dp"
+    android:viewportWidth="390"
+    android:viewportHeight="844">
+  <group android:pivotX="0" android:pivotY="0" >
+  <group android:name="vine_left_0" android:pivotX="91.941" android:pivotY="-0.344" >
+    <path android:pathData="M194 0 C150 18 102 44 66 96 C32 144 28 208 38 274 C48 340 24 404 36 472 C42 504 38 538 48 566" android:strokeColor="#ADFFFFFF" android:strokeWidth="2.3"/>
+    <path android:pathData="M132 18 C108 54 72 86 48 148 C30 194 34 252 18 312 C12 336 16 364 12 388" android:strokeColor="#8CFFFFFF" android:strokeWidth="1.35"/>
+    <path android:pathData="M84 76 C96 108 82 142 62 174" android:strokeColor="#73FFFFFF" android:strokeWidth="1.2"/>
+  <group android:translateX="166" android:translateY="14" android:rotation="68" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_0" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.9" android:scaleY="0.9" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="132" android:translateY="34" android:rotation="56" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_0" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="102" android:translateY="58" android:rotation="44" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_1" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="1.08" android:scaleY="1.08" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="76" android:translateY="86" android:rotation="28" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_1" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.95" android:scaleY="0.95" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="56" android:translateY="120" android:rotation="12" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_2" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="1.12" android:scaleY="1.12" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="42" android:translateY="158" android:rotation="-8" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_2" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.9" android:scaleY="0.9" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="34" android:translateY="198" android:rotation="18" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_3" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="1.05" android:scaleY="1.05" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="38" android:translateY="242" android:rotation="-18" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_3" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="44" android:translateY="288" android:rotation="22" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_4" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.92" android:scaleY="0.92" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="34" android:translateY="338" android:rotation="-14" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_4" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="1.04" android:scaleY="1.04" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="26" android:translateY="388" android:rotation="16" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_5" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.88" android:scaleY="0.88" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="36" android:translateY="442" android:rotation="-10" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_5" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.94" android:scaleY="0.94" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="40" android:translateY="502" android:rotation="12" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_6" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.82" android:scaleY="0.82" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="64" android:translateY="106" android:rotation="18" android:pivotX="0" android:pivotY="0" >
+  <group android:name="bell_anim_0" android:pivotX="-10" android:pivotY="0" >
+  <group android:scaleX="0.92" android:scaleY="0.92" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C1 5 0 9 0 13" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.35"/>
+    <path android:pathData="M0 13 C-5 14 -8 20 -10 27 C-7 26 -5 27 -4 30 C-1.5 29 1.5 29 4 30 C5 27 7 26 10 27 C8 20 5 14 0 13 Z" android:fillColor="#1CFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M-2.5 29.5 L-3.5 35 M2.5 29.5 L3.5 35" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.1"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="34" android:translateY="226" android:rotation="-10" android:pivotX="0" android:pivotY="0" >
+  <group android:name="bell_anim_1" android:pivotX="-10" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C1 5 0 9 0 13" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.35"/>
+    <path android:pathData="M0 13 C-5 14 -8 20 -10 27 C-7 26 -5 27 -4 30 C-1.5 29 1.5 29 4 30 C5 27 7 26 10 27 C8 20 5 14 0 13 Z" android:fillColor="#1CFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M-2.5 29.5 L-3.5 35 M2.5 29.5 L3.5 35" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.1"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="34" android:translateY="368" android:rotation="8" android:pivotX="0" android:pivotY="0" >
+  <group android:name="bell_anim_2" android:pivotX="-10" android:pivotY="0" >
+  <group android:scaleX="0.86" android:scaleY="0.86" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C1 5 0 9 0 13" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.35"/>
+    <path android:pathData="M0 13 C-5 14 -8 20 -10 27 C-7 26 -5 27 -4 30 C-1.5 29 1.5 29 4 30 C5 27 7 26 10 27 C8 20 5 14 0 13 Z" android:fillColor="#1CFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M-2.5 29.5 L-3.5 35 M2.5 29.5 L3.5 35" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.1"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="114" android:translateY="48" android:rotation="35" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_7" android:pivotX="-6.108" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C7 4 10 12 6 18 C2 23 -5 21 -6 15 C-7 10 -1 8 3 12 C5 14 4 18 1 18" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.4"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="46" android:translateY="312" android:rotation="-25" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_6" android:pivotX="-6.108" android:pivotY="0" >
+  <group android:scaleX="0.95" android:scaleY="0.95" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C7 4 10 12 6 18 C2 23 -5 21 -6 15 C-7 10 -1 8 3 12 C5 14 4 18 1 18" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.4"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="48" android:translateY="566" android:rotation="14" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_8" android:pivotX="-6.108" android:pivotY="0" >
+  <group android:scaleX="0.85" android:scaleY="0.85" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C7 4 10 12 6 18 C2 23 -5 21 -6 15 C-7 10 -1 8 3 12 C5 14 4 18 1 18" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.4"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:name="vine_right_0" android:pivotX="183.941" android:pivotY="-0.344" >
+    <path android:pathData="M196 0 C240 18 288 44 324 96 C358 144 362 208 352 274 C342 340 366 404 354 472 C348 504 352 538 342 566" android:strokeColor="#ADFFFFFF" android:strokeWidth="2.3"/>
+    <path android:pathData="M258 18 C282 54 318 86 342 148 C360 194 356 252 372 312 C378 336 374 364 378 388" android:strokeColor="#8CFFFFFF" android:strokeWidth="1.35"/>
+    <path android:pathData="M306 76 C294 108 308 142 328 174" android:strokeColor="#73FFFFFF" android:strokeWidth="1.2"/>
+  <group android:translateX="224" android:translateY="14" android:rotation="-68" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_7" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.9" android:scaleY="0.9" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="258" android:translateY="34" android:rotation="-56" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_9" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="288" android:translateY="58" android:rotation="-44" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_8" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="1.08" android:scaleY="1.08" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="314" android:translateY="86" android:rotation="-28" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_10" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.95" android:scaleY="0.95" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="334" android:translateY="120" android:rotation="-12" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_9" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="1.12" android:scaleY="1.12" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="348" android:translateY="158" android:rotation="8" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_11" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.9" android:scaleY="0.9" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="356" android:translateY="198" android:rotation="-18" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_10" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="1.05" android:scaleY="1.05" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="352" android:translateY="242" android:rotation="18" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_12" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="346" android:translateY="288" android:rotation="-22" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_11" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.92" android:scaleY="0.92" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="356" android:translateY="338" android:rotation="14" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_13" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="1.04" android:scaleY="1.04" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="364" android:translateY="388" android:rotation="-16" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_12" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.88" android:scaleY="0.88" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="354" android:translateY="442" android:rotation="10" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_14" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.94" android:scaleY="0.94" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="350" android:translateY="502" android:rotation="-12" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_13" android:pivotX="-10.118" android:pivotY="-0.344" >
+  <group android:scaleX="0.82" android:scaleY="0.82" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" android:fillColor="#1FFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M0 2 L0 26" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" android:strokeColor="#A6FFFFFF" android:strokeWidth="0.9"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="326" android:translateY="106" android:rotation="-18" android:pivotX="0" android:pivotY="0" >
+  <group android:name="bell_anim_3" android:pivotX="-10" android:pivotY="0" >
+  <group android:scaleX="0.92" android:scaleY="0.92" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C1 5 0 9 0 13" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.35"/>
+    <path android:pathData="M0 13 C-5 14 -8 20 -10 27 C-7 26 -5 27 -4 30 C-1.5 29 1.5 29 4 30 C5 27 7 26 10 27 C8 20 5 14 0 13 Z" android:fillColor="#1CFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M-2.5 29.5 L-3.5 35 M2.5 29.5 L3.5 35" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.1"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="356" android:translateY="226" android:rotation="10" android:pivotX="0" android:pivotY="0" >
+  <group android:name="bell_anim_4" android:pivotX="-10" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C1 5 0 9 0 13" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.35"/>
+    <path android:pathData="M0 13 C-5 14 -8 20 -10 27 C-7 26 -5 27 -4 30 C-1.5 29 1.5 29 4 30 C5 27 7 26 10 27 C8 20 5 14 0 13 Z" android:fillColor="#1CFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M-2.5 29.5 L-3.5 35 M2.5 29.5 L3.5 35" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.1"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="356" android:translateY="368" android:rotation="-8" android:pivotX="0" android:pivotY="0" >
+  <group android:name="bell_anim_5" android:pivotX="-10" android:pivotY="0" >
+  <group android:scaleX="0.86" android:scaleY="0.86" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C1 5 0 9 0 13" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.35"/>
+    <path android:pathData="M0 13 C-5 14 -8 20 -10 27 C-7 26 -5 27 -4 30 C-1.5 29 1.5 29 4 30 C5 27 7 26 10 27 C8 20 5 14 0 13 Z" android:fillColor="#1CFFFFFF" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.5"/>
+    <path android:pathData="M-2.5 29.5 L-3.5 35 M2.5 29.5 L3.5 35" android:strokeColor="#ADFFFFFF" android:strokeWidth="1.1"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="276" android:translateY="48" android:rotation="-35" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_14" android:pivotX="-6.108" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C7 4 10 12 6 18 C2 23 -5 21 -6 15 C-7 10 -1 8 3 12 C5 14 4 18 1 18" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.4"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="344" android:translateY="312" android:rotation="25" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_a_15" android:pivotX="-6.108" android:pivotY="0" >
+  <group android:scaleX="0.95" android:scaleY="0.95" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C7 4 10 12 6 18 C2 23 -5 21 -6 15 C-7 10 -1 8 3 12 C5 14 4 18 1 18" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.4"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  <group android:translateX="342" android:translateY="566" android:rotation="-14" android:pivotX="0" android:pivotY="0" >
+  <group android:name="flutter_b_15" android:pivotX="-6.108" android:pivotY="0" >
+  <group android:scaleX="0.85" android:scaleY="0.85" android:pivotX="0" android:pivotY="0" >
+  <group android:pivotX="0" android:pivotY="0" >
+    <path android:pathData="M0 0 C7 4 10 12 6 18 C2 23 -5 21 -6 15 C-7 10 -1 8 3 12 C5 14 4 18 1 18" android:strokeColor="#D9FFFFFF" android:strokeWidth="1.4"/>
+  </group>
+  </group>
+  </group>
+  </group>
+  </group>
+  </group>
+</vector>

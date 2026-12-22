@@ -3,6 +3,8 @@ package io.github.PainterB33.trino.ui.listen
 import android.net.Uri
 import android.util.Log
 import io.github.PainterB33.trino.audio.FileAudioDecoder
+import io.github.PainterB33.trino.core.ConfirmDiscovery
+import io.github.PainterB33.trino.core.Discovery
 import io.github.PainterB33.trino.core.ListeningOrigin
 import io.github.PainterB33.trino.core.RecognitionResult
 import io.github.PainterB33.trino.inference.ListeningPipeline
@@ -22,8 +24,9 @@ import javax.inject.Singleton
 /**
  * Analyzes a user-picked audio file (RF-004): decodes it to 32 kHz
  * chunks and feeds them through the same [ListeningPipeline] used for
- * live listening, but with [ListeningOrigin.FILE] so results are
- * recorded as file analyses and never create album discoveries.
+ * live listening, but with [ListeningOrigin.FILE]. File windows can
+ * also produce a discovery, but only after the user confirms it —
+ * same rule as the microphone.
  *
  * The reported result is the strongest [RecognitionResult.Accepted]
  * across all analysis windows; when nothing was accepted, the last
@@ -35,6 +38,7 @@ class FileAnalysisController
     constructor(
         private val decoder: FileAudioDecoder,
         private val pipeline: ListeningPipeline,
+        private val discoveryConfirmer: ConfirmDiscovery,
     ) {
         enum class Phase { IDLE, ANALYZING, DONE, FAILED }
 
@@ -44,8 +48,14 @@ class FileAnalysisController
             val phase: Phase = Phase.IDLE,
             val failure: Failure? = null,
             val result: RecognitionResult? = null,
-            /** Inferences actually run (silent windows are excluded). */
-            val windowsAnalyzed: Int = 0,
+            /**
+             * New-species candidate for the reported result awaiting
+             * the user's confirm tap; the discovery is written only
+             * by [confirmPendingDiscovery].
+             */
+            val pendingDiscovery: Discovery? = null,
+            /** Persisted discovery being celebrated; non-null while the overlay plays. */
+            val celebration: Discovery? = null,
         )
 
         private val _ui = MutableStateFlow(UiState())
@@ -61,9 +71,9 @@ class FileAnalysisController
             job =
                 scope.launch {
                     val session = pipeline.newSession()
-                    var inferences = 0
                     var last: RecognitionResult? = null
                     var bestAccepted: Pair<Double, RecognitionResult>? = null
+                    val pendingBySpecies = mutableMapOf<String, Discovery>()
                     try {
                         decoder.decode(uri).collect { chunk ->
                             when (
@@ -78,8 +88,10 @@ class FileAnalysisController
                                 null -> Unit
                                 is ListeningPipeline.PipelineEvent.Silent -> Unit
                                 is ListeningPipeline.PipelineEvent.Inferred -> {
-                                    inferences++
                                     last = event.tick.result
+                                    event.tick.confirmation.pendingDiscovery?.let { pending ->
+                                        pendingBySpecies.putIfAbsent(pending.speciesCode, pending)
+                                    }
                                     val score = topProbability(event.tick.result)
                                     if (score != null &&
                                         (bestAccepted == null || score > bestAccepted!!.first)
@@ -89,11 +101,12 @@ class FileAnalysisController
                                 }
                             }
                         }
+                        val result = bestAccepted?.second ?: last
                         _ui.value =
                             UiState(
                                 phase = Phase.DONE,
-                                result = bestAccepted?.second ?: last,
-                                windowsAnalyzed = inferences,
+                                result = result,
+                                pendingDiscovery = pendingFor(result, pendingBySpecies),
                             )
                     } catch (e: CancellationException) {
                         throw e
@@ -118,6 +131,41 @@ class FileAnalysisController
         fun release() {
             reset()
             scope.cancel()
+        }
+
+        /**
+         * User confirmed the pending discovery: the row is written
+         * first (single atomic insert), then [UiState.celebration] is
+         * set so the UI can play the reveal — a force-close between
+         * the write and the animation loses nothing.
+         */
+        fun confirmPendingDiscovery() {
+            val pending = _ui.value.pendingDiscovery ?: return
+            scope.launch {
+                val stored = discoveryConfirmer.persistDiscovery(pending)
+                _ui.value =
+                    _ui.value.copy(
+                        pendingDiscovery = null,
+                        celebration = stored ?: _ui.value.celebration,
+                    )
+            }
+        }
+
+        /** User declined the pending discovery; the file analysis stays in history. */
+        fun dismissPendingDiscovery() {
+            _ui.value = _ui.value.copy(pendingDiscovery = null)
+        }
+
+        fun dismissCelebration() {
+            _ui.value = _ui.value.copy(celebration = null)
+        }
+
+        private fun pendingFor(
+            result: RecognitionResult?,
+            pendingBySpecies: Map<String, Discovery>,
+        ): Discovery? {
+            val speciesCode = (result as? RecognitionResult.Accepted)?.candidates?.firstOrNull()?.speciesCode
+            return speciesCode?.let { pendingBySpecies[it] }
         }
 
         private fun topProbability(result: RecognitionResult): Double? =

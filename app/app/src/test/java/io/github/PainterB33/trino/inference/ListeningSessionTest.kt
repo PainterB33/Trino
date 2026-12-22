@@ -65,6 +65,14 @@ class ListeningSessionTest {
             if (discovery != null) discoveries += discovery
         }
 
+        override suspend fun addDiscovery(discovery: Discovery): Boolean {
+            val exists =
+                discoveries.any { it.ownerId == discovery.ownerId && it.speciesCode == discovery.speciesCode }
+            if (exists) return false
+            discoveries += discovery
+            return true
+        }
+
         override suspend fun existsDiscovery(
             ownerId: String,
             speciesCode: String,
@@ -140,12 +148,23 @@ class ListeningSessionTest {
             // windowSamples=320 @32kHz -> 10 ms windows.
             assertEquals(10L, repository.listenings.first().durationMs)
 
-            // Only the first accepted window creates a discovery.
+            // Accepted windows produce pending discoveries that are only
+            // persisted when the user confirms them.
+            assertTrue(ticks[0].confirmation.pendingDiscovery != null)
+            assertTrue(ticks[1].confirmation.pendingDiscovery != null)
+            assertTrue(repository.discoveries.isEmpty())
+
+            val useCase = ConfirmDiscovery(repository, SystemClock())
+            val stored = useCase.persistDiscovery(ticks[0].confirmation.pendingDiscovery!!)
+            assertNotNull(stored)
             assertEquals(1, repository.discoveries.size)
             assertEquals("birdone", repository.discoveries.first().speciesCode)
-            assertTrue(ticks[0].confirmation.discovery != null)
-            assertTrue(ticks[1].confirmation.alreadyDiscovered)
-            assertNull(ticks[1].confirmation.discovery)
+
+            // A second pending for the same species can no longer confirm.
+            assertNull(
+                useCase.persistDiscovery(ticks[1].confirmation.pendingDiscovery!!),
+            )
+            assertEquals(1, repository.discoveries.size)
         }
 
     @Test

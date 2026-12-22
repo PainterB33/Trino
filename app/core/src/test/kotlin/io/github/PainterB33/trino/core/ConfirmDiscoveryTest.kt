@@ -38,61 +38,103 @@ class ConfirmDiscoveryTest {
     }
 
     @Test
-    fun micAcceptedCreatesDiscoveryAndListening() =
+    fun micAcceptedReturnsPendingDiscoveryWithoutPersistingIt() =
         runBlocking {
             val repository = FakeAlbumRepository()
             val confirmation = useCase(repository).confirm(request())
 
-            assertNotNull(confirmation.discovery)
-            assertEquals("aaa", confirmation.discovery!!.speciesCode)
-            assertEquals(fixedTime, confirmation.discovery!!.discoveredAt)
-            assertEquals(confirmation.listening.id, confirmation.discovery!!.listeningId)
+            assertNotNull(confirmation.pendingDiscovery)
+            assertEquals("aaa", confirmation.pendingDiscovery!!.speciesCode)
+            assertEquals(confirmation.listening.id, confirmation.pendingDiscovery!!.listeningId)
             assertEquals(1, repository.listenings.size)
-            assertEquals(1, repository.discoveries.size)
+            assertEquals(0, repository.discoveries.size)
             assertEquals(ListeningOutcome.ACCEPTED, repository.listenings[0].outcome)
             assertEquals("aaa", repository.listenings[0].speciesCode)
         }
 
     @Test
-    fun sameSpeciesIsNeverDiscoveredTwice() =
+    fun confirmingPendingDiscoveryPersistsItOnce() =
         runBlocking {
             val repository = FakeAlbumRepository()
             val useCase = useCase(repository)
 
-            useCase.confirm(request())
+            val first = useCase.confirm(request())
+            val stored = useCase.persistDiscovery(first.pendingDiscovery!!)
+
+            assertNotNull(stored)
+            assertEquals("aaa", stored!!.speciesCode)
+            assertEquals(fixedTime, stored.discoveredAt)
+            assertEquals(1, repository.discoveries.size)
+        }
+
+    @Test
+    fun confirmingTheSamePendingDiscoveryTwiceKeepsOneRow() =
+        runBlocking {
+            val repository = FakeAlbumRepository()
+            val useCase = useCase(repository)
+
+            val pending = useCase.confirm(request()).pendingDiscovery!!
+            assertNotNull(useCase.persistDiscovery(pending))
+            assertNull(useCase.persistDiscovery(pending))
+
+            assertEquals(1, repository.discoveries.size)
+        }
+
+    @Test
+    fun alreadyDiscoveredSpeciesOnlyAddsToHistory() =
+        runBlocking {
+            val repository = FakeAlbumRepository()
+            val useCase = useCase(repository)
+
+            val pending = useCase.confirm(request()).pendingDiscovery!!
+            useCase.persistDiscovery(pending)
             val second = useCase.confirm(request())
 
-            assertNull(second.discovery)
+            assertNull(second.pendingDiscovery)
             assertTrue(second.alreadyDiscovered)
             assertEquals(2, repository.listenings.size)
             assertEquals(1, repository.discoveries.size)
         }
 
     @Test
-    fun differentSpeciesCreatesItsOwnDiscovery() =
+    fun pendingDiscoveryFromTwoListeningsConfirmsOnlyOnce() =
         runBlocking {
             val repository = FakeAlbumRepository()
             val useCase = useCase(repository)
 
-            useCase.confirm(request())
+            val first = useCase.confirm(request()).pendingDiscovery!!
+            val second = useCase.confirm(request()).pendingDiscovery!!
+
+            assertNotNull(useCase.persistDiscovery(first))
+            assertNull(useCase.persistDiscovery(second))
+            assertEquals(1, repository.discoveries.size)
+        }
+
+    @Test
+    fun differentSpeciesCreatesItsOwnPendingDiscovery() =
+        runBlocking {
+            val repository = FakeAlbumRepository()
+            val useCase = useCase(repository)
+
+            useCase.confirm(request()).pendingDiscovery?.let { useCase.persistDiscovery(it) }
             val other =
                 RecognitionResult.Accepted(
                     listOf(SpeciesCandidate("bbb", 0.8), SpeciesCandidate("aaa", 0.1)),
                 )
             val second = useCase.confirm(request(result = other))
 
-            assertNotNull(second.discovery)
-            assertEquals("bbb", second.discovery!!.speciesCode)
-            assertEquals(2, repository.discoveries.size)
+            assertNotNull(second.pendingDiscovery)
+            assertEquals("bbb", second.pendingDiscovery!!.speciesCode)
         }
 
     @Test
-    fun fileOriginNeverCreatesDiscovery() =
+    fun fileOriginCreatesPendingDiscoveryLikeMic() =
         runBlocking {
             val repository = FakeAlbumRepository()
             val confirmation = useCase(repository).confirm(request(origin = ListeningOrigin.FILE))
 
-            assertNull(confirmation.discovery)
+            assertNotNull(confirmation.pendingDiscovery)
+            assertEquals("aaa", confirmation.pendingDiscovery!!.speciesCode)
             assertEquals(ListeningOrigin.FILE, confirmation.listening.origin)
             assertEquals(1, repository.listenings.size)
             assertEquals(0, repository.discoveries.size)
@@ -107,13 +149,13 @@ class ConfirmDiscoveryTest {
                     request(ownerId = "demo", origin = ListeningOrigin.DEMO),
                 )
 
-            assertNull(confirmation.discovery)
+            assertNull(confirmation.pendingDiscovery)
             assertEquals(ListeningOrigin.DEMO, confirmation.listening.origin)
             assertEquals(0, repository.discoveries.size)
         }
 
     @Test
-    fun uncertainAndNotBirdAreLoggedWithoutDiscovery() =
+    fun uncertainAndNotBirdAreLoggedWithoutPendingDiscovery() =
         runBlocking {
             val repository = FakeAlbumRepository()
             val useCase = useCase(repository)
@@ -134,10 +176,13 @@ class ConfirmDiscoveryTest {
             val repository = FakeAlbumRepository()
             val useCase = useCase(repository)
 
-            useCase.confirm(request(ownerId = "alice"))
+            useCase.confirm(request(ownerId = "alice")).pendingDiscovery?.let {
+                useCase.persistDiscovery(it)
+            }
             val other = useCase.confirm(request(ownerId = "bob"))
 
-            assertNotNull(other.discovery)
+            assertNotNull(other.pendingDiscovery)
+            other.pendingDiscovery?.let { useCase.persistDiscovery(it) }
             assertEquals(2, repository.discoveries.size)
         }
 }

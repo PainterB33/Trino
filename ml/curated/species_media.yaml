@@ -1,0 +1,382 @@
+# Species media credits.
+#
+# One entry per album species (keys are eBird codes). `build-species`
+# fails while any credit field is empty, so every species needs:
+#
+#   photos/<code>.webp   - photo shipped in the app (640 px wide, <=80 KB,
+#                          WebP; Wikimedia Commons CC BY/BY-SA/CC0 or
+#                          iNaturalist CC BY/CC0 only)
+#   file                 - path relative to app/app/src/main/assets/species/
+#                          (default: photos/<code>.webp)
+#   author, license, url - credit data shown on the species sheet
+#   title                - short caption/title of the photo
+#
+# Sample songs are credited separately in samples_credits.csv (generated
+# by `trino-ml data samples`); do not add them here.
+photos:
+  acowoo:
+    file: photos/acowoo.webp
+    author: Brooke J.
+    license: CC BY
+    url: https://www.inaturalist.org/observations/335766570
+    title: Acorn Woodpecker (Melanerpes formicivorus)
+  andsol1:
+    file: photos/andsol1.webp
+    author: Ben Costamagna
+    license: CC BY
+    url: https://www.inaturalist.org/observations/253999883
+    title: Andean Solitaire (Myadestes ralloides)
+  azaspi1:
+    file: photos/azaspi1.webp
+    author: Esteban Poveda
+    license: CC BY
+    url: https://www.inaturalist.org/observations/104973295
+    title: Azara's Spinetail (Synallaxis azarae)
+  banana:
+    file: photos/banana.webp
+    author: froggymum
+    license: CC BY
+    url: https://www.inaturalist.org/observations/268669758
+    title: Bananaquit (Coereba flaveola)
+  blhsal1:
+    file: photos/blhsal1.webp
+    author: Grete Pasch
+    license: CC BY
+    url: https://www.inaturalist.org/observations/336725128
+    title: Black-headed Saltator (Saltator atriceps)
+  bobfly1:
+    file: photos/bobfly1.webp
+    author: Ricard Busquets Reverte
+    license: CC BY
+    url: https://www.inaturalist.org/observations/200238046
+    title: Boat-billed Flycatcher (Megarynchus pitangua)
+  bugtan:
+    file: photos/bugtan.webp
+    author: Esteban Poveda
+    license: CC BY
+    url: https://www.inaturalist.org/observations/102306466
+    title: Blue-gray Tanager (Thraupis episcopus)
+  butsal1:
+    file: photos/butsal1.webp
+    author: Esteban Poveda
+    license: CC BY
+    url: https://www.inaturalist.org/observations/62881251
+    title: Buff-throated Saltator (Saltator maximus)
+  ccbfin:
+    file: photos/ccbfin.webp
+    author: Carlos Torrente
+    license: CC BY
+    url: http://colombia.inaturalist.org/observations/5243189
+    title: Chestnut-capped Brushfinch (Arremon brunneinucha)
+  clcrob:
+    file: photos/clcrob.webp
+    author: EDMILSON FERNANDO JARQUIN LOPEZ
+    license: CC BY
+    url: https://www.inaturalist.org/observations/258095121
+    title: Clay-colored Thrush (Turdus grayi)
+  colcha1:
+    file: photos/colcha1.webp
+    author: Ryan F. Mandelbaum
+    license: CC BY
+    url: https://www.inaturalist.org/observations/294500797
+    title: Colombian Chachalaca (Ortalis columbiana)
+  compau:
+    file: photos/compau.webp
+    author: Helio Lourencini
+    license: CC BY
+    url: https://www.inaturalist.org/observations/58280414
+    title: Common Pauraque (Nyctidromus albicollis)
+  compot1:
+    file: photos/compot1.webp
+    author: Bill Levine
+    license: CC BY
+    url: https://www.inaturalist.org/observations/202806344
+    title: Common Potoo (Nyctibius griseus)
+  cotfly1:
+    file: photos/cotfly1.webp
+    author: Adam Jackson
+    license: CC0
+    url: https://www.inaturalist.org/observations/238337807
+    title: Common Tody-Flycatcher (Todirostrum cinereum)
+  ducfly:
+    file: photos/ducfly.webp
+    author: avocat
+    license: CC BY
+    url: https://www.inaturalist.org/observations/266786684
+    title: Dusky-capped Flycatcher (Myiarchus tuberculifer)
+  goftyr1:
+    file: photos/goftyr1.webp
+    author: Luis G Restrepo
+    license: CC BY
+    url: https://www.inaturalist.org/observations/221576899
+    title: Golden-faced Tyrannulet (Zimmerius chrysops)
+  grekis:
+    file: photos/grekis.webp
+    author: Luis Mora
+    license: CC BY
+    url: https://www.inaturalist.org/observations/84098084
+    title: Great Kiskadee (Pitangus sulphuratus)
+  grnjay:
+    file: photos/grnjay.webp
+    author: Esteban Poveda
+    license: CC BY
+    url: https://www.inaturalist.org/observations/68568710
+    title: Green Jay (Cyanocorax yncas)
+  grtgra:
+    file: photos/grtgra.webp
+    author: Diego González Dopico
+    license: CC BY
+    url: https://www.inaturalist.org/observations/414039014
+    title: Great-tailed Grackle (Quiscalus mexicanus)
+  gryhaw2:
+    file: photos/gryhaw2.webp
+    author: Eduardo Chacón Madrigal
+    license: CC BY
+    url: https://www.inaturalist.org/observations/66680868
+    title: Gray Hawk (Buteo plagiatus)
+  gycwor1:
+    file: photos/gycwor1.webp
+    author: Christoph Moning
+    license: CC BY
+    url: https://www.inaturalist.org/observations/135252627
+    title: Gray-cowled Wood-Rail (Aramides cajaneus)
+  houwre:
+    file: photos/houwre.webp
+    author: Bill Keim
+    license: CC BY
+    url: https://www.inaturalist.org/observations/7357735
+    title: Northern House Wren (Troglodytes aedon)
+  laufal1:
+    file: photos/laufal1.webp
+    author: Dan Fitzgerald (Fitz)
+    license: CC0
+    url: https://www.inaturalist.org/observations/7199164
+    title: Laughing Falcon (Herpetotheres cachinnans)
+  linwoo1:
+    file: photos/linwoo1.webp
+    author: Juan Rey
+    license: CC BY
+    url: https://www.inaturalist.org/observations/39516471
+    title: Lineated Woodpecker (Dryocopus lineatus)
+  littin1:
+    file: photos/littin1.webp
+    author: lallen
+    license: CC0
+    url: https://www.inaturalist.org/observations/330125810
+    title: Little Tinamou (Crypturellus soui)
+  melbla1:
+    file: photos/melbla1.webp
+    author: Adam Jackson
+    license: CC0
+    url: https://www.inaturalist.org/observations/247374150
+    title: Melodious Blackbird (Dives dives)
+  melwar1:
+    file: photos/melwar1.webp
+    author: Donald Davesne
+    license: CC BY
+    url: https://www.inaturalist.org/observations/78287971
+    title: Melodious Warbler (Hippolais polyglotta)
+  obnthr1:
+    file: photos/obnthr1.webp
+    author: maureen_c-m
+    license: CC BY
+    url: https://www.inaturalist.org/observations/213870659
+    title: Orange-billed Nightingale-Thrush (Catharus aurantiirostris)
+  oliwoo1:
+    file: photos/oliwoo1.webp
+    author: Gaspar
+    license: CC BY
+    url: https://www.inaturalist.org/observations/285813177
+    title: Olivaceous Woodcreeper (Sittasomus griseicapillus)
+  orcpar:
+    file: photos/orcpar.webp
+    author: Anthony Batista
+    license: CC BY
+    url: https://www.inaturalist.org/observations/255339267
+    title: Orange-chinned Parakeet (Brotogeris jugularis)
+  plawre1:
+    file: photos/plawre1.webp
+    author: Joe crutwell
+    license: CC BY
+    url: https://www.inaturalist.org/observations/198454030
+    title: Cabanis's Wren (Cantorchilus modestus)
+  rawwre1:
+    file: photos/rawwre1.webp
+    author: Karen (with occasional help from Mike)
+    license: CC BY
+    url: https://www.inaturalist.org/observations/20868137
+    title: Rufous-and-white Wren (Thryophilus rufalbus)
+  rcatan1:
+    file: photos/rcatan1.webp
+    author: Arabella Willing
+    license: CC BY
+    url: https://www.inaturalist.org/observations/365207360
+    title: Red-crowned Ant-Tanager (Habia rubica)
+  rinkin1:
+    file: photos/rinkin1.webp
+    author: Katherin Solis-Lufí
+    license: CC BY
+    url: https://www.inaturalist.org/observations/147390937
+    title: Ringed Kingfisher (Megaceryle torquata)
+  roahaw:
+    file: photos/roahaw.webp
+    author: Fernando Pérez Peralta
+    license: CC0
+    url: https://www.inaturalist.org/observations/44208556
+    title: Roadside Hawk (Rupornis magnirostris)
+  rotbec:
+    file: photos/rotbec.webp
+    author: William Harmon
+    license: CC BY
+    url: https://www.inaturalist.org/observations/173558675
+    title: Rose-throated Becard (Pachyramphus aglaiae)
+  rtlhum:
+    file: photos/rtlhum.webp
+    author: Anthony Batista
+    license: CC BY
+    url: https://www.inaturalist.org/observations/393567100
+    title: Rufous-tailed Hummingbird (Amazilia tzacatl)
+  ruboro1:
+    file: photos/ruboro1.webp
+    author: Esteban Poveda
+    license: CC BY
+    url: https://www.inaturalist.org/observations/70352991
+    title: Russet-backed Oropendola (Psarocolius angustifrons)
+  rubwre1:
+    file: photos/rubwre1.webp
+    author: Jay Pruett
+    license: CC BY
+    url: https://www.inaturalist.org/observations/174370219
+    title: Rufous-breasted Wren (Pheugopedius rutilus)
+  rucspa1:
+    file: photos/rucspa1.webp
+    author: Rajan Rao
+    license: CC BY
+    url: https://www.inaturalist.org/observations/195851915
+    title: Rufous-collared Sparrow (Zonotrichia capensis)
+  rucwar:
+    file: photos/rucwar.webp
+    author: Dan Vickers
+    license: CC BY
+    url: https://www.inaturalist.org/observations/257991421
+    title: Rufous-capped Warbler (Basileuterus rufifrons)
+  rucwar1:
+    file: photos/rucwar1.webp
+    author: Hugo Bernal Hernández
+    license: CC BY
+    url: https://www.inaturalist.org/observations/199698309
+    title: Russet-crowned Warbler (Myiothlypis coronata)
+  rumfly1:
+    file: photos/rumfly1.webp
+    author: Darren Obbard
+    license: CC BY
+    url: https://www.inaturalist.org/observations/240348624
+    title: Rusty-margined Flycatcher (Myiozetetes cayanensis)
+  sibtan2:
+    file: photos/sibtan2.webp
+    author: Jean-Paul Boerekamps
+    license: CC0
+    url: https://www.inaturalist.org/observations/74347152
+    title: Silver-beaked Tanager (Ramphocelus carbo)
+  sltred:
+    file: photos/sltred.webp
+    author: Dario Taraborelli
+    license: CC0
+    url: https://www.inaturalist.org/observations/235237582
+    title: Slate-throated Whitestart (Myioborus miniatus)
+  socfly1:
+    file: photos/socfly1.webp
+    author: Ricard Busquets Reverte
+    license: CC BY
+    url: https://www.inaturalist.org/observations/124556083
+    title: Social Flycatcher (Myiozetetes similis)
+  squcuc1:
+    file: photos/squcuc1.webp
+    author: er-birds
+    license: CC BY
+    url: https://www.inaturalist.org/observations/348058702
+    title: Common Squirrel-Cuckoo (Piaya cayana)
+  sthwoo1:
+    file: photos/sthwoo1.webp
+    author: melianie_max_and_asker
+    license: CC BY
+    url: https://www.inaturalist.org/observations/8376465
+    title: Streak-headed Woodcreeper (Lepidocolaptes souleyetii)
+  strsal1:
+    file: photos/strsal1.webp
+    author: Anthony Batista
+    license: CC BY
+    url: https://www.inaturalist.org/observations/332614081
+    title: Streaked Saltator (Saltator striatipectus)
+  tenwar:
+    file: photos/tenwar.webp
+    author: froggymum
+    license: CC BY
+    url: https://www.inaturalist.org/observations/411867291
+    title: Tennessee Warbler (Leiothlypis peregrina)
+  trokin:
+    file: photos/trokin.webp
+    author: Gonzalo Romero
+    license: CC BY
+    url: https://www.inaturalist.org/observations/344318194
+    title: Tropical Kingbird (Tyrannus melancholicus)
+  trsowl:
+    file: photos/trsowl.webp
+    author: Valentín Alfano
+    license: CC BY
+    url: https://www.inaturalist.org/observations/380511738
+    title: Tropical Screech-Owl (Megascops choliba)
+  wewpew:
+    file: photos/wewpew.webp
+    author: Jason Alexander
+    license: CC BY
+    url: https://www.inaturalist.org/observations/253603323
+    title: Western Wood-Pewee (Contopus sordidulus)
+  whfpar1:
+    file: photos/whfpar1.webp
+    author: Daniel Pineda Vera
+    license: CC BY
+    url: https://www.inaturalist.org/observations/196731628
+    title: White-fronted Amazon (Amazona albifrons)
+  whiwre1:
+    file: photos/whiwre1.webp
+    author: Álvaro Rivas Godin
+    license: CC BY
+    url: https://www.inaturalist.org/observations/63602451
+    title: Whiskered Wren (Pheugopedius mystacalis)
+  whtdov:
+    file: photos/whtdov.webp
+    author: Francis Pérez
+    license: CC BY
+    url: https://www.inaturalist.org/observations/175985344
+    title: White-tipped Dove (Leptotila verreauxi)
+  yebori1:
+    file: photos/yebori1.webp
+    author: Sebastián de Jesús Herrera Buenfil
+    license: CC BY
+    url: https://www.inaturalist.org/observations/112735921
+    title: Yellow-backed Oriole (Icterus chrysater)
+  yefgra1:
+    file: photos/yefgra1.webp
+    author: rainerburkard
+    license: CC BY
+    url: https://www.inaturalist.org/observations/316291744
+    title: Yellow-faced Grassquit (Tiaris olivaceus)
+  yehcar1:
+    file: photos/yehcar1.webp
+    author: Matt Felperin
+    license: CC BY
+    url: https://www.inaturalist.org/observations/327462577
+    title: Yellow-headed Caracara (Daptrius chimachima)
+  yelwar:
+    file: photos/yelwar.webp
+    author: Mirko Schoenitz
+    license: CC0
+    url: https://www.inaturalist.org/observations/13202356
+    title: Northern/Mangrove Yellow Warbler (Setophaga aestiva/petechia)
+  yetvir:
+    file: photos/yetvir.webp
+    author: Chrissy McClarren and Andy Reago
+    license: CC0
+    url: https://www.inaturalist.org/observations/115743471
+    title: Yellow-throated Vireo (Vireo flavifrons)

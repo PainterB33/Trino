@@ -30,6 +30,7 @@ import io.github.PainterB33.trino.ui.permission.rememberMicPermissionFlow
 import io.github.PainterB33.trino.ui.permission.rememberMicPermissionRequester
 import io.github.PainterB33.trino.ui.spectrogram.SpectrogramController
 import io.github.PainterB33.trino.ui.spectrogram.SpectrogramView
+import io.github.PainterB33.trino.ui.theme.TrinoTheme
 
 /**
  * Debug-only screen to eyeball the live spectrogram: start/stop button,
@@ -39,7 +40,7 @@ class SpectrogramActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            TrinoTheme {
                 SpectrogramDebugScreen()
             }
         }

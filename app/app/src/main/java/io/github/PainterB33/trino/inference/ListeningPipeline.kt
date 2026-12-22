@@ -138,9 +138,12 @@ class ListeningPipeline
 
             /**
              * Window RMS below which the audio counts as silence: the
-             * model is never invoked. ~-48 dBFS — room noise on device
-             * measured ~0.001, speech/birdsong sits well above.
+             * model is never invoked. ~-56 dBFS — room noise on device
+             * measured ~0.001, so quiet far-field birdsong (distant
+             * speaker, low playback volume) still reaches the model.
+             * The frontend's per-window log-mel normalization makes the
+             * classifier amplitude-invariant, so no gain stage is needed.
              */
-            const val MIN_WINDOW_RMS = 0.004
+            const val MIN_WINDOW_RMS = 0.0015
         }
     }

@@ -52,3 +52,25 @@ recover authors via the xeno-canto API. `yebela1` is listed in
 - Discarded for missing author: 185
 - Kept recordings: 15,931
 - Species with data after filters: 89 (including out-of-album and expansion)
+
+## Known limitations
+
+- **Training-window noise (minor, partially audited):** the 5 s windows
+  were built on every detected event in the source metadata, including
+  events whose `event_cluster` is `-1` — rejected/other sounds such as
+  low-frequency rumble, speech or noise, not necessarily the target
+  species. A targeted audit of the shipped sample songs found a small
+  number of affected windows and those were replaced; the same
+  construction rule was used for the training windows in
+  `windows.parquet`, so a similar low-rate contamination is plausible
+  there but has not been quantified.
+- **No retrain was needed for this model:** the downstream metrics
+  (focal F1, field soundscape top-3, calibrated rejection) were
+  measured on the trained model and meet the project's targets, so the
+  noise was judged immaterial at this scale and for this use case.
+- **Warning for future use:** this dataset should not be treated as
+  fully clean. Before reusing it to train another model, for a more
+  demanding task, or for any scientific purpose, each candidate
+  window/recording should first be audited (e.g. bird-band energy,
+  cluster-overlap scoring) to confirm the target species is actually
+  present. See `docs/MODEL_CARD.md` for the model-side summary.

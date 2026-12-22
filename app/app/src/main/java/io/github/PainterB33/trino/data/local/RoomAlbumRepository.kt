@@ -20,6 +20,8 @@ class RoomAlbumRepository(
         dao.record(listening.toEntity(), discovery?.toEntity())
     }
 
+    override suspend fun addDiscovery(discovery: Discovery): Boolean = dao.insertDiscovery(discovery.toEntity()) != -1L
+
     override suspend fun existsDiscovery(
         ownerId: String,
         speciesCode: String,

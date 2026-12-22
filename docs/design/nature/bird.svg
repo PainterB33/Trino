@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor">
+  <style>
+    svg {
+      color: #DFE9FF;
+    }
+
+    .bird-bob {
+      transform-box: fill-box;
+      transform-origin: 50% 80%;
+      animation: birdBob 3.8s ease-in-out infinite;
+    }
+
+    .wing-flutter {
+      transform-box: fill-box;
+      transform-origin: 18% 28%;
+      animation: wingFlutter 4.4s ease-in-out infinite;
+    }
+
+    .tail-wag {
+      transform-box: fill-box;
+      transform-origin: 100% 0%;
+      animation: tailWag 3.2s ease-in-out infinite -0.9s;
+    }
+
+    @keyframes birdBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-1.5px) rotate(-1.5deg); }
+    }
+
+    @keyframes wingFlutter {
+      0%, 100% { transform: rotate(0deg); }
+      45% { transform: rotate(-6deg); }
+      55% { transform: rotate(-2deg); }
+      65% { transform: rotate(-7deg); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(5deg); }
+    }
+  </style>
+
+  <g opacity="0.82">
+
+    <path stroke="currentColor" stroke-width="1.8" opacity="0.55" d="M12 52 C24 49 38 49 52 51" />
+    <path stroke="currentColor" stroke-width="1.4" opacity="0.45" d="M44 50 C47 46 50 45 53 45" />
+    <path fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.2" opacity="0.6" d="M52 45 C54 42 57 42 58 44 C56 46 54 46 52 45 Z" />
+
+
+    <g stroke="currentColor" stroke-width="1.6" opacity="0.75">
+      <path d="M29 44 L28 50 M26 50 L30 50" />
+      <path d="M35 44 L36 50 M34 50 L38 50" />
+    </g>
+
+
+    <g class="bird-bob">
+
+      <g class="tail-wag">
+        <path fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.7" d="M20 35 L9 41 C8 42 8.5 43.5 10 43.5 L21 40" />
+      </g>
+
+
+      <path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.9" d="M20 36
+               C19 28 24 21 31 19
+               C33 14 38 12 43 14
+               C47 15.5 49 19 48.5 23
+               C51 23.5 53 24.5 54 25.5
+               C52.5 26.8 50.5 27.5 48 27.5
+               C47.5 36 41 44 31 44.5
+               C25 44.8 20.5 41 20 36 Z" />
+
+
+      <path stroke="currentColor" stroke-width="1.2" opacity="0.45" d="M36 41.5 C40 39 43.5 34.5 44.5 29" />
+
+
+      <circle cx="42.5" cy="20" r="1.5" fill="currentColor" stroke="none" />
+
+
+      <g class="wing-flutter">
+        <path fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.65" d="M25 29
+                 C29 26 35 26.5 38 30
+                 C36 34.5 30 37 23.5 36
+                 C22.5 33.5 23.2 30.8 25 29 Z" />
+        <path stroke="currentColor" stroke-width="1.15" opacity="0.65" d="M27.5 31 C30.5 31.5 33 32 35 31.5" />
+        <path stroke="currentColor" stroke-width="1.15" opacity="0.55" d="M26 33.5 C28.5 34 31 34 33 33.2" />
+      </g>
+    </g>
+  </g>
+</svg>
