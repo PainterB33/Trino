@@ -33,6 +33,21 @@
     <string name="perm_open_settings">Open settings</string>
     <string name="perm_close">Close</string>
 
+    <!-- Bottom navigation -->
+    <string name="nav_listen">Listen</string>
+    <string name="nav_album">Album</string>
+
+    <!-- Album screen -->
+    <string name="album_title">Album</string>
+    <string name="album_progress">%1$d of %2$d discovered</string>
+    <string name="album_search_hint">Search species</string>
+    <string name="album_filter_all">All</string>
+    <string name="album_filter_discovered">Discovered</string>
+    <string name="album_filter_pending">Pending</string>
+    <string name="album_pending">Undiscovered</string>
+    <string name="album_empty_search">No species match your search</string>
+    <string name="album_specimen_number">Nº %1$d</string>
+
     <!-- Design catalog (debug) -->
     <string name="catalog_title">Design catalog</string>
     <string name="catalog_subtitle">Field notebook at night — tokens and components</string>

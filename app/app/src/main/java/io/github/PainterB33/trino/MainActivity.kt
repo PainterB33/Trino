@@ -4,13 +4,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
-import androidx.compose.ui.Modifier
 import dagger.hilt.android.AndroidEntryPoint
+import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.listen.FileAnalysisController
 import io.github.PainterB33.trino.ui.listen.ListenController
-import io.github.PainterB33.trino.ui.listen.ListenScreen
+import io.github.PainterB33.trino.ui.navigation.TrinoApp
 import io.github.PainterB33.trino.ui.theme.TrinoTheme
 import javax.inject.Inject
 
@@ -22,17 +20,19 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var fileAnalysisController: FileAnalysisController
 
+    @Inject
+    lateinit var albumController: AlbumController
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             TrinoTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    ListenScreen(
-                        controller = listenController,
-                        fileController = fileAnalysisController,
-                    )
-                }
+                TrinoApp(
+                    listenController = listenController,
+                    fileAnalysisController = fileAnalysisController,
+                    albumController = albumController,
+                )
             }
         }
     }

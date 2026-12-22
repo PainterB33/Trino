@@ -33,6 +33,21 @@
     <string name="perm_open_settings">Abrir ajustes</string>
     <string name="perm_close">Cerrar</string>
 
+    <!-- Navegación inferior -->
+    <string name="nav_listen">Escuchar</string>
+    <string name="nav_album">Álbum</string>
+
+    <!-- Pantalla de álbum -->
+    <string name="album_title">Álbum</string>
+    <string name="album_progress">%1$d de %2$d descubiertas</string>
+    <string name="album_search_hint">Buscar especie</string>
+    <string name="album_filter_all">Todas</string>
+    <string name="album_filter_discovered">Descubiertas</string>
+    <string name="album_filter_pending">Pendientes</string>
+    <string name="album_pending">Sin descubrir</string>
+    <string name="album_empty_search">Ninguna especie coincide con la búsqueda</string>
+    <string name="album_specimen_number">Nº %1$d</string>
+
     <!-- Catálogo de diseño (debug) -->
     <string name="catalog_title">Catálogo de diseño</string>
     <string name="catalog_subtitle">Cuaderno de campo nocturno — tokens y componentes</string>

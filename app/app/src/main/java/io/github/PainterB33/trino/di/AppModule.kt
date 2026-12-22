@@ -13,6 +13,7 @@ import io.github.PainterB33.trino.data.local.DemoSeedCallback
 import io.github.PainterB33.trino.data.local.RoomAlbumRepository
 import io.github.PainterB33.trino.data.local.TrinoDatabase
 import io.github.PainterB33.trino.data.preferences.SettingsStore
+import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import javax.inject.Qualifier
 import javax.inject.Singleton
 
@@ -76,6 +77,12 @@ object AppModule {
         @DemoRepository demo: AlbumRepository,
         settings: SettingsStore,
     ): AlbumRepository = RoutedAlbumRepository(real, demo, settings)
+
+    @Provides
+    @Singleton
+    fun provideSpeciesCatalog(
+        @ApplicationContext context: Context,
+    ): SpeciesCatalog = SpeciesCatalog.load(context)
 
     private const val REAL_DB_NAME = "trino.db"
     private const val DEMO_DB_NAME = "trino_demo.db"
