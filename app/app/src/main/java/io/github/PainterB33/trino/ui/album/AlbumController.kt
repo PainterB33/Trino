@@ -2,6 +2,7 @@ package io.github.PainterB33.trino.ui.album
 
 import io.github.PainterB33.trino.core.AlbumRepository
 import io.github.PainterB33.trino.core.AlbumSpec
+import io.github.PainterB33.trino.data.preferences.SettingsStore
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.data.species.SpeciesInfo
 import io.github.PainterB33.trino.inference.ModelMeta
@@ -9,8 +10,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Instant
 import javax.inject.Inject
@@ -28,6 +31,7 @@ class AlbumController
         private val repository: AlbumRepository,
         modelMeta: ModelMeta,
         private val catalog: SpeciesCatalog,
+        private val settings: SettingsStore,
     ) {
         /** One grid cell: catalog position + discovery state. */
         data class AlbumEntry(
@@ -54,6 +58,10 @@ class AlbumController
         val ui: StateFlow<UiState> = _ui.asStateFlow()
 
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+        /** True while the demo database is routed in — the UI must say so. */
+        val demoMode: StateFlow<Boolean> =
+            settings.demoMode.stateIn(scope, SharingStarted.Eagerly, false)
 
         init {
             scope.launch {

@@ -15,7 +15,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -23,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.ui.album.AlbumController
@@ -146,9 +146,10 @@ private fun PendingDiscoveryCard(
 private fun UploadHeader() {
     val colors = trinoColors
     Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = TrinoSpacing.sm),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(top = TrinoSpacing.sm),
         shape = MaterialTheme.shapes.medium,
         color = colors.nightRaised,
         border = BorderStroke(1.dp, colors.nightLine),

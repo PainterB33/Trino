@@ -22,7 +22,7 @@
     <!-- File analysis (RF-004) -->
     <string name="analyze_file">Analyze audio file</string>
     <string name="analyzing_file">Analyzing file…</string>
-    <string name="file_analysis_header">File analysis (does not change your album)</string>
+    <string name="file_analysis_header">Pick an audio file to analyze</string>
     <string name="file_no_sound">No bird sound detected in the file</string>
     <string name="file_error">Could not read that audio file</string>
     <string name="file_too_long">File is too long to analyze (max ~10 min)</string>
@@ -87,4 +87,28 @@
     <string name="catalog_ficha">Ficha (specimen card)</string>
     <string name="catalog_eyebrow">Field notes</string>
     <string name="catalog_ficha_body">A warm paper card with subtle grain — the signature surface for album entries and species details.</string>
+
+    <!-- Settings screen -->
+    <string name="nav_settings">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_system">System default</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="settings_demo_mode">Demo mode</string>
+    <string name="demo_mode_body">Explore the app with example data. Your real album is never touched.</string>
+    <string name="demo_banner">Demo mode — example data</string>
+    <string name="settings_credits">Credits &amp; licenses</string>
+
+    <!-- Credits screen -->
+    <string name="credits_title">Credits &amp; licenses</string>
+    <string name="credits_datasets_title">Datasets</string>
+    <string name="credits_datasets_body">Bird vocalizations: BirdSet, NES configuration (Hugging Face, DBD-research-group/BirdSet) — CC-BY-NC-4.0. Every recording keeps its own author and license, and Trino only uses recordings whose license allows redistribution.</string>
+    <string name="credits_media_title">Photos &amp; songs</string>
+    <string name="credits_media_body">Species photos come from iNaturalist and sample songs from xeno-canto, each under its own Creative Commons license. The author and license of every photo and song are credited on its species page.</string>
+    <string name="credits_fonts_title">Fonts</string>
+    <string name="credits_fonts_body">Lato and Marcellus typefaces — SIL Open Font License 1.1.</string>
+    <string name="credits_libraries_title">Libraries</string>
+    <string name="credits_libraries_body">Kotlin, Jetpack Compose and Material 3, AndroidX (Room, Navigation, DataStore, Lifecycle), Dagger Hilt, ONNX Runtime and Kotlin Coroutines — Apache-2.0 or MIT licenses.</string>
+    <string name="credits_license_title">License</string>
+    <string name="credits_license_body">Trino is free for noncommercial use under the PolyForm Noncommercial License 1.0.0. Species photos and songs keep their own licenses; see each species page for details.</string>
 </resources>

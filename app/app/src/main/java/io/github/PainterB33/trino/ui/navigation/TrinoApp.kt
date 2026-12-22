@@ -24,6 +24,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import io.github.PainterB33.trino.R
+import io.github.PainterB33.trino.data.preferences.SettingsStore
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.album.AlbumScreen
@@ -32,6 +33,8 @@ import io.github.PainterB33.trino.ui.listen.FileAnalysisController
 import io.github.PainterB33.trino.ui.listen.ListenController
 import io.github.PainterB33.trino.ui.listen.ListenScreen
 import io.github.PainterB33.trino.ui.listen.UploadScreen
+import io.github.PainterB33.trino.ui.settings.CreditsScreen
+import io.github.PainterB33.trino.ui.settings.SettingsScreen
 import io.github.PainterB33.trino.ui.theme.TrinoColors
 import io.github.PainterB33.trino.ui.theme.trinoColors
 
@@ -65,6 +68,12 @@ private fun topLevelDestinations(colors: TrinoColors): List<TopLevelDestination>
             labelRes = R.string.nav_album,
             accent = colors.aqua,
         ),
+        TopLevelDestination(
+            route = TrinoDestinations.SETTINGS,
+            iconRes = R.drawable.ic_nav_settings,
+            labelRes = R.string.nav_settings,
+            accent = colors.clay,
+        ),
     )
 
 /** Screen-level dependencies shared by the top-level destinations. */
@@ -73,6 +82,7 @@ class TrinoScreens(
     val fileAnalysisController: FileAnalysisController,
     val albumController: AlbumController,
     val speciesCatalog: SpeciesCatalog,
+    val settingsStore: SettingsStore,
 )
 
 /**
@@ -178,6 +188,15 @@ private fun TrinoNavHost(
                 },
             )
         }
+        composable(TrinoDestinations.SETTINGS) {
+            SettingsScreen(
+                settingsStore = screens.settingsStore,
+                onCreditsClick = { navController.navigate(TrinoDestinations.CREDITS) },
+            )
+        }
+        composable(TrinoDestinations.CREDITS) {
+            CreditsScreen(onBack = { navController.popBackStack() })
+        }
         composable(
             route = TrinoDestinations.SPECIES,
             arguments =
@@ -206,4 +225,8 @@ private fun isDestinationSelected(
         (
             destinationRoute == TrinoDestinations.ALBUM &&
                 currentRoute == TrinoDestinations.SPECIES
+        ) ||
+        (
+            destinationRoute == TrinoDestinations.SETTINGS &&
+                currentRoute == TrinoDestinations.CREDITS
         )

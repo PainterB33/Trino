@@ -31,6 +31,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    lint {
+        error += "MissingTranslation"
+    }
+
     buildTypes {
         release {
             optimization {

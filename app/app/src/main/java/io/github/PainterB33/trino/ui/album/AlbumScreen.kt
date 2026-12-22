@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.ui.album.AlbumController.AlbumEntry
 import io.github.PainterB33.trino.ui.components.ChipAccent
+import io.github.PainterB33.trino.ui.components.DemoBanner
 import io.github.PainterB33.trino.ui.components.TrinoChip
 import io.github.PainterB33.trino.ui.theme.TrinoColors
 import io.github.PainterB33.trino.ui.theme.TrinoSpacing
@@ -55,6 +56,7 @@ fun AlbumScreen(
     onSpeciesClick: (String) -> Unit = {},
 ) {
     val ui by controller.ui.collectAsState()
+    val demoMode by controller.demoMode.collectAsState()
     val locale = LocalConfiguration.current.locales[0]
     var query by rememberSaveable { mutableStateOf("") }
     var filter by rememberSaveable { mutableStateOf(AlbumFilter.ALL) }
@@ -71,6 +73,9 @@ fun AlbumScreen(
                 .padding(horizontal = TrinoSpacing.md),
         verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
     ) {
+        if (demoMode) {
+            DemoBanner()
+        }
         AlbumHeader(discovered = ui.discoveredCount, total = ui.totalCount)
         AlbumControls(
             query = query,

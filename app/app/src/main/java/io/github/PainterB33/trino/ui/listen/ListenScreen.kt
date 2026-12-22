@@ -41,6 +41,7 @@ import io.github.PainterB33.trino.ui.permission.rememberMicPermissionRequester
 import io.github.PainterB33.trino.ui.spectrogram.SpectrogramView
 import io.github.PainterB33.trino.ui.theme.TrinoSpacing
 import io.github.PainterB33.trino.ui.theme.trinoColors
+import java.util.Locale
 
 /**
  * Listen tab: microphone capture only — start/stop button, live
@@ -68,9 +69,10 @@ fun ListenScreen(
             verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
         ) {
             Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = TrinoSpacing.sm),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(top = TrinoSpacing.sm),
                 shape = MaterialTheme.shapes.medium,
                 color = trinoColors.nightRaised,
                 border = BorderStroke(1.dp, trinoColors.nightLine),
@@ -89,18 +91,7 @@ fun ListenScreen(
 
             // The confirm card must stay near the top: below the
             // spectrogram + result cards it was clipped off-screen.
-            ui.pendingDiscovery?.let { pending ->
-                albumUi.entries
-                    .firstOrNull { it.code == pending.speciesCode }
-                    ?.let { entry ->
-                        DiscoveryConfirmCard(
-                            entry = entry,
-                            locale = locale,
-                            onConfirm = controller::confirmPendingDiscovery,
-                            onDismiss = controller::dismissPendingDiscovery,
-                        )
-                    }
-            }
+            PendingDiscoveryCard(ui, albumUi, locale, controller)
 
             Text(
                 text = stringResource(R.string.spectrogram_title),
@@ -123,6 +114,27 @@ fun ListenScreen(
                 onDismiss = controller::dismissCelebration,
             )
         }
+    }
+}
+
+@Composable
+private fun PendingDiscoveryCard(
+    ui: ListenController.UiState,
+    albumUi: AlbumController.UiState,
+    locale: Locale,
+    controller: ListenController,
+) {
+    ui.pendingDiscovery?.let { pending ->
+        albumUi.entries
+            .firstOrNull { it.code == pending.speciesCode }
+            ?.let { entry ->
+                DiscoveryConfirmCard(
+                    entry = entry,
+                    locale = locale,
+                    onConfirm = controller::confirmPendingDiscovery,
+                    onDismiss = controller::dismissPendingDiscovery,
+                )
+            }
     }
 }
 

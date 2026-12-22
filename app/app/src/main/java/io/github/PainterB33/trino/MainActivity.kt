@@ -1,10 +1,14 @@
 package io.github.PainterB33.trino
 
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import dagger.hilt.android.AndroidEntryPoint
+import io.github.PainterB33.trino.data.preferences.AppLocaleStore
+import io.github.PainterB33.trino.data.preferences.SettingsStore
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.listen.FileAnalysisController
@@ -28,6 +32,25 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var speciesCatalog: SpeciesCatalog
 
+    @Inject
+    lateinit var settingsStore: SettingsStore
+
+    /**
+     * Applies the in-app language override on API < 33 (on 33+ the
+     * framework LocaleManager already applied it before this runs).
+     * Runs before Hilt injection, so it reads the store directly.
+     */
+    override fun attachBaseContext(newBase: Context) {
+        val tag = AppLocaleStore.get(newBase)
+        if (tag == null) {
+            super.attachBaseContext(newBase)
+        } else {
+            val config = Configuration(newBase.resources.configuration)
+            config.setLocale(java.util.Locale.forLanguageTag(tag))
+            super.attachBaseContext(newBase.createConfigurationContext(config))
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -40,6 +63,7 @@ class MainActivity : ComponentActivity() {
                             fileAnalysisController = fileAnalysisController,
                             albumController = albumController,
                             speciesCatalog = speciesCatalog,
+                            settingsStore = settingsStore,
                         ),
                 )
             }
