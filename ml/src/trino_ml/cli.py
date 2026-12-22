@@ -7,7 +7,7 @@ from trino_ml import doctor as doctor_mod
 from trino_ml import paths
 from trino_ml.config import CONFIG_DIR, build_labels, load_configs, load_train_config
 from trino_ml.data import audit as audit_mod
-from trino_ml.data import birdset, field, lock, manifest, negatives, splits, windows
+from trino_ml.data import birdset, field, lock, manifest, negatives, samples, splits, windows
 from trino_ml.settings import Settings
 
 app = typer.Typer(help="Trino ML pipeline: data, training and export commands.")
@@ -137,6 +137,19 @@ def field_cmd(
         smoke=smoke,
         force=force,
     )
+
+
+@data_app.command("samples")
+def samples_cmd(
+    smoke: bool = False,
+    force: bool = False,
+) -> None:
+    """Pick one train-split window per album species, encode it as Ogg
+    (~64 kbps) and upload samples.zip + samples_credits.csv to
+    trino-data/samples/."""
+    settings = Settings()
+    species = load_configs().species
+    samples.run_samples(settings, species, smoke=smoke, force=force)
 
 
 @data_app.command("lock")
@@ -478,6 +491,22 @@ def import_run_cmd(
         )
         for rel in summary["needs_git_add_f"]:
             typer.echo(f"  git add -f {rel}", err=True)
+
+
+@app.command("build-species")
+def build_species_cmd(
+    repo_root: str | None = typer.Option(
+        None, "--repo-root", help="Repo root (default: this checkout)."
+    ),
+) -> None:
+    """Generate app/app/src/main/assets/species/species.json from the
+    curated names, photo credits and sample-song credits. Fails while any
+    album species is missing a credit field."""
+    from trino_ml import species as species_mod
+
+    root = Path(repo_root) if repo_root else None
+    summary = species_mod.run_build_species(root)
+    typer.echo(f"build-species done: {summary['species']} species -> {summary['out']}")
 
 
 @app.command("audit-splits")
