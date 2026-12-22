@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.ui.KeepScreenOn
+import io.github.PainterB33.trino.ui.components.NatureFrame
 import io.github.PainterB33.trino.ui.components.TrinoButton
 import io.github.PainterB33.trino.ui.permission.MicPermissionDeniedDialog
 import io.github.PainterB33.trino.ui.permission.MicPermissionFlow
@@ -51,32 +52,34 @@ fun ListenScreen(
     val locale = LocalConfiguration.current.locales[0]
     KeepScreenOnWhileListening(ui.phase)
 
-    Column(
-        modifier
-            .fillMaxSize()
-            .padding(horizontal = TrinoSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
-    ) {
-        Text(
-            text = stringResource(R.string.app_name),
-            style = MaterialTheme.typography.headlineMedium,
-            color = trinoColors.mist,
-            modifier = Modifier.padding(top = TrinoSpacing.sm),
-        )
+    NatureFrame(modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = TrinoSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
+        ) {
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.headlineMedium,
+                color = trinoColors.mist,
+                modifier = Modifier.padding(top = TrinoSpacing.sm),
+            )
 
-        ListenControls(ui, controller)
+            ListenControls(ui, controller)
 
-        StatusText(ui, catalog, locale)
+            StatusText(ui, catalog, locale)
 
-        Text(
-            text = stringResource(R.string.spectrogram_title),
-            style = MaterialTheme.typography.labelLarge,
-            color = trinoColors.mist,
-        )
-        SpectrogramView(columns = controller.columns, modifier = Modifier.fillMaxWidth())
+            Text(
+                text = stringResource(R.string.spectrogram_title),
+                style = MaterialTheme.typography.labelLarge,
+                color = trinoColors.mist,
+            )
+            SpectrogramView(columns = controller.columns, modifier = Modifier.fillMaxWidth())
 
-        ui.latestResult?.let { result ->
-            RecognitionResultCards(result, catalog, locale)
+            ui.latestResult?.let { result ->
+                RecognitionResultCards(result, catalog, locale)
+            }
         }
     }
 }

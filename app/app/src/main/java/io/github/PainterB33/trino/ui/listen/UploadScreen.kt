@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
+import io.github.PainterB33.trino.ui.components.NatureFrame
 import io.github.PainterB33.trino.ui.components.TrinoButton
 import io.github.PainterB33.trino.ui.components.TrinoButtonVariant
 import io.github.PainterB33.trino.ui.theme.TrinoSpacing
@@ -44,44 +45,46 @@ fun UploadScreen(
             if (uri != null) controller.analyze(uri)
         }
 
-    Column(
-        modifier
-            .fillMaxSize()
-            .padding(horizontal = TrinoSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
-    ) {
-        UploadHeader()
+    NatureFrame(modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = TrinoSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
+        ) {
+            UploadHeader()
 
-        TrinoButton(
-            text =
-                stringResource(
-                    if (ui.phase == FileAnalysisController.Phase.ANALYZING) {
-                        R.string.analyzing_file
-                    } else {
-                        R.string.analyze_file
-                    },
-                ),
-            onClick = { picker.launch(arrayOf("audio/*")) },
-            variant = TrinoButtonVariant.SECONDARY,
-            enabled = ui.phase != FileAnalysisController.Phase.ANALYZING,
-            modifier = Modifier.fillMaxWidth(),
-        )
+            TrinoButton(
+                text =
+                    stringResource(
+                        if (ui.phase == FileAnalysisController.Phase.ANALYZING) {
+                            R.string.analyzing_file
+                        } else {
+                            R.string.analyze_file
+                        },
+                    ),
+                onClick = { picker.launch(arrayOf("audio/*")) },
+                variant = TrinoButtonVariant.SECONDARY,
+                enabled = ui.phase != FileAnalysisController.Phase.ANALYZING,
+                modifier = Modifier.fillMaxWidth(),
+            )
 
-        when (ui.phase) {
-            FileAnalysisController.Phase.ANALYZING -> AnalyzingContent()
-            FileAnalysisController.Phase.FAILED ->
-                StateCard(
-                    message =
-                        stringResource(
-                            if (ui.failure == FileAnalysisController.Failure.TOO_LONG) {
-                                R.string.file_too_long
-                            } else {
-                                R.string.file_error
-                            },
-                        ),
-                )
-            FileAnalysisController.Phase.DONE -> UploadResult(ui, catalog, locale)
-            FileAnalysisController.Phase.IDLE -> Unit
+            when (ui.phase) {
+                FileAnalysisController.Phase.ANALYZING -> AnalyzingContent()
+                FileAnalysisController.Phase.FAILED ->
+                    StateCard(
+                        message =
+                            stringResource(
+                                if (ui.failure == FileAnalysisController.Failure.TOO_LONG) {
+                                    R.string.file_too_long
+                                } else {
+                                    R.string.file_error
+                                },
+                            ),
+                    )
+                FileAnalysisController.Phase.DONE -> UploadResult(ui, catalog, locale)
+                FileAnalysisController.Phase.IDLE -> Unit
+            }
         }
     }
 }
