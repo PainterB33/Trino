@@ -5,10 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import dagger.hilt.android.AndroidEntryPoint
+import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.listen.FileAnalysisController
 import io.github.PainterB33.trino.ui.listen.ListenController
 import io.github.PainterB33.trino.ui.navigation.TrinoApp
+import io.github.PainterB33.trino.ui.navigation.TrinoScreens
 import io.github.PainterB33.trino.ui.theme.TrinoTheme
 import javax.inject.Inject
 
@@ -23,15 +25,22 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var albumController: AlbumController
 
+    @Inject
+    lateinit var speciesCatalog: SpeciesCatalog
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             TrinoTheme {
                 TrinoApp(
-                    listenController = listenController,
-                    fileAnalysisController = fileAnalysisController,
-                    albumController = albumController,
+                    screens =
+                        TrinoScreens(
+                            listenController = listenController,
+                            fileAnalysisController = fileAnalysisController,
+                            albumController = albumController,
+                            speciesCatalog = speciesCatalog,
+                        ),
                 )
             }
         }

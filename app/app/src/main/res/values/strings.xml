@@ -8,6 +8,7 @@
     <string name="no_signal_message">No sound detected — move closer to the source</string>
     <string name="listening_idle">Tap Listen and play a bird song near the phone</string>
     <string name="candidates_header">Top candidates</string>
+    <string name="spectrogram_title">Spectrogram</string>
     <string name="uncertain_message">Not sure yet — keep listening</string>
     <string name="not_bird_message">That does not sound like a bird</string>
     <string name="new_discovery">New species discovered: %1$s</string>
@@ -35,6 +36,7 @@
 
     <!-- Bottom navigation -->
     <string name="nav_listen">Listen</string>
+    <string name="nav_upload">Upload audio</string>
     <string name="nav_album">Album</string>
 
     <!-- Album screen -->

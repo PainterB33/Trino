@@ -24,12 +24,14 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import io.github.PainterB33.trino.R
+import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.album.AlbumScreen
 import io.github.PainterB33.trino.ui.album.detail.SpeciesDetailScreen
 import io.github.PainterB33.trino.ui.listen.FileAnalysisController
 import io.github.PainterB33.trino.ui.listen.ListenController
 import io.github.PainterB33.trino.ui.listen.ListenScreen
+import io.github.PainterB33.trino.ui.listen.UploadScreen
 import io.github.PainterB33.trino.ui.theme.TrinoColors
 import io.github.PainterB33.trino.ui.theme.trinoColors
 
@@ -52,6 +54,12 @@ private fun topLevelDestinations(colors: TrinoColors): List<TopLevelDestination>
             accent = colors.leaf,
         ),
         TopLevelDestination(
+            route = TrinoDestinations.UPLOAD,
+            iconRes = R.drawable.ic_nav_upload,
+            labelRes = R.string.nav_upload,
+            accent = colors.sun,
+        ),
+        TopLevelDestination(
             route = TrinoDestinations.ALBUM,
             iconRes = R.drawable.ic_nav_album,
             labelRes = R.string.nav_album,
@@ -59,17 +67,21 @@ private fun topLevelDestinations(colors: TrinoColors): List<TopLevelDestination>
         ),
     )
 
+/** Screen-level dependencies shared by the top-level destinations. */
+class TrinoScreens(
+    val listenController: ListenController,
+    val fileAnalysisController: FileAnalysisController,
+    val albumController: AlbumController,
+    val speciesCatalog: SpeciesCatalog,
+)
+
 /**
  * App shell: bottom navigation between the top-level destinations.
  * Tapping a tab keeps each destination's back stack state so returning
  * to Escuchar resumes exactly where the user left it.
  */
 @Composable
-fun TrinoApp(
-    listenController: ListenController,
-    fileAnalysisController: FileAnalysisController,
-    albumController: AlbumController,
-) {
+fun TrinoApp(screens: TrinoScreens) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -96,9 +108,7 @@ fun TrinoApp(
         TrinoNavHost(
             navController = navController,
             modifier = Modifier.padding(innerPadding),
-            listenController = listenController,
-            fileAnalysisController = fileAnalysisController,
-            albumController = albumController,
+            screens = screens,
         )
     }
 }
@@ -139,9 +149,7 @@ private fun TrinoBottomBar(
 private fun TrinoNavHost(
     navController: NavHostController,
     modifier: Modifier,
-    listenController: ListenController,
-    fileAnalysisController: FileAnalysisController,
-    albumController: AlbumController,
+    screens: TrinoScreens,
 ) {
     NavHost(
         navController = navController,
@@ -150,13 +158,19 @@ private fun TrinoNavHost(
     ) {
         composable(TrinoDestinations.LISTEN) {
             ListenScreen(
-                controller = listenController,
-                fileController = fileAnalysisController,
+                controller = screens.listenController,
+                catalog = screens.speciesCatalog,
+            )
+        }
+        composable(TrinoDestinations.UPLOAD) {
+            UploadScreen(
+                controller = screens.fileAnalysisController,
+                catalog = screens.speciesCatalog,
             )
         }
         composable(TrinoDestinations.ALBUM) {
             AlbumScreen(
-                controller = albumController,
+                controller = screens.albumController,
                 onSpeciesClick = { code ->
                     navController.navigate(TrinoDestinations.speciesRoute(code))
                 },
@@ -172,7 +186,7 @@ private fun TrinoNavHost(
                 ),
         ) { backStackEntry ->
             SpeciesDetailScreen(
-                albumController = albumController,
+                albumController = screens.albumController,
                 speciesCode =
                     backStackEntry.arguments?.getString(TrinoDestinations.SPECIES_ARG),
                 onBack = { navController.popBackStack() },

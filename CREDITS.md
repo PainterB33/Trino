@@ -20,7 +20,7 @@ Bundled in the app under the SIL Open Font License 1.1 (license texts in
 
 Interface icons in `app/app/src/main/res/drawable/` are derived from
 **Material Icons** (mic, menu book, flutter dash, lock, arrow back,
-play, pause), licensed under the Apache License 2.0.
+play, pause, upload file), licensed under the Apache License 2.0.
 https://fonts.google.com/icons
 
 ## Datasets, photos and sounds
