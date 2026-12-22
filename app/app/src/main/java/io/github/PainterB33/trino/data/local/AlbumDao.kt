@@ -16,6 +16,13 @@ interface AlbumDao {
     suspend fun upsertDiscovery(entity: DiscoveryEntity)
 
     /**
+     * Inserts a discovery only when (ownerId, speciesCode) is free.
+     * Returns the row id, or -1 when a discovery already exists.
+     */
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertDiscovery(entity: DiscoveryEntity): Long
+
+    /**
      * Persists a listening and its optional discovery atomically. Must be
      * called before any discovery animation so a force-close cannot lose it.
      */

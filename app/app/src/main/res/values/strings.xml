@@ -11,7 +11,11 @@
     <string name="spectrogram_title">Spectrogram</string>
     <string name="uncertain_message">Not sure yet — keep listening</string>
     <string name="not_bird_message">That does not sound like a bird</string>
-    <string name="new_discovery">New species discovered: %1$s</string>
+    <string name="discovery_pending_eyebrow">Possible new species</string>
+    <string name="discovery_confirm">Add to album</string>
+    <string name="discovery_not_now">Not now</string>
+    <string name="discovery_celebration_eyebrow">New specimen</string>
+    <string name="discovery_done">Done</string>
     <string name="confidence_format">%1$d%%</string>
     <string name="mic_error">Microphone unavailable: %1$s</string>
 

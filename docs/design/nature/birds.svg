@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>svg{color:#DFE9FF}</style>
+  <g opacity="0.45">
+    <defs>
+      <!-- Golondrina mirando a la izquierda: alas en flecha y cola horquillada cerrada -->
+      <path id="bird" fill="currentColor" stroke="none" d="
+        M-10 0
+        C-8 -1.2 -5 -1.8 -2 -1.6
+        C-2 -6 2 -10 7 -12
+        C4 -8 4 -4 3 -1.4
+        C4.5 -1.2 5.5 -1 6.5 -0.8
+        C9 -1.6 11 -2.4 13 -3.2
+        C10.5 -1.6 9 -0.8 7.5 0
+        C9 0.8 10.5 1.6 13 3.2
+        C11 2.4 9 1.6 6.5 0.8
+        C5.5 1 4.5 1.2 3 1.4
+        C4 4 4 8 7 12
+        C2 10 -2 6 -2 1.6
+        C-5 1.8 -8 1.2 -10 0 Z"/>
+    </defs>
+
+    <!-- Remolino del que arranca la bandada -->
+    <path d="M326 716 C331 702 319 691 306 695 C293 699 291 714 302 720 C311 725 321 719 319 710 C317 703 309 701 305 706"
+          stroke-width="1.3" opacity="0.55"/>
+    <path d="M332 722 C338 704 322 688 305 692 C289 696 285 716 299 724"
+          stroke-width="1" opacity="0.35" stroke-dasharray="4 6"/>
+
+    <!-- Trazos de aire paralelos a la onda -->
+    <path d="M294 700 C290 690 285 674 276 664 C265 664 254 627 243 627 C232 627 220 641 209 641 C198 641 187 598 176 598 C165 598 154 615 143 615 C132 615 121 572 110 572 C99 572 88 587 77 587 C66 587 55 548 44 548 C36 548 30 542 26 534"
+          stroke-width="1.2" opacity="0.5" stroke-dasharray="12 10"/>
+    <path d="M288 714 C284 706 280 696 276 702 C265 702 254 665 243 665 C232 665 220 679 209 679 C198 679 187 636 176 636 C165 636 154 653 143 653 C132 653 121 610 110 610 C99 610 88 625 77 625 C66 625 55 586 44 586"
+          stroke-width="1" opacity="0.35" stroke-dasharray="8 12"/>
+    <path d="M276 716 C265 716 254 679 243 679 C232 679 220 693 209 693 C198 693 187 650 176 650 C165 650 154 667 143 667 C132 667 121 624 110 624 C99 624 88 639 77 639 C66 639 55 600 44 600"
+          stroke-width="0.8" opacity="0.22" stroke-dasharray="5 14"/>
+
+    <!-- Ráfaga al salir del remolino -->
+    <path d="M300 676 C308 668 312 658 310 648" stroke-width="1" opacity="0.4" stroke-dasharray="6 6"/>
+
+    <!-- 10 aves, de menor a mayor: remolino -> onda hacia la izquierda -->
+    <use href="#bird" transform="translate(318 714) rotate(120) scale(0.35)"/>
+    <use href="#bird" transform="translate(302 692) rotate(60)  scale(0.45)"/>
+    <use href="#bird" transform="translate(276 682) rotate(30)  scale(0.55)"/>
+    <use href="#bird" transform="translate(243 645) rotate(10)  scale(0.66)"/>
+    <use href="#bird" transform="translate(209 659) rotate(24)  scale(0.78)"/>
+    <use href="#bird" transform="translate(176 616) rotate(10)  scale(0.90)"/>
+    <use href="#bird" transform="translate(143 633) rotate(24)  scale(1.02)"/>
+    <use href="#bird" transform="translate(110 590) rotate(10)  scale(1.14)"/>
+    <use href="#bird" transform="translate(77 605)  rotate(24)  scale(1.26)"/>
+    <use href="#bird" transform="translate(44 566)  rotate(14)  scale(1.40)"/>
+  </g>
+</svg>

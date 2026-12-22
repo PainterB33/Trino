@@ -160,6 +160,7 @@ private fun TrinoNavHost(
             ListenScreen(
                 controller = screens.listenController,
                 catalog = screens.speciesCatalog,
+                albumController = screens.albumController,
             )
         }
         composable(TrinoDestinations.UPLOAD) {

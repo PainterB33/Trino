@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" fill="none" stroke="currentColor">
+  <style>
+    svg {
+      color: #DFE9FF;
+    }
+
+    .vine-left {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: swayLeft 7.5s ease-in-out infinite;
+    }
+
+    .vine-right {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: swayRight 8.2s ease-in-out infinite -1.6s;
+    }
+
+    .flutter-a {
+      transform-box: fill-box;
+      transform-origin: 0% 0%;
+      animation: flutterA 4.2s ease-in-out infinite;
+    }
+
+    .flutter-b {
+      transform-box: fill-box;
+      transform-origin: 0% 0%;
+      animation: flutterB 5.1s ease-in-out infinite -1.3s;
+    }
+
+    .bell-anim {
+      transform-box: fill-box;
+      transform-origin: 0% 0%;
+      animation: bellSwing 4.6s ease-in-out infinite -0.8s;
+    }
+
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.4deg); }
+    }
+
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-1.4deg); }
+    }
+
+    @keyframes flutterA {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(8deg); }
+    }
+
+    @keyframes flutterB {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-8deg); }
+    }
+
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
+    }
+  </style>
+
+  <defs>
+    <g id="leaf-shape">
+      <path fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5" d="M0 0 C6 -2 11 5 10 13 C9 20 5 25 0 29 C-5 25 -9 20 -10 13 C-11 5 -6 -2 0 0 Z" />
+      <path stroke="currentColor" stroke-width="1.1" opacity="0.85" d="M0 2 L0 26" />
+      <path stroke="currentColor" stroke-width="0.9" opacity="0.65" d="M0 9 L-5 14 M0 9 L5 14 M0 16 L-4 21 M0 16 L4 21" />
+    </g>
+
+    <g id="bell-shape">
+      <path stroke="currentColor" stroke-width="1.35" d="M0 0 C1 5 0 9 0 13" />
+      <path fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.5" d="M0 13 C-5 14 -8 20 -10 27 C-7 26 -5 27 -4 30 C-1.5 29 1.5 29 4 30 C5 27 7 26 10 27 C8 20 5 14 0 13 Z" />
+      <path stroke="currentColor" stroke-width="1.1" d="M-2.5 29.5 L-3.5 35 M2.5 29.5 L3.5 35" />
+      <circle cx="-3.5" cy="36.2" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="3.5" cy="36.2" r="1.2" fill="currentColor" stroke="none" />
+    </g>
+
+    <g id="tendril-shape">
+      <path stroke="currentColor" stroke-width="1.4" opacity="0.85" d="M0 0 C7 4 10 12 6 18 C2 23 -5 21 -6 15 C-7 10 -1 8 3 12 C5 14 4 18 1 18" />
+    </g>
+  </defs>
+
+  <g opacity="0.68">
+
+    <g class="vine-left">
+
+      <path stroke="currentColor" stroke-width="2.3" d="M194 0 C150 18 102 44 66 96 C32 144 28 208 38 274 C48 340 24 404 36 472 C42 504 38 538 48 566" />
+      <path stroke="currentColor" stroke-width="1.35" opacity="0.55" d="M132 18 C108 54 72 86 48 148 C30 194 34 252 18 312 C12 336 16 364 12 388" />
+      <path stroke="currentColor" stroke-width="1.2" opacity="0.45" d="M84 76 C96 108 82 142 62 174" />
+
+
+      <g transform="translate(166 14) rotate(68)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(0.9)" /></g></g>
+      <g transform="translate(132 34) rotate(56)"><g class="flutter-b"><use href="#leaf-shape" /></g></g>
+      <g transform="translate(102 58) rotate(44)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(1.08)" /></g></g>
+      <g transform="translate(76 86) rotate(28)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(0.95)" /></g></g>
+      <g transform="translate(56 120) rotate(12)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(1.12)" /></g></g>
+      <g transform="translate(42 158) rotate(-8)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(0.9)" /></g></g>
+      <g transform="translate(34 198) rotate(18)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(1.05)" /></g></g>
+      <g transform="translate(38 242) rotate(-18)"><g class="flutter-b"><use href="#leaf-shape" /></g></g>
+      <g transform="translate(44 288) rotate(22)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(0.92)" /></g></g>
+      <g transform="translate(34 338) rotate(-14)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(1.04)" /></g></g>
+      <g transform="translate(26 388) rotate(16)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(0.88)" /></g></g>
+      <g transform="translate(36 442) rotate(-10)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(0.94)" /></g></g>
+      <g transform="translate(40 502) rotate(12)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(0.82)" /></g></g>
+
+
+      <g transform="translate(64 106) rotate(18)"><g class="bell-anim"><use href="#bell-shape" transform="scale(0.92)" /></g></g>
+      <g transform="translate(34 226) rotate(-10)"><g class="bell-anim"><use href="#bell-shape" /></g></g>
+      <g transform="translate(34 368) rotate(8)"><g class="bell-anim"><use href="#bell-shape" transform="scale(0.86)" /></g></g>
+
+
+      <g transform="translate(114 48) rotate(35)"><g class="flutter-a"><use href="#tendril-shape" /></g></g>
+      <g transform="translate(46 312) rotate(-25)"><g class="flutter-b"><use href="#tendril-shape" transform="scale(0.95)" /></g></g>
+      <g transform="translate(48 566) rotate(14)"><g class="flutter-a"><use href="#tendril-shape" transform="scale(0.85)" /></g></g>
+    </g>
+
+
+    <g class="vine-right">
+
+      <path stroke="currentColor" stroke-width="2.3" d="M196 0 C240 18 288 44 324 96 C358 144 362 208 352 274 C342 340 366 404 354 472 C348 504 352 538 342 566" />
+      <path stroke="currentColor" stroke-width="1.35" opacity="0.55" d="M258 18 C282 54 318 86 342 148 C360 194 356 252 372 312 C378 336 374 364 378 388" />
+      <path stroke="currentColor" stroke-width="1.2" opacity="0.45" d="M306 76 C294 108 308 142 328 174" />
+
+
+      <g transform="translate(224 14) rotate(-68)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(0.9)" /></g></g>
+      <g transform="translate(258 34) rotate(-56)"><g class="flutter-a"><use href="#leaf-shape" /></g></g>
+      <g transform="translate(288 58) rotate(-44)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(1.08)" /></g></g>
+      <g transform="translate(314 86) rotate(-28)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(0.95)" /></g></g>
+      <g transform="translate(334 120) rotate(-12)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(1.12)" /></g></g>
+      <g transform="translate(348 158) rotate(8)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(0.9)" /></g></g>
+      <g transform="translate(356 198) rotate(-18)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(1.05)" /></g></g>
+      <g transform="translate(352 242) rotate(18)"><g class="flutter-a"><use href="#leaf-shape" /></g></g>
+      <g transform="translate(346 288) rotate(-22)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(0.92)" /></g></g>
+      <g transform="translate(356 338) rotate(14)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(1.04)" /></g></g>
+      <g transform="translate(364 388) rotate(-16)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(0.88)" /></g></g>
+      <g transform="translate(354 442) rotate(10)"><g class="flutter-a"><use href="#leaf-shape" transform="scale(0.94)" /></g></g>
+      <g transform="translate(350 502) rotate(-12)"><g class="flutter-b"><use href="#leaf-shape" transform="scale(0.82)" /></g></g>
+
+
+      <g transform="translate(326 106) rotate(-18)"><g class="bell-anim"><use href="#bell-shape" transform="scale(0.92)" /></g></g>
+      <g transform="translate(356 226) rotate(10)"><g class="bell-anim"><use href="#bell-shape" /></g></g>
+      <g transform="translate(356 368) rotate(-8)"><g class="bell-anim"><use href="#bell-shape" transform="scale(0.86)" /></g></g>
+
+
+      <g transform="translate(276 48) rotate(-35)"><g class="flutter-b"><use href="#tendril-shape" /></g></g>
+      <g transform="translate(344 312) rotate(25)"><g class="flutter-a"><use href="#tendril-shape" transform="scale(0.95)" /></g></g>
+      <g transform="translate(342 566) rotate(-14)"><g class="flutter-b"><use href="#tendril-shape" transform="scale(0.85)" /></g></g>
+    </g>
+  </g>
+</svg>

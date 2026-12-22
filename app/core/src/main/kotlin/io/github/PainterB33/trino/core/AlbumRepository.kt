@@ -57,6 +57,14 @@ interface AlbumRepository {
         discovery: Discovery?,
     )
 
+    /**
+     * Persists [discovery] only when no discovery exists yet for
+     * (ownerId, speciesCode); a concurrent duplicate loses. Returns
+     * true when the row was actually inserted. Used when the user
+     * confirms a pending discovery after the listening was recorded.
+     */
+    suspend fun addDiscovery(discovery: Discovery): Boolean
+
     suspend fun existsDiscovery(
         ownerId: String,
         speciesCode: String,

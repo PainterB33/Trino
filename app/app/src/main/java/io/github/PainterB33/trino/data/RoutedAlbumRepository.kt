@@ -34,6 +34,8 @@ class RoutedAlbumRepository
             discovery: Discovery?,
         ) = route { it.record(listening, discovery) }
 
+        override suspend fun addDiscovery(discovery: Discovery): Boolean = route { it.addDiscovery(discovery) }
+
         override suspend fun existsDiscovery(
             ownerId: String,
             speciesCode: String,

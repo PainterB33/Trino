@@ -2,6 +2,8 @@ package io.github.PainterB33.trino.ui.listen
 
 import io.github.PainterB33.trino.audio.AudioCapture
 import io.github.PainterB33.trino.audio.SpectrogramEngine
+import io.github.PainterB33.trino.core.ConfirmDiscovery
+import io.github.PainterB33.trino.core.Discovery
 import io.github.PainterB33.trino.core.RecognitionResult
 import io.github.PainterB33.trino.inference.ListenTick
 import io.github.PainterB33.trino.inference.ListeningPipeline
@@ -38,6 +40,7 @@ class ListenController
     constructor(
         private val audioCapture: AudioCapture,
         private val pipeline: ListeningPipeline,
+        private val discoveryConfirmer: ConfirmDiscovery,
     ) {
         enum class Phase { IDLE, LISTENING, FAILED }
 
@@ -46,8 +49,14 @@ class ListenController
             val failureReason: String? = null,
             val latestResult: RecognitionResult? = null,
             val tickCount: Int = 0,
-            /** Species code of the newest discovery this session, for the banner. */
-            val discoveryBanner: String? = null,
+            /**
+             * New-species candidate awaiting the user's confirm tap.
+             * The listening is already recorded; the discovery is not
+             * written until [confirmPendingDiscovery] succeeds.
+             */
+            val pendingDiscovery: Discovery? = null,
+            /** Persisted discovery being celebrated; non-null while the overlay plays. */
+            val celebration: Discovery? = null,
             /** Last pipeline event saw only silence (no model inference). */
             val silent: Boolean = false,
         )
@@ -136,12 +145,12 @@ class ListenController
         }
 
         private fun onTick(tick: ListenTick) {
-            val discovery = tick.confirmation.discovery?.speciesCode
             _ui.value =
                 _ui.value.copy(
                     latestResult = tick.result,
                     tickCount = _ui.value.tickCount + 1,
-                    discoveryBanner = discovery ?: _ui.value.discoveryBanner,
+                    pendingDiscovery =
+                        tick.confirmation.pendingDiscovery ?: _ui.value.pendingDiscovery,
                     silent = false,
                 )
             // A confident verdict ends the session: an accepted species
@@ -161,6 +170,33 @@ class ListenController
             if (eventsWithoutAccept >= MAX_EVENTS_WITHOUT_ACCEPT) {
                 stop()
             }
+        }
+
+        /**
+         * User confirmed the pending discovery: the row is written
+         * first (single atomic insert), then [UiState.celebration] is
+         * set so the UI can play the reveal — a force-close between
+         * the write and the animation loses nothing.
+         */
+        fun confirmPendingDiscovery() {
+            val pending = _ui.value.pendingDiscovery ?: return
+            scope.launch {
+                val stored = discoveryConfirmer.persistDiscovery(pending)
+                _ui.value =
+                    _ui.value.copy(
+                        pendingDiscovery = null,
+                        celebration = stored ?: _ui.value.celebration,
+                    )
+            }
+        }
+
+        /** User declined the pending discovery; the listening stays in history. */
+        fun dismissPendingDiscovery() {
+            _ui.value = _ui.value.copy(pendingDiscovery = null)
+        }
+
+        fun dismissCelebration() {
+            _ui.value = _ui.value.copy(celebration = null)
         }
 
         private companion object {

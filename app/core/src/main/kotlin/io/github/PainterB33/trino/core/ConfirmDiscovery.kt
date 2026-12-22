@@ -20,8 +20,13 @@ data class ConfirmationRequest(
 /** Result of [ConfirmDiscovery.confirm]. */
 data class Confirmation(
     val listening: ListeningRecord,
-    /** Non-null only when a new discovery was persisted. */
-    val discovery: Discovery?,
+    /**
+     * Discovery awaiting explicit user confirmation; null when the
+     * species was already discovered or the result/origin cannot
+     * create one. It is NOT persisted yet — call
+     * [ConfirmDiscovery.persistDiscovery] to store it.
+     */
+    val pendingDiscovery: Discovery?,
     /** True when the species was already discovered for this owner. */
     val alreadyDiscovered: Boolean,
 )
@@ -30,12 +35,14 @@ data class Confirmation(
  * Applies the album rules after each recognition:
  *
  * - Every analysis appends a [ListeningRecord] to the history.
- * - A [Discovery] is created only when the origin is [ListeningOrigin.MIC],
- *   the result is [RecognitionResult.Accepted] and the species is not yet
- *   discovered for that owner. FILE and DEMO origins are marked by their
- *   origin and never create real discoveries.
- * - The listening and the discovery are persisted atomically, before any
- *   UI animation, so force-closing the app cannot lose a discovery.
+ * - A MIC [RecognitionResult.Accepted] for a species that is not yet
+ *   discovered produces a [Confirmation.pendingDiscovery] that only
+ *   becomes a real [Discovery] when the user confirms it through
+ *   [persistDiscovery]. FILE and DEMO origins are marked by their
+ *   origin and never produce discoveries.
+ * - The listening is persisted immediately; the discovery is written
+ *   in its own atomic insert before any UI animation, so a
+ *   force-close cannot lose a confirmed discovery.
  */
 class ConfirmDiscovery(
     private val repository: AlbumRepository,
@@ -62,13 +69,13 @@ class ConfirmDiscovery(
                 inferenceMs = request.inferenceMs,
             )
 
-        var discovery: Discovery? = null
+        var pendingDiscovery: Discovery? = null
         var alreadyDiscovered = false
         if (request.origin == ListeningOrigin.MIC && topCandidate != null) {
             if (repository.existsDiscovery(request.ownerId, topCandidate.speciesCode)) {
                 alreadyDiscovered = true
             } else {
-                discovery =
+                pendingDiscovery =
                     Discovery(
                         ownerId = request.ownerId,
                         speciesCode = topCandidate.speciesCode,
@@ -79,7 +86,20 @@ class ConfirmDiscovery(
             }
         }
 
-        repository.record(listening, discovery)
-        return Confirmation(listening, discovery, alreadyDiscovered)
+        repository.record(listening, null)
+        return Confirmation(listening, pendingDiscovery, alreadyDiscovered)
+    }
+
+    /**
+     * Persists [pending] after the user confirms the discovery, with
+     * fresh timestamps. Returns the stored [Discovery], or null when
+     * the species was already discovered meanwhile — a species is
+     * discovered once per owner no matter how many times it is
+     * confirmed.
+     */
+    suspend fun persistDiscovery(pending: Discovery): Discovery? {
+        val now = clock.now()
+        val stored = pending.copy(discoveredAt = now, updatedAt = now)
+        return if (repository.addDiscovery(stored)) stored else null
     }
 }

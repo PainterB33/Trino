@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.ui.KeepScreenOn
+import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.components.NatureFrame
 import io.github.PainterB33.trino.ui.components.TrinoButton
 import io.github.PainterB33.trino.ui.permission.MicPermissionDeniedDialog
@@ -35,7 +36,6 @@ import io.github.PainterB33.trino.ui.permission.rememberMicPermissionRequester
 import io.github.PainterB33.trino.ui.spectrogram.SpectrogramView
 import io.github.PainterB33.trino.ui.theme.TrinoSpacing
 import io.github.PainterB33.trino.ui.theme.trinoColors
-import java.util.Locale
 
 /**
  * Listen tab: microphone capture only — start/stop button, live
@@ -46,9 +46,11 @@ import java.util.Locale
 fun ListenScreen(
     controller: ListenController,
     catalog: SpeciesCatalog,
+    albumController: AlbumController,
     modifier: Modifier = Modifier,
 ) {
     val ui by controller.ui.collectAsState()
+    val albumUi by albumController.ui.collectAsState()
     val locale = LocalConfiguration.current.locales[0]
     KeepScreenOnWhileListening(ui.phase)
 
@@ -68,7 +70,7 @@ fun ListenScreen(
 
             ListenControls(ui, controller)
 
-            StatusText(ui, catalog, locale)
+            StatusText(ui)
 
             Text(
                 text = stringResource(R.string.spectrogram_title),
@@ -80,6 +82,29 @@ fun ListenScreen(
             ui.latestResult?.let { result ->
                 RecognitionResultCards(result, catalog, locale)
             }
+
+            ui.pendingDiscovery?.let { pending ->
+                albumUi.entries
+                    .firstOrNull { it.code == pending.speciesCode }
+                    ?.let { entry ->
+                        DiscoveryConfirmCard(
+                            entry = entry,
+                            locale = locale,
+                            onConfirm = controller::confirmPendingDiscovery,
+                            onDismiss = controller::dismissPendingDiscovery,
+                        )
+                    }
+            }
+        }
+
+        ui.celebration?.let { discovery ->
+            DiscoveryCelebration(
+                discovery = discovery,
+                catalog = catalog,
+                album = albumUi,
+                locale = locale,
+                onDismiss = controller::dismissCelebration,
+            )
         }
     }
 }
@@ -159,11 +184,7 @@ private fun MicPermissionDialogs(
 }
 
 @Composable
-private fun StatusText(
-    ui: ListenController.UiState,
-    catalog: SpeciesCatalog,
-    locale: Locale,
-) {
+private fun StatusText(ui: ListenController.UiState) {
     val colors = trinoColors
     val text =
         when {
@@ -181,16 +202,6 @@ private fun StatusText(
             text = text,
             style = MaterialTheme.typography.bodyMedium,
             color = colors.mist,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
-    ui.discoveryBanner?.let { code ->
-        val name = catalog[code]?.displayName(locale) ?: code
-        Text(
-            text = stringResource(R.string.new_discovery, name),
-            color = colors.leaf,
-            style = MaterialTheme.typography.titleSmall,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )

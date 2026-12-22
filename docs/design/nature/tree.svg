@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" fill="none">
+  <style>
+    svg {
+      color: #DFE9FF;
+    }
+
+    .sway-slow {
+      transform-box: fill-box;
+      transform-origin: bottom right;
+      animation: breezeSlow 7s ease-in-out infinite;
+    }
+
+    .sway-mid {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: breezeMid 5.5s ease-in-out infinite -1.5s;
+    }
+
+    .sway-fast {
+      transform-box: fill-box;
+      transform-origin: bottom right;
+      animation: breezeFast 4.6s ease-in-out infinite -0.8s;
+    }
+
+    .falling-leaf-1 {
+      animation: leafFall1 9s ease-in-out infinite;
+    }
+
+    .falling-leaf-2 {
+      animation: leafFall2 11s ease-in-out infinite -4s;
+    }
+
+    @keyframes breezeSlow {
+      0%, 100% { transform: rotate(0deg) translateX(0px); }
+      50% { transform: rotate(-1.6deg) translateX(-2px); }
+    }
+
+    @keyframes breezeMid {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(1.8deg) translateY(-1px); }
+    }
+
+    @keyframes breezeFast {
+      0%, 100% { transform: rotate(0deg) translateX(0px); }
+      50% { transform: rotate(-2.4deg) translateX(-3px); }
+    }
+
+    @keyframes leafFall1 {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.7; }
+      50% { transform: translate(-28px, 85px) rotate(-140deg); opacity: 0.6; }
+      90% { opacity: 0.2; }
+      100% { transform: translate(-55px, 180px) rotate(-290deg); opacity: 0; }
+    }
+
+    @keyframes leafFall2 {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.6; }
+      50% { transform: translate(-18px, 75px) rotate(120deg); opacity: 0.5; }
+      90% { opacity: 0.15; }
+      100% { transform: translate(-42px, 165px) rotate(260deg); opacity: 0; }
+    }
+  </style>
+
+  <defs>
+
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#DFE9FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#DFE9FF" stop-opacity="0" />
+    </radialGradient>
+
+
+    <path id="looseLeaf" fill="currentColor" d="M0 0 C3 -3 7 -2 9 2 C6 5 2 4 0 0 Z" />
+  </defs>
+
+  <g opacity="0.55">
+
+    <ellipse cx="265" cy="566" rx="108" ry="12" fill="url(#groundShadow)" />
+
+
+    <g class="sway-slow" fill="currentColor" opacity="0.42">
+
+      <path d="M128 310 C118 292 126 270 146 266 C152 246 178 238 198 248 C214 234 244 236 258 254 C278 252 296 268 292 288 C306 300 302 322 284 330 C272 342 248 344 232 336 C214 348 184 346 170 334 C150 338 132 328 128 310 Z" />
+
+      <path d="M52 388 C42 372 50 352 68 348 C76 330 100 324 118 334 C134 326 154 336 156 354 C170 364 168 386 152 396 C138 408 114 410 98 402 C78 412 56 404 52 388 Z" />
+
+      <path d="M72 478 C64 466 72 450 88 448 C96 436 116 434 128 444 C142 440 156 450 156 464 C166 474 162 490 148 496 C134 504 112 504 98 496 C82 500 72 490 72 478 Z" />
+    </g>
+
+
+    <g fill="currentColor">
+
+      <path d="
+        M206 566
+        C230 562 248 552 260 536
+        C272 518 274 494 268 470
+        C262 446 244 426 220 416
+        C198 406 174 402 152 406
+        C142 408 132 412 126 410
+        C132 400 146 392 162 388
+        C186 382 214 386 238 398
+        C266 412 288 438 298 468
+        C308 498 308 526 320 546
+        C332 558 348 564 366 566
+        C344 569 322 566 308 556
+        C302 563 296 570 294 574
+        C288 570 284 562 282 554
+        C272 562 258 568 244 570
+        C252 564 256 558 258 554
+        C244 562 224 568 206 566 Z" />
+
+
+      <path d="
+        M222 402
+        C212 378 204 352 200 326
+        C198 312 198 298 202 286
+        L212 288
+        C210 302 210 318 214 334
+        C220 356 230 378 244 398 Z" />
+
+
+      <path d="
+        M214 352
+        C228 338 244 326 262 318
+        L266 324
+        C250 334 236 348 224 364 Z" />
+
+
+      <path d="
+        M202 346
+        C186 332 168 320 148 312
+        L150 306
+        C172 312 192 322 208 336 Z" />
+
+
+      <path d="
+        M182 398
+        C160 390 136 382 112 376
+        C98 372 84 370 72 372
+        L74 366
+        C88 362 104 362 120 366
+        C146 372 172 380 194 390 Z" />
+
+
+      <path d="
+        M188 408
+        C168 422 148 438 128 456
+        C118 464 110 472 104 478
+        L98 474
+        C106 462 116 450 128 438
+        C146 422 166 408 184 398 Z" />
+
+
+      <path d="
+        M150 434
+        C154 452 160 470 168 486
+        L162 490
+        C152 474 146 458 142 440 Z" />
+
+
+      <path d="
+        M266 446
+        C278 434 290 424 304 418
+        L306 423
+        C294 430 282 440 272 454 Z" />
+    </g>
+
+
+    <g stroke="#DFE9FF" stroke-width="1.2" stroke-linecap="round" opacity="0.45">
+      <path d="M276 534 C284 514 284 490 276 468" />
+      <path d="M262 448 C248 430 228 418 206 410" />
+      <path d="M292 522 C296 504 294 484 288 466" />
+    </g>
+
+
+
+    <g class="sway-slow" fill="currentColor" opacity="0.82">
+      <path d="
+        M122 302
+        C112 288 118 268 134 262
+        C138 244 158 234 176 242
+        C190 228 214 226 228 238
+        C244 230 266 238 272 256
+        C290 258 302 274 296 292
+        C308 306 300 326 282 332
+        C268 346 244 348 228 338
+        C212 350 186 350 172 338
+        C154 346 132 338 124 322
+        C112 318 112 308 122 302 Z" />
+
+      <path d="M136 260 C128 250 122 246 116 246 C122 254 128 258 136 260 Z" />
+      <path d="M278 260 C288 250 296 246 304 248 C294 256 286 260 278 260 Z" />
+      <path d="M204 230 C206 218 212 210 218 206 C214 216 210 224 204 230 Z" />
+    </g>
+
+
+    <g class="sway-fast" fill="currentColor" opacity="0.88">
+      <path d="
+        M42 384
+        C32 370 40 350 56 346
+        C62 328 84 320 102 328
+        C118 318 140 324 148 340
+        C164 344 172 362 162 376
+        C168 392 154 408 136 408
+        C122 420 98 420 84 410
+        C64 416 44 404 42 384 Z" />
+
+      <path d="M40 364 C28 360 22 356 18 352 C26 358 32 362 40 364 Z" />
+      <path d="M58 338 C50 328 46 322 44 316 C52 324 56 330 58 338 Z" />
+    </g>
+
+
+    <g class="sway-mid" fill="currentColor" opacity="0.78">
+      <path d="
+        M64 484
+        C54 472 60 454 76 450
+        C82 436 102 430 116 438
+        C130 432 146 440 150 454
+        C164 460 166 478 156 490
+        C148 504 126 510 110 504
+        C94 514 72 508 66 494
+        C62 492 62 488 64 484 Z" />
+    </g>
+
+
+    <g class="sway-fast" fill="currentColor" opacity="0.72">
+      <path d="M294 422 C292 410 302 400 314 402 C324 396 336 404 334 416 C340 426 332 438 320 436 C308 442 294 434 294 422 Z" />
+    </g>
+
+
+    <use href="#looseLeaf" x="155" y="340" class="falling-leaf-1" />
+    <use href="#looseLeaf" x="108" y="400" class="falling-leaf-2" />
+  </g>
+</svg>
