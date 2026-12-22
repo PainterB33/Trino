@@ -4,7 +4,7 @@ Covers RNF-013: touch targets ≥ 48 dp, WCAG AA contrast, screen-reader
 labels, logical focus order, first identification in ≤ 2 taps, and a
 guided test with 3 people who identify a bird unaided.
 
-Status: **passed (informal device pass, 2026-02)** — Thomas ran the
+Status: **passed (informal device pass)** — the maintainer ran the
 TalkBack walkthrough, the tap count and a 3-person session on the
 debug build. Results below; the formal per-screen checklist was not
 exercised line-by-line, only the overall read/scroll/activate flow.
@@ -24,7 +24,7 @@ Decorative elements (nature line-art, spectrogram canvas, pending-panel
 glyphs, candidate thumbnails) intentionally carry no content
 description — adjacent text already conveys the information.
 
-## TalkBack protocol (Thomas, on device)
+## TalkBack protocol (on device)
 
 Enable TalkBack (Settings → Accessibility → TalkBack) and walk each
 screen with swipe navigation. Expected announcements:
@@ -82,7 +82,7 @@ For each participant record:
 
 Note anything they asked about or tapped that did nothing.
 
-## Results (Thomas, on device)
+## Results (on device)
 
 ### TalkBack walkthrough — PASS (informal)
 

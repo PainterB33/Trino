@@ -48,8 +48,6 @@ class FileAnalysisController
             val phase: Phase = Phase.IDLE,
             val failure: Failure? = null,
             val result: RecognitionResult? = null,
-            /** Inferences actually run (silent windows are excluded). */
-            val windowsAnalyzed: Int = 0,
             /**
              * New-species candidate for the reported result awaiting
              * the user's confirm tap; the discovery is written only
@@ -73,7 +71,6 @@ class FileAnalysisController
             job =
                 scope.launch {
                     val session = pipeline.newSession()
-                    var inferences = 0
                     var last: RecognitionResult? = null
                     var bestAccepted: Pair<Double, RecognitionResult>? = null
                     val pendingBySpecies = mutableMapOf<String, Discovery>()
@@ -91,7 +88,6 @@ class FileAnalysisController
                                 null -> Unit
                                 is ListeningPipeline.PipelineEvent.Silent -> Unit
                                 is ListeningPipeline.PipelineEvent.Inferred -> {
-                                    inferences++
                                     last = event.tick.result
                                     event.tick.confirmation.pendingDiscovery?.let { pending ->
                                         pendingBySpecies.putIfAbsent(pending.speciesCode, pending)
@@ -110,7 +106,6 @@ class FileAnalysisController
                             UiState(
                                 phase = Phase.DONE,
                                 result = result,
-                                windowsAnalyzed = inferences,
                                 pendingDiscovery = pendingFor(result, pendingBySpecies),
                             )
                     } catch (e: CancellationException) {

@@ -18,10 +18,13 @@ Bundled in the app under the SIL Open Font License 1.1 (license texts in
 
 ## Icons
 
-Interface icons in `app/app/src/main/res/drawable/` are derived from
-**Material Icons** (mic, menu book, flutter dash, lock, arrow back,
-play, pause, upload file), licensed under the Apache License 2.0.
+Standard interface glyphs (mic, menu book, flutter dash, lock, arrow
+back, play, pause, upload file) are derived from **Material Icons**,
+licensed under the Apache License 2.0.
 https://fonts.google.com/icons
+
+The nature decorations and navigation/album icons are original
+line-art created for this project (sources in `docs/design/nature/`).
 
 ## Datasets, photos and sounds
 

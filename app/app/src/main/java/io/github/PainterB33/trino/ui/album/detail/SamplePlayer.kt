@@ -25,7 +25,6 @@ class SamplePlayer(
     val state: StateFlow<State> = _state.asStateFlow()
 
     private var player: MediaPlayer? = null
-    private var cacheFile: File? = null
     private var assetPath: String? = null
 
     /** Toggles playback of [file] (path relative to `assets/species/`). */
@@ -62,7 +61,6 @@ class SamplePlayer(
         val staged =
             runCatching { stageToCache(file) }.getOrNull()
                 ?: return
-        cacheFile = staged
         assetPath = file
         player =
             runCatching {
@@ -112,7 +110,6 @@ class SamplePlayer(
     private fun releasePlayer() {
         player?.release()
         player = null
-        cacheFile = null
         assetPath = null
     }
 }
