@@ -69,6 +69,11 @@ synthetics 0.0%.
   negatives (insects, rain, motors in ESC-50) are still accepted as birds.
 - Confidence values are calibrated (ECE 0.015) but should not be read as
   field-verified probabilities.
+- **Training-data noise (minor):** a small number of training windows
+  may contain non-target sounds (low-frequency rumble, speech) because
+  windows were built from all detected events, including rejected
+  clusters. The effect on this model's metrics was judged negligible;
+  details and reuse warnings in `docs/DATA_CARD.md`.
 
 ## Ethics and provenance
 
