@@ -64,11 +64,16 @@ fun NatureFrame(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val tint = trinoColors.mist
+    val colors = trinoColors
+    // Each layer gets its own accent so the scene reads as several
+    // botanical elements instead of one flat mist wash.
+    val treeTint = colors.mist
+    val birdsTint = colors.aqua
+    val vineTint = colors.leaf
     Box(modifier) {
         AnimatedSceneLayer(
             res = R.drawable.nature_tree_anim,
-            tint = tint,
+            tint = treeTint,
             layerModifier =
                 Modifier
                     .align(Alignment.BottomEnd)
@@ -78,7 +83,7 @@ fun NatureFrame(
         )
         SceneLayer(
             res = R.drawable.nature_birds,
-            tint = tint,
+            tint = birdsTint,
             layerModifier =
                 Modifier
                     .align(BIRDS_BIAS)
@@ -89,7 +94,7 @@ fun NatureFrame(
         )
         AnimatedSceneLayer(
             res = R.drawable.nature_vine_anim,
-            tint = tint,
+            tint = vineTint,
             layerModifier =
                 Modifier
                     .align(Alignment.TopCenter)

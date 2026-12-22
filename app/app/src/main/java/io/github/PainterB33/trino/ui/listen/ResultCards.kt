@@ -61,7 +61,7 @@ fun RecognitionResultCards(
                 Text(
                     text = stringResource(R.string.candidates_header),
                     style = MaterialTheme.typography.labelLarge,
-                    color = trinoColors.mist,
+                    color = trinoColors.aqua,
                 )
                 result.candidates.forEach { candidate ->
                     CandidateCard(candidate, catalog, locale)
@@ -168,7 +168,7 @@ fun StateCard(
             Text(
                 text = message,
                 style = MaterialTheme.typography.bodyMedium,
-                color = colors.mist,
+                color = colors.paper,
             )
         }
     }

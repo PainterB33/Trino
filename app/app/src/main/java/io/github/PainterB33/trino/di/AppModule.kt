@@ -54,7 +54,6 @@ object AppModule {
             .databaseBuilder(context, TrinoDatabase::class.java, DEMO_DB_NAME)
             .addCallback(seedCallback)
             .build()
-            .also { seedCallback.database = it }
 
     @Provides
     @Singleton

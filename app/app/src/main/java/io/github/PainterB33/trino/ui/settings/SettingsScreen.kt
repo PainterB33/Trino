@@ -146,6 +146,7 @@ private fun DemoSection(
                         checkedTrackColor = colors.leaf,
                         checkedThumbColor = colors.onLeaf,
                         uncheckedTrackColor = colors.nightLine,
+                        uncheckedThumbColor = colors.mist,
                         uncheckedBorderColor = colors.mist,
                     ),
             )

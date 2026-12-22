@@ -80,7 +80,7 @@ fun ListenScreen(
                 Text(
                     text = stringResource(R.string.app_name),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = trinoColors.mist,
+                    color = trinoColors.paper,
                     modifier = Modifier.padding(TrinoSpacing.md),
                 )
             }
@@ -96,7 +96,7 @@ fun ListenScreen(
             Text(
                 text = stringResource(R.string.spectrogram_title),
                 style = MaterialTheme.typography.labelLarge,
-                color = trinoColors.mist,
+                color = trinoColors.aqua,
             )
             SpectrogramView(columns = controller.columns, modifier = Modifier.fillMaxWidth())
 
@@ -215,22 +215,23 @@ private fun MicPermissionDialogs(
 @Composable
 private fun StatusText(ui: ListenController.UiState) {
     val colors = trinoColors
-    val text =
+    val (text, color) =
         when {
             ui.phase == ListenController.Phase.FAILED ->
-                stringResource(R.string.mic_error, ui.failureReason ?: "?")
+                stringResource(R.string.mic_error, ui.failureReason ?: "?") to colors.clay
             ui.phase == ListenController.Phase.LISTENING && ui.silent ->
-                stringResource(R.string.no_signal_message)
+                stringResource(R.string.no_signal_message) to colors.sun
             ui.phase == ListenController.Phase.LISTENING ->
-                stringResource(R.string.listening_status)
-            ui.latestResult == null -> stringResource(R.string.listening_idle)
-            else -> ""
+                stringResource(R.string.listening_status) to colors.leaf
+            ui.latestResult == null ->
+                stringResource(R.string.listening_idle) to colors.paper
+            else -> "" to colors.mist
         }
     if (text.isNotEmpty()) {
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium,
-            color = colors.mist,
+            color = color,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )

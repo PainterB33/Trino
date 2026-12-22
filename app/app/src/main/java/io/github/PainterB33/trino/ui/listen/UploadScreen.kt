@@ -186,7 +186,7 @@ private fun AnalyzingContent() {
             Text(
                 text = stringResource(R.string.analyzing_file),
                 style = MaterialTheme.typography.bodyMedium,
-                color = trinoColors.mist,
+                color = trinoColors.paper,
             )
         }
     }
