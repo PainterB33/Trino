@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.PainterB33.trino.audio.MicSourceOverride
 import io.github.PainterB33.trino.core.AlbumRepository
+import io.github.PainterB33.trino.ui.theme.TrinoTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.io.File
@@ -45,7 +46,7 @@ class InferenceLogActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            TrinoTheme {
                 InferenceLogScreen(repository)
             }
         }

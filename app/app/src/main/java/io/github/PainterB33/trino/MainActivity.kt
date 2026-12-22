@@ -11,7 +11,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import io.github.PainterB33.trino.ui.listen.FileAnalysisController
 import io.github.PainterB33.trino.ui.listen.ListenController
 import io.github.PainterB33.trino.ui.listen.ListenScreen
-import io.github.PainterB33.trino.ui.theme.AppTheme
+import io.github.PainterB33.trino.ui.theme.TrinoTheme
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            AppTheme {
+            TrinoTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     ListenScreen(
                         controller = listenController,

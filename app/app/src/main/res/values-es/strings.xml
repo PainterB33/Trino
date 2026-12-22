@@ -32,4 +32,25 @@
     <string name="perm_denied_hint">Ajustes → Aplicaciones → Trino → Permisos → Micrófono.</string>
     <string name="perm_open_settings">Abrir ajustes</string>
     <string name="perm_close">Cerrar</string>
+
+    <!-- Catálogo de diseño (debug) -->
+    <string name="catalog_title">Catálogo de diseño</string>
+    <string name="catalog_subtitle">Cuaderno de campo nocturno — tokens y componentes</string>
+    <string name="catalog_colors">Colores</string>
+    <string name="catalog_typography">Tipografía</string>
+    <string name="catalog_spacing_shapes">Espaciado y formas</string>
+    <string name="catalog_components">Componentes</string>
+    <string name="catalog_buttons">Botones</string>
+    <string name="catalog_button_primary">Escuchar</string>
+    <string name="catalog_button_secondary">Analizar audio</string>
+    <string name="catalog_button_ghost">Descartar</string>
+    <string name="catalog_button_disabled">No disponible</string>
+    <string name="catalog_chips">Etiquetas</string>
+    <string name="catalog_chip_all">Todas</string>
+    <string name="catalog_chip_discovered">Descubiertas</string>
+    <string name="catalog_chip_pending">Pendientes</string>
+    <string name="catalog_confidence">Barra de confianza</string>
+    <string name="catalog_ficha">Ficha (tarjeta de espécimen)</string>
+    <string name="catalog_eyebrow">Notas de campo</string>
+    <string name="catalog_ficha_body">Una tarjeta de papel cálido con textura sutil: la superficie característica del álbum y las fichas de especie.</string>
 </resources>
