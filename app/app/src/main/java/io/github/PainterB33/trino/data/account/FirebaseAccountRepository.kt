@@ -106,6 +106,7 @@ class FirebaseAccountRepository
             auth?.signOut()
         }
 
+        @Suppress("TooGenericExceptionCaught") // auth boundary: anything unexpected -> UNKNOWN
         private suspend fun runAuth(block: suspend (FirebaseAuth) -> AuthResult): AuthResult =
             try {
                 val firebaseAuth = auth ?: return AuthResult.Failure(AuthError.UNAVAILABLE)
@@ -114,6 +115,10 @@ class FirebaseAccountRepository
                 AuthResult.Failure(AuthErrorMapper.map(e))
             } catch (e: GetCredentialException) {
                 AuthResult.Failure(AuthErrorMapper.map(e))
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                AuthResult.Failure(AuthError.UNKNOWN)
             }
 
         /**

@@ -49,7 +49,13 @@ class AccountSyncHandler
         }
 
         private suspend fun onSignedIn(uid: String) {
-            if (activeUid != uid) {
+            val previous = activeUid
+            if (previous != null && previous != uid) {
+                // Direct account switch without a SignedOut emission:
+                // the previous account's local rows must not linger.
+                database.albumDao().deleteOwnerData(previous)
+            }
+            if (previous != uid) {
                 database.albumDao().adoptOwnerData(SessionOwner.LOCAL_OWNER, uid)
             }
             activeUid = uid

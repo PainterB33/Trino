@@ -17,6 +17,7 @@ import dagger.assisted.AssistedInject
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.PainterB33.trino.data.account.AccountRepository
 import io.github.PainterB33.trino.data.account.AccountState
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -96,6 +97,8 @@ class SyncWorker
                 // Firebase not configured in this build: sync can never run.
                 Log.w(TAG, "sync unavailable: Firebase not configured", e)
                 Result.success()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.w(TAG, "sync failed (attempt ${runAttemptCount + 1})", e)
                 if (runAttemptCount >= MAX_ATTEMPTS) Result.success() else Result.retry()

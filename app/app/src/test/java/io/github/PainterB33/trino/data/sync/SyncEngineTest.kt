@@ -178,6 +178,27 @@ class SyncEngineTest {
         }
 
     @Test
+    fun pendingDiscoveryUploadsTheUnionValueNotTheLocalOne() =
+        runBlocking {
+            // Local pending discovery is newer; remote already has an
+            // older discoveredAt for the same species. The upload must
+            // carry the union (oldest) value — the rules reject a
+            // discoveredAt newer than the remote one.
+            repository.record(
+                listening("l-local", updatedAt = T2),
+                discovery(discoveredAt = T2, listeningId = "l-local", updatedAt = T2),
+            )
+            cloudStore.remoteDiscoveries =
+                listOf(discovery(discoveredAt = T0, listeningId = "l-remote", updatedAt = T1))
+
+            engine.syncNow(UID)
+
+            val uploaded = cloudStore.uploadedDiscoveries.single().second
+            assertEquals(T0, uploaded.discoveredAt)
+            assertEquals("l-remote", uploaded.listeningId)
+        }
+
+    @Test
     fun failedUploadKeepsRowsPendingAndRetriesCleanly() =
         runBlocking {
             repository.record(listening("l-1"), discovery(listeningId = "l-1"))

@@ -19,18 +19,19 @@ data class SyncReport(
 )
 
 /**
- * Room-first synchronization engine (ADR-004). [syncNow] uploads every
- * PENDING row of [ownerId] as an idempotent upsert and then merges the
- * remote collections back into Room:
+ * Room-first synchronization engine (ADR-004). [syncNow] runs three
+ * steps in a deliberate order:
  *
- * - Listenings: the newest `updatedAt` wins; a remote row only replaces
- *   local data when strictly newer. Logical deletes travel as ordinary
- *   `deleted` updates.
- * - Discoveries: union per species — the oldest `discoveredAt` (and the
- *   `listeningId` that produced it) is kept, `updatedAt` takes the max.
- *
- * Uploads happen before downloads so a pending local edit is never
- * overwritten by a stale remote copy within the same pass.
+ * 1. Remote discoveries merge into Room FIRST. The union keeps the
+ *    oldest `discoveredAt`, so a local PENDING discovery is corrected
+ *    to the union value before it is uploaded — the security rules
+ *    reject a `discoveredAt` newer than the remote one, and uploading
+ *    first would poison every later sync.
+ * 2. Every PENDING row of [ownerId] uploads as an idempotent
+ *    full-document upsert and is then marked SYNCED.
+ * 3. Remote listenings merge last: the newest `updatedAt` wins and a
+ *    remote row only replaces local data when strictly newer. Logical
+ *    deletes travel as ordinary `deleted` updates.
  */
 @Singleton
 class SyncEngine
@@ -42,13 +43,14 @@ class SyncEngine
         private val dao: AlbumDao get() = database.albumDao()
 
         suspend fun syncNow(ownerId: String): SyncReport {
+            val mergedDiscoveries = mergeRemoteDiscoveries(ownerId)
             val uploaded = uploadPending(ownerId)
-            val downloaded = downloadRemote(ownerId)
+            val downloadedListenings = mergeRemoteListenings(ownerId)
             return SyncReport(
                 uploadedListenings = uploaded.first,
                 uploadedDiscoveries = uploaded.second,
-                downloadedListenings = downloaded.first,
-                downloadedDiscoveries = downloaded.second,
+                downloadedListenings = downloadedListenings,
+                downloadedDiscoveries = mergedDiscoveries,
             )
         }
 
@@ -68,33 +70,38 @@ class SyncEngine
             return listenings to discoveries
         }
 
-        private suspend fun downloadRemote(ownerId: String): Pair<Int, Int> {
-            var listenings = 0
-            var discoveries = 0
+        private suspend fun mergeRemoteDiscoveries(ownerId: String): Int {
+            var merged = 0
+            cloudStore.downloadDiscoveries(ownerId).forEach { remote ->
+                val local = dao.discovery(ownerId, remote.speciesCode)?.toDomain()
+                val union = mergeDiscovery(ownerId, local, remote)
+                if (local == null || union != local) {
+                    dao.upsertDiscovery(union.toEntity())
+                    merged++
+                }
+            }
+            return merged
+        }
+
+        private suspend fun mergeRemoteListenings(ownerId: String): Int {
+            var merged = 0
             cloudStore.downloadListenings(ownerId).forEach { remote ->
                 val local = dao.listeningById(remote.id)?.toDomain()
                 if (local == null || remote.updatedAt.isAfter(local.updatedAt)) {
                     dao.upsertListening(
                         remote.copy(ownerId = ownerId).toEntity(),
                     )
-                    listenings++
+                    merged++
                 }
             }
-            cloudStore.downloadDiscoveries(ownerId).forEach { remote ->
-                val local = dao.discovery(ownerId, remote.speciesCode)?.toDomain()
-                val merged = mergeDiscovery(ownerId, local, remote)
-                if (local == null || merged != local) {
-                    dao.upsertDiscovery(merged.toEntity())
-                    discoveries++
-                }
-            }
-            return listenings to discoveries
+            return merged
         }
 
         /**
          * Union merge for one species: oldest `discoveredAt` wins (with
-         * its `listeningId`), newest `updatedAt` wins, and the row is
-         * marked SYNCED because it now matches the remote state.
+         * its `listeningId`), newest `updatedAt` wins. The result stays
+         * PENDING when the local row was pending so the corrected union
+         * is what gets uploaded next; otherwise it is SYNCED.
          */
         private fun mergeDiscovery(
             ownerId: String,
@@ -111,7 +118,12 @@ class SyncEngine
                 listeningId =
                     if (remoteIsOlder) remote.listeningId else local.listeningId,
                 updatedAt = maxOf(local.updatedAt, remote.updatedAt),
-                syncState = SyncState.SYNCED,
+                syncState =
+                    if (local.syncState == SyncState.PENDING) {
+                        SyncState.PENDING
+                    } else {
+                        SyncState.SYNCED
+                    },
             )
         }
     }
