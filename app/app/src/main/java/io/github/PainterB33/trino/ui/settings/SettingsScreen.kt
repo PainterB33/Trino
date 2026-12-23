@@ -71,16 +71,10 @@ fun SettingsScreen(
             modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = TrinoSpacing.md),
+                .padding(horizontal = TrinoSpacing.md)
+                .padding(top = TrinoSpacing.md),
         verticalArrangement = Arrangement.spacedBy(TrinoSpacing.lg),
     ) {
-        Text(
-            text = stringResource(R.string.nav_settings),
-            style = MaterialTheme.typography.headlineMedium,
-            color = trinoColors.paper,
-            modifier = Modifier.padding(top = TrinoSpacing.sm),
-        )
-
         LanguageSection(localeTag = localeTag, onSelect = ::selectLanguage)
 
         DemoSection(demoMode = demoMode, onToggle = { enabled ->
@@ -126,18 +120,12 @@ private fun DemoSection(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_demo_mode),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.paper,
-                )
-                Text(
-                    text = stringResource(R.string.demo_mode_body),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.mist,
-                )
-            }
+            Text(
+                text = stringResource(R.string.demo_mode_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.ink,
+                modifier = Modifier.weight(1f).padding(end = TrinoSpacing.md),
+            )
             Switch(
                 checked = demoMode,
                 onCheckedChange = onToggle,
@@ -162,8 +150,8 @@ private fun SettingsSection(
     Column(verticalArrangement = Arrangement.spacedBy(TrinoSpacing.xs)) {
         Text(
             text = stringResource(titleRes),
-            style = MaterialTheme.typography.labelLarge,
-            color = trinoColors.mist,
+            style = MaterialTheme.typography.titleMedium,
+            color = trinoColors.ink,
         )
         content()
     }

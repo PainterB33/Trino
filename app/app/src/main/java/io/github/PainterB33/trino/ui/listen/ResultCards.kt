@@ -60,8 +60,8 @@ fun RecognitionResultCards(
             is RecognitionResult.Accepted -> {
                 Text(
                     text = stringResource(R.string.candidates_header),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = trinoColors.aqua,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = trinoColors.ink,
                 )
                 result.candidates.forEach { candidate ->
                     CandidateCard(candidate, catalog, locale)

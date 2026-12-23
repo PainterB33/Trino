@@ -12,13 +12,14 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,21 +30,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.core.Discovery
@@ -58,32 +52,22 @@ import io.github.PainterB33.trino.ui.theme.TrinoSpacing
 import io.github.PainterB33.trino.ui.theme.trinoColors
 import kotlinx.coroutines.delay
 import java.util.Locale
+import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.sin
+import kotlin.random.Random
 
-private const val REVEAL_MS = 1100
-private const val HOLD_MS = 900L
-private const val SCRIM_ALPHA = 0.88f
-private const val TILT_DEGREES = -10f
-private const val MIN_SCALE = 0.82f
-private const val RING_FRACTION = 0.62f
-private const val RING_ALPHA = 0.5f
-private const val RING_WIDTH_DP = 2f
-private const val RING2_DELAY = 0.35f
-private const val RING2_FRACTION = 0.5f
-private const val RING2_ALPHA = 0.35f
-private const val RING2_WIDTH_DP = 1.2f
+private const val REVEAL_MS = 2200
+private const val HOLD_MS = 2200L
+private const val SCRIM_ALPHA = 0.90f
 private const val DEFAULT_ANIMATOR_SCALE = 1f
 private const val PHOTO_ASPECT = 4f / 3f
 private const val PHOTO_SAMPLE_SIZE = 2
 private val CARD_PADDING = TrinoSpacing.lg
 
 /**
- * The discovery moment: a night scrim with an ink-ring ripple while
- * the specimen ficha wipes in radially, tilts upright and the album
- * counter ticks up. The discovery row is already persisted before
- * this composable exists, so a force-close mid-animation loses
- * nothing. Honors the system animator duration scale — at 0 the
- * ficha appears fully revealed with no motion.
+ * The discovery moment: 3D card flip from unrevealed state, quick shrink & zoom
+ * expansion reveal with fireworks/sparkle particles celebrating the new species discovery.
  */
 @Composable
 fun DiscoveryCelebration(
@@ -118,7 +102,8 @@ fun DiscoveryCelebration(
             .fillMaxSize()
             .background(colors.night.copy(alpha = SCRIM_ALPHA)),
     ) {
-        InkRings(progress = progress.value)
+        CelebrationSparkles(progress = progress.value)
+
         CelebrationFicha(
             species = celebrationSpecies(discovery, catalog, album, locale),
             album = album,
@@ -128,6 +113,7 @@ fun DiscoveryCelebration(
                     .align(Alignment.Center)
                     .padding(CARD_PADDING),
         )
+
         TrinoButton(
             text = stringResource(R.string.discovery_done),
             onClick = onDismiss,
@@ -166,8 +152,6 @@ private fun CelebrationEffect(
         } else {
             progress.snapTo(1f)
         }
-        // Screen-reader users need time to reach the ficha: with touch
-        // exploration on, the overlay stays until «Done» is activated.
         if (!touchExploration) {
             delay(HOLD_MS)
             onDismiss()
@@ -175,31 +159,56 @@ private fun CelebrationEffect(
     }
 }
 
-/** Two expanding ink rings behind the ficha: the second lags a beat. */
-@Composable
-private fun BoxScope.InkRings(progress: Float) {
-    val colors = trinoColors
-    Canvas(Modifier.fillMaxSize()) {
-        drawInkRing(colors.mist, progress, RING_FRACTION, RING_ALPHA, RING_WIDTH_DP)
-        val lagged = ((progress - RING2_DELAY) / (1f - RING2_DELAY)).coerceIn(0f, 1f)
-        drawInkRing(colors.leaf, lagged, RING2_FRACTION, RING2_ALPHA, RING2_WIDTH_DP)
-    }
-}
+private data class SparkleParticle(
+    val angle: Float,
+    val distanceRatio: Float,
+    val radius: Float,
+    val isGold: Boolean,
+)
 
-private fun DrawScope.drawInkRing(
-    color: Color,
-    progress: Float,
-    fraction: Float,
-    alpha: Float,
-    widthDp: Float,
-) {
-    if (progress <= 0f) return
-    drawCircle(
-        color = color.copy(alpha = alpha * (1f - progress)),
-        radius = progress * max(size.width, size.height) * fraction,
-        center = center,
-        style = Stroke(width = widthDp.dp.toPx()),
-    )
+/** Animated celebratory sparkles and firework rays emitting from screen center. */
+@Composable
+private fun CelebrationSparkles(progress: Float) {
+    val colors = trinoColors
+    val particles = remember {
+        val rand = Random(42)
+        List(36) {
+            SparkleParticle(
+                angle = rand.nextFloat() * 2f * Math.PI.toFloat(),
+                distanceRatio = 0.3f + rand.nextFloat() * 0.7f,
+                radius = 3f + rand.nextFloat() * 7f,
+                isGold = rand.nextBoolean(),
+            )
+        }
+    }
+
+    if (progress > 0.2f) {
+        val burstProgress = ((progress - 0.2f) / 0.8f).coerceIn(0f, 1f)
+        Canvas(Modifier.fillMaxSize()) {
+            val maxR = max(size.width, size.height) * 0.5f
+            particles.forEach { p ->
+                val currentDist = burstProgress * maxR * p.distanceRatio
+                val alpha = (1f - burstProgress) * 0.9f
+                val x = center.x + cos(p.angle) * currentDist
+                val y = center.y + sin(p.angle) * currentDist
+                val particleColor = if (p.isGold) colors.sun else colors.aqua
+
+                drawCircle(
+                    color = particleColor.copy(alpha = alpha),
+                    radius = p.radius.dp.toPx() * (1f + burstProgress * 0.5f),
+                    center = Offset(x, y),
+                )
+            }
+
+            // Central ring pulse
+            drawCircle(
+                color = colors.leaf.copy(alpha = (1f - burstProgress) * 0.4f),
+                radius = burstProgress * maxR * 0.8f,
+                center = center,
+                style = Stroke(width = 2.dp.toPx()),
+            )
+        }
+    }
 }
 
 private data class CelebrationSpecies(
@@ -222,6 +231,12 @@ private fun celebrationSpecies(
     )
 }
 
+/**
+ * Smooth 3D card flip & zoom reveal:
+ * - 0f to 0.5f: Unrevealed card rotates 0° -> 90° and shrinks slightly (1.0 -> 0.65).
+ * - 0.5f: Midpoint edge-on view, card content flips to discovered bird details.
+ * - 0.5f to 1.0f: Discovered card rotates -90° -> 0° (upright, unmirrored) and zooms out big (0.65 -> 1.15 -> 1.0).
+ */
 @Composable
 private fun CelebrationFicha(
     species: CelebrationSpecies,
@@ -231,37 +246,91 @@ private fun CelebrationFicha(
 ) {
     val colors = trinoColors
     val discoveredCount by animateIntAsState(album.discoveredCount, label = "discoveredCount")
+
+    val isRevealed = progress >= 0.5f
+
+    val rotationY = if (!isRevealed) {
+        (progress / 0.5f) * 90f
+    } else {
+        (1f - (progress - 0.5f) / 0.5f) * -90f
+    }
+
+    val scale = if (!isRevealed) {
+        1f - (progress / 0.5f) * 0.35f
+    } else {
+        val rel = (progress - 0.5f) / 0.5f
+        if (rel < 0.6f) {
+            0.65f + (rel / 0.6f) * 0.5f // 0.65 -> 1.15 zoom
+        } else {
+            1.15f - ((rel - 0.6f) / 0.4f) * 0.15f // 1.15 -> 1.0
+        }
+    }
+
     FichaCard(
         modifier =
             modifier
-                .clip(RadialRevealShape(progress))
                 .graphicsLayer {
-                    rotationZ = (1f - progress) * TILT_DEGREES
-                    val scale = MIN_SCALE + (1f - MIN_SCALE) * progress
+                    this.rotationY = rotationY
                     scaleX = scale
                     scaleY = scale
+                    cameraDistance = 12f * density
                 },
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(TrinoSpacing.sm)) {
-            CelebrationPhoto(species.photoFile)
-            FichaHeader(
-                eyebrow = stringResource(R.string.discovery_celebration_eyebrow),
-                title = species.name,
-                meta =
-                    species.number?.let {
-                        stringResource(R.string.album_specimen_number, it)
-                    },
-            )
-            Text(
-                text =
-                    stringResource(
-                        R.string.album_progress,
-                        discoveredCount,
-                        album.totalCount,
-                    ),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.inkSoft,
-            )
+        if (!isRevealed) {
+            // Unrevealed initial card face
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = TrinoSpacing.lg),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(PHOTO_ASPECT)
+                        .clip(RoundedCornerShape(TrinoSpacing.xs))
+                        .background(colors.paperShade),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_lock),
+                        contentDescription = null,
+                        tint = colors.inkSoft,
+                        modifier = Modifier.size(48.dp),
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.album_pending),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = colors.ink,
+                )
+            }
+        } else {
+            // Discovered bird revealed card face (upright and non-mirrored)
+            Column(
+                verticalArrangement = Arrangement.spacedBy(TrinoSpacing.sm),
+            ) {
+                CelebrationPhoto(species.photoFile)
+                FichaHeader(
+                    eyebrow = stringResource(R.string.discovery_celebration_eyebrow),
+                    title = species.name,
+                    meta =
+                        species.number?.let {
+                            stringResource(R.string.album_specimen_number, it)
+                        },
+                )
+                Text(
+                    text =
+                        stringResource(
+                            R.string.album_progress,
+                            discoveredCount,
+                            album.totalCount,
+                        ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.inkSoft,
+                )
+            }
         }
     }
 }
@@ -281,28 +350,4 @@ private fun CelebrationPhoto(photoFile: String?) {
                     .clip(RoundedCornerShape(TrinoSpacing.xs)),
         )
     }
-}
-
-/**
- * Circular clip whose radius grows with [progress]: the ficha wipes
- * in from its center like ink spreading through paper.
- */
-private class RadialRevealShape(
-    private val progress: Float,
-) : Shape {
-    override fun createOutline(
-        size: Size,
-        layoutDirection: LayoutDirection,
-        density: Density,
-    ): Outline =
-        Outline.Generic(
-            Path().apply {
-                addOval(
-                    Rect(
-                        center = Offset(size.width / 2f, size.height / 2f),
-                        radius = progress * max(size.width, size.height),
-                    ),
-                )
-            },
-        )
 }

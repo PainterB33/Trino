@@ -2,12 +2,12 @@
     <string name="app_name">Trino</string>
 
     <!-- Listen screen -->
-    <string name="listen_start">Escuchar</string>
+    <string name="listen_start">Grabar Ave</string>
     <string name="listen_stop">Detener</string>
     <string name="listening_status">Escuchando… reproduce o imita un canto de ave</string>
     <string name="no_signal_message">No se escucha nada — acércate a la fuente</string>
-    <string name="listening_idle">Toca Escuchar y pon un canto de ave cerca del teléfono</string>
-    <string name="candidates_header">Candidatas principales</string>
+    <string name="listening_idle">¡¡¡Graba el canto de un ave y descubre cosas sobre ella!!!</string>
+    <string name="candidates_header">Aves que pueden coincidir con el canto:</string>
     <string name="spectrogram_title">Espectrograma</string>
     <string name="uncertain_message">Aún no estoy seguro — sigue escuchando</string>
     <string name="not_bird_message">Eso no parece un ave</string>

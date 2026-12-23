@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import io.github.PainterB33.trino.R
@@ -38,25 +39,25 @@ fun CreditsScreen(
             modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = TrinoSpacing.md),
+                .padding(horizontal = TrinoSpacing.md)
+                .padding(top = TrinoSpacing.sm),
         verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(TrinoSpacing.xs),
-            modifier = Modifier.padding(top = TrinoSpacing.sm),
         ) {
             IconButton(onClick = onBack) {
                 Icon(
                     painter = painterResource(R.drawable.ic_arrow_back),
                     contentDescription = stringResource(R.string.detail_back),
-                    tint = colors.paper,
+                    tint = colors.ink,
                 )
             }
             Text(
                 text = stringResource(R.string.credits_title),
-                style = MaterialTheme.typography.headlineMedium,
-                color = colors.paper,
+                style = MaterialTheme.typography.titleLarge,
+                color = colors.ink,
             )
         }
 
@@ -77,13 +78,13 @@ private fun CreditSection(
     Column(verticalArrangement = Arrangement.spacedBy(TrinoSpacing.xxs)) {
         Text(
             text = stringResource(titleRes),
-            style = MaterialTheme.typography.labelLarge,
-            color = colors.leaf,
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.leafDeep,
         )
         Text(
             text = stringResource(bodyRes),
             style = MaterialTheme.typography.bodyMedium,
-            color = colors.mist,
+            color = Color(0xFF222222),
             modifier = Modifier.fillMaxWidth(),
         )
     }

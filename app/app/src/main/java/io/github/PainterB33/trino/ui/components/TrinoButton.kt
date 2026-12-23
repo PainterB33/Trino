@@ -44,10 +44,10 @@ fun TrinoButton(
                 shape = MaterialTheme.shapes.medium,
                 colors =
                     ButtonDefaults.buttonColors(
-                        containerColor = colors.leaf,
-                        contentColor = colors.onLeaf,
-                        disabledContainerColor = colors.leaf.copy(alpha = DISABLED_ALPHA),
-                        disabledContentColor = colors.onLeaf.copy(alpha = DISABLED_ALPHA),
+                        containerColor = colors.leafDeep,
+                        contentColor = androidx.compose.ui.graphics.Color.White,
+                        disabledContainerColor = colors.leafDeep.copy(alpha = DISABLED_ALPHA),
+                        disabledContentColor = androidx.compose.ui.graphics.Color.White.copy(alpha = DISABLED_ALPHA),
                     ),
                 contentPadding = contentPadding,
             ) { label() }

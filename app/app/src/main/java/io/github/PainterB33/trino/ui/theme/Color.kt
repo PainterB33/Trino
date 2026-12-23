@@ -6,9 +6,9 @@ import androidx.compose.ui.graphics.Color
 // warm paper cards, and vivid tropical accents — leaf green, hummingbird
 // aqua, sun amber and coral clay.
 
-val Night = Color(0xFF0A2A1C)
+val Night = Color(0xFFD4EED8)
 val NightRaised = Color(0xFF11402A)
-val NightSunken = Color(0xFF062015)
+val NightSunken = Color(0xFFC0E0C5)
 val NightLine = Color(0xFF1E5238)
 
 val Paper = Color(0xFFF5EEDC)
@@ -21,8 +21,8 @@ val InkSoft = Color(0xFF47604F)
 val Mist = Color(0xFF9FD3AE)
 val MistDeep = Color(0xFF55705F)
 
-val Leaf = Color(0xFF4FC46A)
-val LeafDeep = Color(0xFF2E8B57)
+val Leaf = Color(0xFF6EE787)
+val LeafDeep = Color(0xFF16522E)
 val LeafInk = Color(0xFF0C2B18)
 
 val Sun = Color(0xFFF4B63F)
