@@ -82,6 +82,13 @@ private fun SignedOutAccountForm(
             keyboardType = KeyboardType.Password,
             password = true,
         )
+        ui.error?.let { error ->
+            Text(
+                text = stringResource(error.messageRes()),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
         TrinoButton(
             text = stringResource(R.string.account_sign_in),
             onClick = { controller.signInWithEmail(email, password) },
@@ -96,15 +103,6 @@ private fun SignedOutAccountForm(
             modifier = Modifier.fillMaxWidth(),
         )
         GoogleSignInButton(ui = ui, controller = controller)
-    }
-
-    ui.error?.let { error ->
-        Text(
-            text = stringResource(error.messageRes()),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.padding(top = TrinoSpacing.xs),
-        )
     }
 }
 
@@ -182,6 +180,8 @@ private fun AccountTextField(
                 focusedLabelColor = colors.leaf,
                 unfocusedLabelColor = colors.mist,
                 cursorColor = colors.leaf,
+                focusedTextColor = colors.ink,
+                unfocusedTextColor = colors.ink,
             ),
         modifier = Modifier.fillMaxWidth(),
     )
