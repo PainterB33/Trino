@@ -24,9 +24,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.PainterB33.trino.R
-import io.github.PainterB33.trino.ui.theme.trinoColors
+import io.github.PainterB33.trino.ui.theme.LeafInk
 
 private const val SCENE_ASPECT = 390f / 844f
+private const val SCENE_TINT_ALPHA = 0.40f
+private val SceneTint = LeafInk.copy(alpha = SCENE_TINT_ALPHA)
 private val TREE_WIDTH = 240.dp
 private val TREE_OFFSET_X = 16.dp
 private val TREE_OFFSET_Y = 150.dp
@@ -64,12 +66,11 @@ fun NatureFrame(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val colors = trinoColors
-    // Each layer gets its own accent so the scene reads as several
-    // botanical elements instead of one flat mist wash.
-    val treeTint = colors.mist
-    val birdsTint = colors.aqua
-    val vineTint = colors.leaf
+    // All background SVG layers share one dark-green tint at medium
+    // transparency so they read crisply on the light page background.
+    val treeTint = SceneTint
+    val birdsTint = SceneTint
+    val vineTint = SceneTint
     Box(modifier) {
         AnimatedSceneLayer(
             res = R.drawable.nature_tree_anim,

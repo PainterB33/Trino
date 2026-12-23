@@ -2,14 +2,18 @@ package io.github.PainterB33.trino.ui.listen
 
 import android.app.Activity
 import android.content.Context
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -18,10 +22,13 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -30,7 +37,6 @@ import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.ui.KeepScreenOn
 import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.components.NatureFrame
-import io.github.PainterB33.trino.ui.components.TrinoButton
 import io.github.PainterB33.trino.ui.permission.MicPermissionDeniedDialog
 import io.github.PainterB33.trino.ui.permission.MicPermissionFlow
 import io.github.PainterB33.trino.ui.permission.MicPermissionRationaleDialog
@@ -44,8 +50,8 @@ import io.github.PainterB33.trino.ui.theme.trinoColors
 import java.util.Locale
 
 /**
- * Listen tab: microphone capture only — start/stop button, live
- * spectrogram and the recognition cards. File analysis lives on the
+ * Listen tab: microphone capture only — floating record button, live
+ * spectrogram and recognition cards. File analysis lives on the
  * separate upload tab so the two result sets never mix.
  */
 @Composable
@@ -61,48 +67,45 @@ fun ListenScreen(
     KeepScreenOnWhileListening(ui.phase)
 
     NatureFrame(modifier.fillMaxSize()) {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = TrinoSpacing.md),
-            verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
-        ) {
-            Surface(
+        Box(Modifier.fillMaxSize()) {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = TrinoSpacing.md)
+                    .padding(bottom = 88.dp),
+                verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
+            ) {
+                WelcomeHeader()
+
+                StatusText(ui)
+
+                Text(
+                    text = stringResource(R.string.spectrogram_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = trinoColors.ink,
+                    modifier = Modifier.padding(top = TrinoSpacing.xs),
+                )
+
+                SpectrogramView(columns = controller.columns, modifier = Modifier.fillMaxWidth())
+
+                // Discovery confirm card appears BELOW the spectrogram and ABOVE candidates
+                PendingDiscoveryCard(ui, albumUi, locale, controller)
+
+                ui.latestResult?.let { result ->
+                    RecognitionResultCards(result, catalog, locale)
+                }
+            }
+
+            // Floating bottom record button
+            ListenControls(
+                ui = ui,
+                controller = controller,
                 modifier =
                     Modifier
-                        .fillMaxWidth()
-                        .padding(top = TrinoSpacing.sm),
-                shape = MaterialTheme.shapes.medium,
-                color = trinoColors.nightRaised,
-                border = BorderStroke(1.dp, trinoColors.nightLine),
-            ) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = trinoColors.paper,
-                    modifier = Modifier.padding(TrinoSpacing.md),
-                )
-            }
-
-            ListenControls(ui, controller)
-
-            StatusText(ui)
-
-            // The confirm card must stay near the top: below the
-            // spectrogram + result cards it was clipped off-screen.
-            PendingDiscoveryCard(ui, albumUi, locale, controller)
-
-            Text(
-                text = stringResource(R.string.spectrogram_title),
-                style = MaterialTheme.typography.labelLarge,
-                color = trinoColors.aqua,
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = TrinoSpacing.md),
             )
-            SpectrogramView(columns = controller.columns, modifier = Modifier.fillMaxWidth())
-
-            ui.latestResult?.let { result ->
-                RecognitionResultCards(result, catalog, locale)
-            }
         }
 
         ui.celebration?.let { discovery ->
@@ -115,6 +118,20 @@ fun ListenScreen(
             )
         }
     }
+}
+
+@Composable
+private fun WelcomeHeader() {
+    Text(
+        text = stringResource(R.string.listening_idle),
+        style = MaterialTheme.typography.titleLarge,
+        color = trinoColors.ink,
+        textAlign = TextAlign.Start,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(top = TrinoSpacing.md, bottom = TrinoSpacing.xs),
+    )
 }
 
 @Composable
@@ -138,11 +155,12 @@ private fun PendingDiscoveryCard(
     }
 }
 
-/** Start/stop button plus the mic-permission flow it triggers. */
+/** Floating start/stop record button plus the mic-permission flow it triggers. */
 @Composable
 private fun ListenControls(
     ui: ListenController.UiState,
     controller: ListenController,
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val micGranted = hasMicPermission()
@@ -153,24 +171,42 @@ private fun ListenControls(
             if (granted) controller.start()
         }
 
-    TrinoButton(
-        text =
-            stringResource(
-                if (ui.phase == ListenController.Phase.LISTENING) {
-                    R.string.listen_stop
-                } else {
-                    R.string.listen_start
-                },
-            ),
+    val isListening = ui.phase == ListenController.Phase.LISTENING
+    val buttonColor = if (isListening) RecordButtonActive else RecordButtonIdle
+    val textRes = if (isListening) R.string.listen_stop else R.string.listen_start
+    val iconRes = if (isListening) R.drawable.ic_stop else R.drawable.ic_play
+
+    Surface(
         onClick = {
             when {
-                ui.phase == ListenController.Phase.LISTENING -> controller.stop()
+                isListening -> controller.stop()
                 micGranted -> controller.start()
                 else -> permissionFlow.request()
             }
         },
-        modifier = Modifier.fillMaxWidth(),
-    )
+        modifier = modifier.heightIn(min = 52.dp),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = buttonColor,
+        shadowElevation = 8.dp,
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TrinoSpacing.sm),
+            modifier = Modifier.padding(horizontal = TrinoSpacing.xl, vertical = TrinoSpacing.md),
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size(24.dp),
+            )
+            Text(
+                text = stringResource(textRes),
+                style = MaterialTheme.typography.titleMedium,
+                color = Color.White,
+            )
+        }
+    }
 
     MicPermissionDialogs(
         flow = permissionFlow,
@@ -218,22 +254,26 @@ private fun StatusText(ui: ListenController.UiState) {
     val (text, color) =
         when {
             ui.phase == ListenController.Phase.FAILED ->
-                stringResource(R.string.mic_error, ui.failureReason ?: "?") to colors.clay
+                stringResource(R.string.mic_error, ui.failureReason ?: "?") to colors.clayDeep
             ui.phase == ListenController.Phase.LISTENING && ui.silent ->
-                stringResource(R.string.no_signal_message) to colors.sun
+                stringResource(R.string.no_signal_message) to colors.sunDeep
             ui.phase == ListenController.Phase.LISTENING ->
-                stringResource(R.string.listening_status) to colors.leaf
-            ui.latestResult == null ->
-                stringResource(R.string.listening_idle) to colors.paper
-            else -> "" to colors.mist
+                stringResource(R.string.listening_status) to colors.onLeaf
+            else -> "" to colors.ink
         }
     if (text.isNotEmpty()) {
         Text(
             text = text,
-            style = MaterialTheme.typography.bodyMedium,
+            style =
+                MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                ),
             color = color,
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Start,
             modifier = Modifier.fillMaxWidth(),
         )
     }
 }
+
+private val RecordButtonIdle = Color(0xFFD32F2F)
+private val RecordButtonActive = Color(0xFFE57373)

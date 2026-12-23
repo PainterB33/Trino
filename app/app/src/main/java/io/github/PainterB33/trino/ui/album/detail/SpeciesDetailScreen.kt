@@ -65,7 +65,8 @@ fun SpeciesDetailScreen(
             modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = TrinoSpacing.md),
+                .padding(horizontal = TrinoSpacing.md)
+                .padding(top = TrinoSpacing.sm),
         verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
     ) {
         DetailTopBar(entry = entry, onBack = onBack)
@@ -102,14 +103,14 @@ private fun DetailTopBar(
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_back),
                 contentDescription = stringResource(R.string.detail_back),
-                tint = colors.paper,
+                tint = colors.leafDeep,
             )
         }
         if (entry != null) {
             Text(
                 text = stringResource(R.string.album_specimen_number, entry.number),
                 style = MaterialTheme.typography.labelLarge,
-                color = colors.mist,
+                color = colors.inkSoft,
             )
         }
     }

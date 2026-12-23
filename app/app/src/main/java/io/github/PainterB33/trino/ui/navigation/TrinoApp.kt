@@ -29,6 +29,7 @@ import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.album.AlbumScreen
 import io.github.PainterB33.trino.ui.album.detail.SpeciesDetailScreen
+import io.github.PainterB33.trino.ui.components.TrinoTopBar
 import io.github.PainterB33.trino.ui.listen.FileAnalysisController
 import io.github.PainterB33.trino.ui.listen.ListenController
 import io.github.PainterB33.trino.ui.listen.ListenScreen
@@ -99,6 +100,7 @@ fun TrinoApp(screens: TrinoScreens) {
 
     Scaffold(
         containerColor = colors.night,
+        topBar = { TrinoTopBar() },
         bottomBar = {
             TrinoBottomBar(
                 currentRoute = currentRoute,

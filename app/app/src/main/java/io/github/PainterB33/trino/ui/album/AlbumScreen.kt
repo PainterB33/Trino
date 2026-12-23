@@ -101,12 +101,12 @@ private fun AlbumHeader(
         Text(
             text = stringResource(R.string.album_title),
             style = MaterialTheme.typography.headlineMedium,
-            color = colors.paper,
+            color = colors.ink,
         )
         Text(
             text = stringResource(R.string.album_progress, discovered, total),
             style = MaterialTheme.typography.bodyMedium,
-            color = colors.mist,
+            color = colors.inkSoft,
         )
     }
 }
