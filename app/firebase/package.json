@@ -1,0 +1,13 @@
+{
+  "name": "trino-firebase-rules",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rules": "firebase emulators:exec --only firestore --project demo-trino \"node --test test/\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0",
+    "firebase-tools": "16.0.1"
+  }
+}

@@ -35,6 +35,12 @@ local.properties
 # Notebooks outputs are stripped by nbstripout anyway
 .ipynb_checkpoints/
 
+# Firebase emulator output and Node deps
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+node_modules/
+
 # OS / IDE
 .DS_Store
 Thumbs.db

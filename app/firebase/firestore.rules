@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validListening(data, listeningId, uid, prevUpdatedAt) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'speciesCode', 'timestamp', 'confidence',
+          'origin', 'modelVersion', 'durationMs', 'deleted',
+          'updatedAt', 'syncState'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'speciesCode', 'timestamp', 'confidence',
+          'origin', 'lat', 'lon', 'modelVersion', 'durationMs',
+          'deleted', 'updatedAt', 'syncState'
+        ])
+        && data.id is string && data.id == listeningId
+        && data.ownerId is string && data.ownerId == uid
+        && data.speciesCode is string
+        && data.speciesCode.matches('^[a-z0-9]{5,8}$')
+        && data.timestamp is timestamp
+        && data.confidence is number
+        && data.confidence >= 0 && data.confidence <= 1
+        && data.origin in ['MIC', 'FILE', 'DEMO']
+        && data.keys().hasAny(['lat']) == data.keys().hasAny(['lon'])
+        && (!data.keys().hasAny(['lat'])
+            || (data.lat is number && data.lat >= -90 && data.lat <= 90))
+        && (!data.keys().hasAny(['lon'])
+            || (data.lon is number && data.lon >= -180 && data.lon <= 180))
+        && data.modelVersion is string
+        && data.modelVersion.size() >= 1 && data.modelVersion.size() <= 64
+        && data.durationMs is int
+        && data.durationMs >= 0 && data.durationMs <= 86400000
+        && data.deleted is bool
+        && data.updatedAt is timestamp
+        && (prevUpdatedAt == null || data.updatedAt >= prevUpdatedAt)
+        && data.syncState is string && data.syncState.size() <= 32;
+    }
+
+    function validDiscovery(data, speciesCode, uid, prevDiscoveredAt) {
+      return data.keys().hasAll([
+          'ownerId', 'speciesCode', 'discoveredAt',
+          'listeningId', 'syncState'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'speciesCode', 'discoveredAt',
+          'listeningId', 'syncState'
+        ])
+        && data.ownerId is string && data.ownerId == uid
+        && data.speciesCode is string
+        && data.speciesCode.matches('^[a-z0-9]{5,8}$')
+        && data.speciesCode == speciesCode
+        && data.discoveredAt is timestamp
+        && data.discoveredAt <= request.time
+        && (prevDiscoveredAt == null || data.discoveredAt <= prevDiscoveredAt)
+        && data.listeningId is string
+        && data.listeningId.size() >= 1 && data.listeningId.size() <= 64
+        && data.syncState is string && data.syncState.size() <= 32;
+    }
+
+    match /users/{uid} {
+      match /listenings/{listeningId} {
+        allow get, list: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && validListening(request.resource.data, listeningId, uid, null);
+        allow update: if isOwner(uid)
+          && validListening(
+            request.resource.data, listeningId, uid, resource.data.updatedAt);
+        allow delete: if isOwner(uid);
+      }
+
+      match /discoveries/{speciesCode} {
+        allow get, list: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && validDiscovery(request.resource.data, speciesCode, uid, null);
+        allow update: if isOwner(uid)
+          && validDiscovery(
+            request.resource.data, speciesCode, uid, resource.data.discoveredAt);
+        allow delete: if isOwner(uid);
+      }
+    }
+  }
+}
