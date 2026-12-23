@@ -1,12 +1,19 @@
 package io.github.PainterB33.trino.ui.settings
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -16,12 +23,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.data.account.AccountState
 import io.github.PainterB33.trino.data.account.AccountUser
@@ -112,15 +122,37 @@ private fun GoogleSignInButton(
     controller: AccountController,
 ) {
     val context = LocalContext.current
-    TrinoButton(
-        text = stringResource(R.string.account_google),
+    val colors = trinoColors
+    OutlinedButton(
         onClick = {
             context.findActivity()?.let(controller::signInWithGoogle)
         },
-        variant = TrinoButtonVariant.SECONDARY,
         enabled = !ui.busy,
-        modifier = Modifier.fillMaxWidth(),
-    )
+        modifier = Modifier.fillMaxWidth().heightIn(min = GOOGLE_BUTTON_MIN_HEIGHT),
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(GOOGLE_BUTTON_BORDER, colors.sun),
+        colors =
+            ButtonDefaults.outlinedButtonColors(
+                contentColor = colors.sun,
+                disabledContentColor = colors.mist.copy(alpha = DISABLED_ALPHA),
+            ),
+        contentPadding = PaddingValues(horizontal = TrinoSpacing.lg, vertical = TrinoSpacing.sm),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(TrinoSpacing.xs),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_google),
+                contentDescription = null,
+                modifier = Modifier.size(GOOGLE_ICON_SIZE),
+            )
+            Text(
+                text = stringResource(R.string.account_google),
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
+    }
 }
 
 @Composable
@@ -195,6 +227,11 @@ private fun AccountBody(textRes: Int) {
         color = trinoColors.ink,
     )
 }
+
+private val GOOGLE_ICON_SIZE = 18.dp
+private val GOOGLE_BUTTON_MIN_HEIGHT = 48.dp
+private val GOOGLE_BUTTON_BORDER = 1.5.dp
+private const val DISABLED_ALPHA = 0.38f
 
 private fun AuthError.messageRes(): Int =
     when (this) {

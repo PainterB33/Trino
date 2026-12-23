@@ -2,6 +2,7 @@ package io.github.PainterB33.trino.ui.album
 
 import io.github.PainterB33.trino.core.AlbumRepository
 import io.github.PainterB33.trino.core.AlbumSpec
+import io.github.PainterB33.trino.data.account.SessionOwner
 import io.github.PainterB33.trino.data.preferences.SettingsStore
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
 import io.github.PainterB33.trino.data.species.SpeciesInfo
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -32,6 +34,7 @@ class AlbumController
         modelMeta: ModelMeta,
         private val catalog: SpeciesCatalog,
         private val settings: SettingsStore,
+        private val sessionOwner: SessionOwner,
     ) {
         /** One grid cell: catalog position + discovery state. */
         data class AlbumEntry(
@@ -63,9 +66,14 @@ class AlbumController
         val demoMode: StateFlow<Boolean> =
             settings.demoMode.stateIn(scope, SharingStarted.Eagerly, false)
 
+        @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+        private fun observeOwnerDiscoveries() =
+            sessionOwner.ownerId
+                .flatMapLatest { ownerId -> repository.observeDiscoveries(ownerId) }
+
         init {
             scope.launch {
-                repository.observeDiscoveries(OWNER_ID).collect { discoveries ->
+                observeOwnerDiscoveries().collect { discoveries ->
                     _ui.value =
                         buildState(
                             discoveries.associate { it.speciesCode to it.discoveredAt },
@@ -90,9 +98,5 @@ class AlbumController
                 discoveredCount = entries.count { it.discovered },
                 totalCount = entries.size,
             )
-        }
-
-        private companion object {
-            const val OWNER_ID = "local"
         }
     }

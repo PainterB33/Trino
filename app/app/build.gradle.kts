@@ -140,6 +140,10 @@ dependencies {
     // No Firebase BoM: it forces firebase-auth 25.x which needs Kotlin 2.4;
     // auth is pinned in the catalog instead.
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)

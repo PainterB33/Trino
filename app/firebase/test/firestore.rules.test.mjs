@@ -42,10 +42,12 @@ function validListening(overrides = {}) {
   return {
     id: LISTENING_ID,
     ownerId: OWNER,
+    outcome: 'ACCEPTED',
     speciesCode: 'turdus',
     timestamp: PAST,
     confidence: 0.9,
     origin: 'MIC',
+    inferenceMs: 12.5,
     modelVersion: 'model-v1',
     durationMs: 5000,
     deleted: false,
@@ -61,6 +63,7 @@ function validDiscovery(overrides = {}) {
     speciesCode: 'turdus',
     discoveredAt: PAST,
     listeningId: LISTENING_ID,
+    updatedAt: PAST,
     syncState: 'pending',
     ...overrides,
   };
@@ -101,6 +104,18 @@ describe('listenings', () => {
     await assertSucceeds(setDoc(ref, validListening({ lat: 4.71, lon: -74.07 })));
   });
 
+  it('allows nullable outcome fields for non-accepted listenings', async () => {
+    const ref = listeningRef(OWNER, 'uncertain-1');
+    const payload = validListening({
+      id: 'uncertain-1',
+      outcome: 'UNCERTAIN',
+      speciesCode: null,
+      confidence: null,
+    });
+    delete payload.inferenceMs;
+    await assertSucceeds(setDoc(ref, payload));
+  });
+
   it('denies another authenticated user all operations', async () => {
     await assertSucceeds(setDoc(listeningRef(OWNER), validListening()));
     const other = testEnv.authenticatedContext(OTHER).firestore();
@@ -129,9 +144,11 @@ describe('listenings', () => {
 
   it('rejects invalid field values', async () => {
     const cases = [
+      { outcome: 'MAYBE' },
       { speciesCode: 'BAD!' },
       { speciesCode: 'ab' },
       { speciesCode: 'waytoolongcode' },
+      { speciesCode: 'has_underscore' },
       { confidence: 1.5 },
       { confidence: -0.1 },
       { confidence: 'high' },
@@ -139,6 +156,10 @@ describe('listenings', () => {
       { lat: 91 },
       { lon: -181 },
       { lat: 4.7 },
+      { lat: null, lon: -74.07 },
+      { lat: 4.71, lon: null },
+      { inferenceMs: -1 },
+      { inferenceMs: 'fast' },
       { durationMs: -5 },
       { durationMs: 1.5 },
       { deleted: 'yes' },
@@ -190,6 +211,21 @@ describe('discoveries', () => {
 
   it('rejects discoveredAt in the future', async () => {
     await assertFails(setDoc(discoveryRef(OWNER, 'turdus'), validDiscovery({ discoveredAt: FUTURE })));
+  });
+
+  it('requires updatedAt and rejects it moving backwards', async () => {
+    const missing = validDiscovery();
+    delete missing.updatedAt;
+    await assertFails(setDoc(discoveryRef(OWNER, 'turdus'), missing));
+
+    const ref = discoveryRef(OWNER, 'turdus');
+    await assertSucceeds(setDoc(ref, validDiscovery()));
+    await assertFails(
+      updateDoc(ref, { updatedAt: new Date('2025-12-31T00:00:00.000Z') }),
+    );
+    await assertSucceeds(
+      updateDoc(ref, { updatedAt: new Date('2026-01-03T00:00:00.000Z') }),
+    );
   });
 
   it('does not allow discoveredAt to move to a later date', async () => {
