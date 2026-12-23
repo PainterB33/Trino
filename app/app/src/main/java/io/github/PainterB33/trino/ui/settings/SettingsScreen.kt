@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.data.preferences.AppLocaleStore
 import io.github.PainterB33.trino.data.preferences.SettingsStore
+import io.github.PainterB33.trino.ui.account.AccountController
 import io.github.PainterB33.trino.ui.components.TrinoButton
 import io.github.PainterB33.trino.ui.components.TrinoButtonVariant
 import io.github.PainterB33.trino.ui.components.TrinoChip
@@ -44,6 +45,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun SettingsScreen(
     settingsStore: SettingsStore,
+    accountController: AccountController,
     onCreditsClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -76,6 +78,8 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(TrinoSpacing.lg),
     ) {
         LanguageSection(localeTag = localeTag, onSelect = ::selectLanguage)
+
+        AccountSection(controller = accountController)
 
         DemoSection(demoMode = demoMode, onToggle = { enabled ->
             scope.launch { settingsStore.setDemoMode(enabled) }
@@ -143,11 +147,15 @@ private fun DemoSection(
 }
 
 @Composable
-private fun SettingsSection(
+internal fun SettingsSection(
     titleRes: Int,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(TrinoSpacing.xs)) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(TrinoSpacing.xs),
+    ) {
         Text(
             text = stringResource(titleRes),
             style = MaterialTheme.typography.titleMedium,
@@ -166,7 +174,7 @@ private enum class LanguageOption(
     SPANISH("es", R.string.lang_es),
 }
 
-private tailrec fun Context.findActivity(): Activity? =
+internal tailrec fun Context.findActivity(): Activity? =
     when (this) {
         is Activity -> this
         is ContextWrapper -> baseContext.findActivity()

@@ -97,6 +97,30 @@
     <string name="settings_demo_mode">Modo demo</string>
     <string name="demo_mode_body">Explora la app con datos de ejemplo. Tu álbum real nunca se toca.</string>
     <string name="demo_banner">Modo demo — datos de ejemplo</string>
+
+    <!-- Cuenta (sincronización opcional en la nube) -->
+    <string name="settings_account">Cuenta</string>
+    <string name="account_body">Opcional — sincroniza tu álbum entre dispositivos. Todo funciona igual sin cuenta.</string>
+    <string name="account_email_hint">Correo</string>
+    <string name="account_password_hint">Contraseña</string>
+    <string name="account_sign_in">Iniciar sesión</string>
+    <string name="account_sign_up">Crear cuenta</string>
+    <string name="account_google">Continuar con Google</string>
+    <string name="account_sign_out">Cerrar sesión</string>
+    <string name="account_signed_in_as">Sesión iniciada como %1$s</string>
+    <string name="account_signed_in">Sesión iniciada</string>
+    <string name="account_unavailable">Las cuentas en la nube no están disponibles en esta compilación.</string>
+    <string name="account_error_invalid_email">Ese correo no parece válido</string>
+    <string name="account_error_invalid_credentials">Correo o contraseña incorrectos</string>
+    <string name="account_error_email_in_use">Ese correo ya tiene cuenta — intenta iniciar sesión</string>
+    <string name="account_error_weak_password">La contraseña es muy débil (mínimo 6 caracteres)</string>
+    <string name="account_error_different_method">Este correo está registrado con otro método — prueba con Google</string>
+    <string name="account_error_network">Sin conexión a internet — inténtalo más tarde</string>
+    <string name="account_error_too_many">Demasiados intentos — inténtalo más tarde</string>
+    <string name="account_error_cancelled">Inicio de sesión cancelado</string>
+    <string name="account_error_no_credential">No se encontró una cuenta de Google en este dispositivo</string>
+    <string name="account_error_unavailable">Servicio de cuenta no disponible</string>
+    <string name="account_error_unknown">Algo salió mal — inténtalo de nuevo</string>
     <string name="settings_credits">Créditos y licencias</string>
 
     <!-- Pantalla de créditos -->

@@ -10,6 +10,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import io.github.PainterB33.trino.data.preferences.AppLocaleStore
 import io.github.PainterB33.trino.data.preferences.SettingsStore
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
+import io.github.PainterB33.trino.ui.account.AccountController
 import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.listen.FileAnalysisController
 import io.github.PainterB33.trino.ui.listen.ListenController
@@ -34,6 +35,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var settingsStore: SettingsStore
+
+    @Inject
+    lateinit var accountController: AccountController
 
     /**
      * Applies the in-app language override on API < 33 (on 33+ the
@@ -64,6 +68,7 @@ class MainActivity : ComponentActivity() {
                             albumController = albumController,
                             speciesCatalog = speciesCatalog,
                             settingsStore = settingsStore,
+                            accountController = accountController,
                         ),
                 )
             }
