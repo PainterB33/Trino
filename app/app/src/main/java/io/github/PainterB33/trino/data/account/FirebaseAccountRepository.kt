@@ -118,7 +118,7 @@ class FirebaseAccountRepository
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                AuthResult.Failure(AuthError.UNKNOWN)
+                AuthResult.Failure(AuthErrorMapper.map(e))
             }
 
         /**
