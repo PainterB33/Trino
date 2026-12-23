@@ -16,7 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import io.github.PainterB33.trino.R
@@ -84,7 +83,7 @@ private fun CreditSection(
         Text(
             text = stringResource(bodyRes),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color(0xFF222222),
+            color = colors.ink,
             modifier = Modifier.fillMaxWidth(),
         )
     }

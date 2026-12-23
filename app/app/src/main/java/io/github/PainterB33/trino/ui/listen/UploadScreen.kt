@@ -92,9 +92,10 @@ fun UploadScreen(
             FloatingUploadButton(
                 isAnalyzing = ui.phase == FileAnalysisController.Phase.ANALYZING,
                 onClick = { picker.launch(arrayOf("audio/*")) },
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = TrinoSpacing.md),
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = TrinoSpacing.md),
             )
         }
 
@@ -106,9 +107,10 @@ fun UploadScreen(
 private fun UploadInfoSection() {
     val colors = trinoColors
     Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = TrinoSpacing.md),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(top = TrinoSpacing.md),
         shape = MaterialTheme.shapes.medium,
         color = colors.nightRaised,
         border = BorderStroke(1.dp, colors.nightLine),

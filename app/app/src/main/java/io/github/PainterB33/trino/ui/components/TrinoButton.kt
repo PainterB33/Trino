@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.PainterB33.trino.ui.theme.TrinoSpacing
 import io.github.PainterB33.trino.ui.theme.trinoColors
@@ -45,9 +46,9 @@ fun TrinoButton(
                 colors =
                     ButtonDefaults.buttonColors(
                         containerColor = colors.leafDeep,
-                        contentColor = androidx.compose.ui.graphics.Color.White,
+                        contentColor = Color.White,
                         disabledContainerColor = colors.leafDeep.copy(alpha = DISABLED_ALPHA),
-                        disabledContentColor = androidx.compose.ui.graphics.Color.White.copy(alpha = DISABLED_ALPHA),
+                        disabledContentColor = Color.White.copy(alpha = DISABLED_ALPHA),
                     ),
                 contentPadding = contentPadding,
             ) { label() }

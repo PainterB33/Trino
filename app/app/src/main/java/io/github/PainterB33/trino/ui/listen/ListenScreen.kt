@@ -101,9 +101,10 @@ fun ListenScreen(
             ListenControls(
                 ui = ui,
                 controller = controller,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = TrinoSpacing.md),
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = TrinoSpacing.md),
             )
         }
 
@@ -126,9 +127,10 @@ private fun WelcomeHeader() {
         style = MaterialTheme.typography.titleLarge,
         color = trinoColors.ink,
         textAlign = TextAlign.Start,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = TrinoSpacing.md, bottom = TrinoSpacing.xs),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(top = TrinoSpacing.md, bottom = TrinoSpacing.xs),
     )
 }
 
@@ -170,7 +172,7 @@ private fun ListenControls(
         }
 
     val isListening = ui.phase == ListenController.Phase.LISTENING
-    val buttonColor = if (isListening) Color(0xFFE57373) else Color(0xFFD32F2F)
+    val buttonColor = if (isListening) RecordButtonActive else RecordButtonIdle
     val textRes = if (isListening) R.string.listen_stop else R.string.listen_start
     val iconRes = if (isListening) R.drawable.ic_stop else R.drawable.ic_play
 
@@ -262,10 +264,16 @@ private fun StatusText(ui: ListenController.UiState) {
     if (text.isNotEmpty()) {
         Text(
             text = text,
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
+            style =
+                MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                ),
             color = color,
             textAlign = TextAlign.Start,
             modifier = Modifier.fillMaxWidth(),
         )
     }
 }
+
+private val RecordButtonIdle = Color(0xFFD32F2F)
+private val RecordButtonActive = Color(0xFFE57373)

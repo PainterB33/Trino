@@ -28,9 +28,7 @@ import io.github.PainterB33.trino.ui.theme.trinoColors
  * Respects status bar insets and displays "Trino" on the left and the perched bird SVG on the right.
  */
 @Composable
-fun TrinoTopBar(
-    modifier: Modifier = Modifier,
-) {
+fun TrinoTopBar(modifier: Modifier = Modifier) {
     val colors = trinoColors
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -40,10 +38,11 @@ fun TrinoTopBar(
         shadowElevation = 4.dp,
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(horizontal = TrinoSpacing.md, vertical = TrinoSpacing.md),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = TrinoSpacing.md, vertical = TrinoSpacing.md),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {

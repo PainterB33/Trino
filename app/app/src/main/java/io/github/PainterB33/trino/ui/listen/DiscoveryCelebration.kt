@@ -7,7 +7,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -29,9 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -52,10 +48,6 @@ import io.github.PainterB33.trino.ui.theme.TrinoSpacing
 import io.github.PainterB33.trino.ui.theme.trinoColors
 import kotlinx.coroutines.delay
 import java.util.Locale
-import kotlin.math.cos
-import kotlin.math.max
-import kotlin.math.sin
-import kotlin.random.Random
 
 private const val REVEAL_MS = 2200
 private const val HOLD_MS = 2200L
@@ -64,6 +56,18 @@ private const val DEFAULT_ANIMATOR_SCALE = 1f
 private const val PHOTO_ASPECT = 4f / 3f
 private const val PHOTO_SAMPLE_SIZE = 2
 private val CARD_PADDING = TrinoSpacing.lg
+
+private const val FLIP_MIDPOINT = 0.5f
+private const val FLIP_DEGREES = 90f
+private const val MIN_SCALE = 0.65f
+private const val SHRINK_SPAN = 0.35f
+private const val ZOOM_PHASE = 0.6f
+private const val ZOOM_SPAN = 0.5f
+private const val MAX_SCALE = 1.15f
+private const val SETTLE_PHASE = 0.4f
+private const val SETTLE_SPAN = 0.15f
+private const val CAMERA_DISTANCE = 12f
+private val LOCK_ICON_SIZE = 48.dp
 
 /**
  * The discovery moment: 3D card flip from unrevealed state, quick shrink & zoom
@@ -159,58 +163,6 @@ private fun CelebrationEffect(
     }
 }
 
-private data class SparkleParticle(
-    val angle: Float,
-    val distanceRatio: Float,
-    val radius: Float,
-    val isGold: Boolean,
-)
-
-/** Animated celebratory sparkles and firework rays emitting from screen center. */
-@Composable
-private fun CelebrationSparkles(progress: Float) {
-    val colors = trinoColors
-    val particles = remember {
-        val rand = Random(42)
-        List(36) {
-            SparkleParticle(
-                angle = rand.nextFloat() * 2f * Math.PI.toFloat(),
-                distanceRatio = 0.3f + rand.nextFloat() * 0.7f,
-                radius = 3f + rand.nextFloat() * 7f,
-                isGold = rand.nextBoolean(),
-            )
-        }
-    }
-
-    if (progress > 0.2f) {
-        val burstProgress = ((progress - 0.2f) / 0.8f).coerceIn(0f, 1f)
-        Canvas(Modifier.fillMaxSize()) {
-            val maxR = max(size.width, size.height) * 0.5f
-            particles.forEach { p ->
-                val currentDist = burstProgress * maxR * p.distanceRatio
-                val alpha = (1f - burstProgress) * 0.9f
-                val x = center.x + cos(p.angle) * currentDist
-                val y = center.y + sin(p.angle) * currentDist
-                val particleColor = if (p.isGold) colors.sun else colors.aqua
-
-                drawCircle(
-                    color = particleColor.copy(alpha = alpha),
-                    radius = p.radius.dp.toPx() * (1f + burstProgress * 0.5f),
-                    center = Offset(x, y),
-                )
-            }
-
-            // Central ring pulse
-            drawCircle(
-                color = colors.leaf.copy(alpha = (1f - burstProgress) * 0.4f),
-                radius = burstProgress * maxR * 0.8f,
-                center = center,
-                style = Stroke(width = 2.dp.toPx()),
-            )
-        }
-    }
-}
-
 private data class CelebrationSpecies(
     val name: String,
     val photoFile: String?,
@@ -244,27 +196,9 @@ private fun CelebrationFicha(
     progress: Float,
     modifier: Modifier,
 ) {
-    val colors = trinoColors
     val discoveredCount by animateIntAsState(album.discoveredCount, label = "discoveredCount")
-
-    val isRevealed = progress >= 0.5f
-
-    val rotationY = if (!isRevealed) {
-        (progress / 0.5f) * 90f
-    } else {
-        (1f - (progress - 0.5f) / 0.5f) * -90f
-    }
-
-    val scale = if (!isRevealed) {
-        1f - (progress / 0.5f) * 0.35f
-    } else {
-        val rel = (progress - 0.5f) / 0.5f
-        if (rel < 0.6f) {
-            0.65f + (rel / 0.6f) * 0.5f // 0.65 -> 1.15 zoom
-        } else {
-            1.15f - ((rel - 0.6f) / 0.4f) * 0.15f // 1.15 -> 1.0
-        }
-    }
+    val isRevealed = progress >= FLIP_MIDPOINT
+    val (rotationY, scale) = flipTransform(progress)
 
     FichaCard(
         modifier =
@@ -273,65 +207,103 @@ private fun CelebrationFicha(
                     this.rotationY = rotationY
                     scaleX = scale
                     scaleY = scale
-                    cameraDistance = 12f * density
+                    cameraDistance = CAMERA_DISTANCE * density
                 },
     ) {
-        if (!isRevealed) {
-            // Unrevealed initial card face
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = TrinoSpacing.lg),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(PHOTO_ASPECT)
-                        .clip(RoundedCornerShape(TrinoSpacing.xs))
-                        .background(colors.paperShade),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_lock),
-                        contentDescription = null,
-                        tint = colors.inkSoft,
-                        modifier = Modifier.size(48.dp),
-                    )
-                }
-                Text(
-                    text = stringResource(R.string.album_pending),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = colors.ink,
-                )
-            }
+        if (isRevealed) {
+            RevealedFace(species, album, discoveredCount)
         } else {
-            // Discovered bird revealed card face (upright and non-mirrored)
-            Column(
-                verticalArrangement = Arrangement.spacedBy(TrinoSpacing.sm),
-            ) {
-                CelebrationPhoto(species.photoFile)
-                FichaHeader(
-                    eyebrow = stringResource(R.string.discovery_celebration_eyebrow),
-                    title = species.name,
-                    meta =
-                        species.number?.let {
-                            stringResource(R.string.album_specimen_number, it)
-                        },
-                )
-                Text(
-                    text =
-                        stringResource(
-                            R.string.album_progress,
-                            discoveredCount,
-                            album.totalCount,
-                        ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.inkSoft,
-                )
+            UnrevealedFace()
+        }
+    }
+}
+
+/** Rotation and scale of the 3D flip at [progress] (0f..1f). */
+private fun flipTransform(progress: Float): Pair<Float, Float> {
+    val rotationY =
+        if (progress < FLIP_MIDPOINT) {
+            (progress / FLIP_MIDPOINT) * FLIP_DEGREES
+        } else {
+            (1f - (progress - FLIP_MIDPOINT) / FLIP_MIDPOINT) * -FLIP_DEGREES
+        }
+    val scale =
+        if (progress < FLIP_MIDPOINT) {
+            1f - (progress / FLIP_MIDPOINT) * SHRINK_SPAN
+        } else {
+            val rel = (progress - FLIP_MIDPOINT) / FLIP_MIDPOINT
+            if (rel < ZOOM_PHASE) {
+                MIN_SCALE + (rel / ZOOM_PHASE) * ZOOM_SPAN
+            } else {
+                MAX_SCALE - ((rel - ZOOM_PHASE) / SETTLE_PHASE) * SETTLE_SPAN
             }
         }
+    return rotationY to scale
+}
+
+/** Locked card face shown while the ficha rotates away. */
+@Composable
+private fun UnrevealedFace() {
+    val colors = trinoColors
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(vertical = TrinoSpacing.lg),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(TrinoSpacing.md),
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(PHOTO_ASPECT)
+                    .clip(RoundedCornerShape(TrinoSpacing.xs))
+                    .background(colors.paperShade),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_lock),
+                contentDescription = null,
+                tint = colors.inkSoft,
+                modifier = Modifier.size(LOCK_ICON_SIZE),
+            )
+        }
+        Text(
+            text = stringResource(R.string.album_pending),
+            style = MaterialTheme.typography.titleLarge,
+            color = colors.ink,
+        )
+    }
+}
+
+/** Discovered-species card face shown once the flip completes. */
+@Composable
+private fun RevealedFace(
+    species: CelebrationSpecies,
+    album: AlbumController.UiState,
+    discoveredCount: Int,
+) {
+    val colors = trinoColors
+    Column(verticalArrangement = Arrangement.spacedBy(TrinoSpacing.sm)) {
+        CelebrationPhoto(species.photoFile)
+        FichaHeader(
+            eyebrow = stringResource(R.string.discovery_celebration_eyebrow),
+            title = species.name,
+            meta =
+                species.number?.let {
+                    stringResource(R.string.album_specimen_number, it)
+                },
+        )
+        Text(
+            text =
+                stringResource(
+                    R.string.album_progress,
+                    discoveredCount,
+                    album.totalCount,
+                ),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.inkSoft,
+        )
     }
 }
 
