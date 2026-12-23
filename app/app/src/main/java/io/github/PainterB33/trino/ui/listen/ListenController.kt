@@ -5,6 +5,8 @@ import io.github.PainterB33.trino.audio.SpectrogramEngine
 import io.github.PainterB33.trino.core.ConfirmDiscovery
 import io.github.PainterB33.trino.core.Discovery
 import io.github.PainterB33.trino.core.RecognitionResult
+import io.github.PainterB33.trino.data.account.SessionOwner
+import io.github.PainterB33.trino.data.sync.SyncScheduler
 import io.github.PainterB33.trino.inference.ListenTick
 import io.github.PainterB33.trino.inference.ListeningPipeline
 import kotlinx.coroutines.CoroutineScope
@@ -41,6 +43,8 @@ class ListenController
         private val audioCapture: AudioCapture,
         private val pipeline: ListeningPipeline,
         private val discoveryConfirmer: ConfirmDiscovery,
+        private val sessionOwner: SessionOwner,
+        private val syncScheduler: SyncScheduler,
     ) {
         enum class Phase { IDLE, LISTENING, FAILED }
 
@@ -86,9 +90,10 @@ class ListenController
             eventsWithoutAccept = 0
             job =
                 scope.launch {
+                    val ownerId = sessionOwner.current()
                     coroutineScope {
                         launch { collectCaptureState() }
-                        launch { collectAudio(engine, session) }
+                        launch { collectAudio(engine, session, ownerId) }
                     }
                 }
         }
@@ -108,12 +113,13 @@ class ListenController
         private suspend fun collectAudio(
             engine: SpectrogramEngine,
             session: ListeningPipeline.Session,
+            ownerId: String,
         ) {
             audioCapture.start().collect { chunk ->
                 for (column in engine.process(chunk)) {
                     _columns.emit(column)
                 }
-                when (val event = pipeline.processChunk(session, chunk, OWNER_ID)) {
+                when (val event = pipeline.processChunk(session, chunk, ownerId)) {
                     null -> Unit
                     is ListeningPipeline.PipelineEvent.Silent -> onSilent()
                     is ListeningPipeline.PipelineEvent.Inferred -> onTick(event.tick)
@@ -182,6 +188,7 @@ class ListenController
             val pending = _ui.value.pendingDiscovery ?: return
             scope.launch {
                 val stored = discoveryConfirmer.persistDiscovery(pending)
+                if (stored != null) syncScheduler.enqueueNow()
                 _ui.value =
                     _ui.value.copy(
                         pendingDiscovery = null,
@@ -200,7 +207,6 @@ class ListenController
         }
 
         private companion object {
-            const val OWNER_ID = "local"
             const val COLUMN_BUFFER = 256
 
             /**

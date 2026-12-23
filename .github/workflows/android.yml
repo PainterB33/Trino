@@ -21,6 +21,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+          # Robolectric downloads android-all-instrumented into ~/.m2 at
+          # test time, outside Gradle's cache — caching .m2 keeps a Maven
+          # Central blip from failing every Robolectric class. The key
+          # hashes the version catalog since there is no pom.xml.
+          cache: maven
+          cache-dependency-path: app/gradle/libs.versions.toml
       - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
       - name: ktlint
         run: bash ./gradlew ktlintCheck

@@ -97,6 +97,30 @@
     <string name="settings_demo_mode">Demo mode</string>
     <string name="demo_mode_body">Explore the app with example data. Your real album is never touched.</string>
     <string name="demo_banner">Demo mode — example data</string>
+
+    <!-- Account (optional cloud sync) -->
+    <string name="settings_account">Account</string>
+    <string name="account_body">Optional — sync your album across devices. Everything keeps working without an account.</string>
+    <string name="account_email_hint">Email</string>
+    <string name="account_password_hint">Password</string>
+    <string name="account_sign_in">Sign in</string>
+    <string name="account_sign_up">Create account</string>
+    <string name="account_google">Continue with Google</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_signed_in_as">Signed in as %1$s</string>
+    <string name="account_signed_in">Signed in</string>
+    <string name="account_unavailable">Cloud accounts are not available in this build.</string>
+    <string name="account_error_invalid_email">That email does not look right</string>
+    <string name="account_error_invalid_credentials">Incorrect email or password</string>
+    <string name="account_error_email_in_use">That email already has an account — try signing in</string>
+    <string name="account_error_weak_password">Password is too weak (at least 6 characters)</string>
+    <string name="account_error_different_method">This email is registered with a different sign-in method — try Google</string>
+    <string name="account_error_network">No internet connection — try again later</string>
+    <string name="account_error_too_many">Too many attempts — try again later</string>
+    <string name="account_error_cancelled">Sign-in cancelled</string>
+    <string name="account_error_no_credential">No Google account found on this device</string>
+    <string name="account_error_unavailable">Account service unavailable</string>
+    <string name="account_error_unknown">Something went wrong — try again</string>
     <string name="settings_credits">Credits &amp; licenses</string>
 
     <!-- Credits screen -->

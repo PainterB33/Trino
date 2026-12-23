@@ -7,6 +7,8 @@ import io.github.PainterB33.trino.core.ConfirmDiscovery
 import io.github.PainterB33.trino.core.Discovery
 import io.github.PainterB33.trino.core.ListeningOrigin
 import io.github.PainterB33.trino.core.RecognitionResult
+import io.github.PainterB33.trino.data.account.SessionOwner
+import io.github.PainterB33.trino.data.sync.SyncScheduler
 import io.github.PainterB33.trino.inference.ListeningPipeline
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -39,6 +41,8 @@ class FileAnalysisController
         private val decoder: FileAudioDecoder,
         private val pipeline: ListeningPipeline,
         private val discoveryConfirmer: ConfirmDiscovery,
+        private val sessionOwner: SessionOwner,
+        private val syncScheduler: SyncScheduler,
     ) {
         enum class Phase { IDLE, ANALYZING, DONE, FAILED }
 
@@ -70,6 +74,7 @@ class FileAnalysisController
             _ui.value = UiState(phase = Phase.ANALYZING)
             job =
                 scope.launch {
+                    val ownerId = sessionOwner.current()
                     val session = pipeline.newSession()
                     var last: RecognitionResult? = null
                     var bestAccepted: Pair<Double, RecognitionResult>? = null
@@ -81,7 +86,7 @@ class FileAnalysisController
                                     pipeline.processChunk(
                                         session,
                                         chunk,
-                                        OWNER_ID,
+                                        ownerId,
                                         ListeningOrigin.FILE,
                                     )
                             ) {
@@ -143,6 +148,7 @@ class FileAnalysisController
             val pending = _ui.value.pendingDiscovery ?: return
             scope.launch {
                 val stored = discoveryConfirmer.persistDiscovery(pending)
+                if (stored != null) syncScheduler.enqueueNow()
                 _ui.value =
                     _ui.value.copy(
                         pendingDiscovery = null,
@@ -172,7 +178,6 @@ class FileAnalysisController
             (result as? RecognitionResult.Accepted)?.candidates?.firstOrNull()?.probability
 
         private companion object {
-            const val OWNER_ID = "local"
             const val TAG = "FileAnalysis"
         }
     }

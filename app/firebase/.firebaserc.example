@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "dev": "trino-dev-REPLACE_ME",
+    "prod": "trino-prod-REPLACE_ME"
+  }
+}

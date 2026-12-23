@@ -26,6 +26,7 @@ import androidx.navigation.navArgument
 import io.github.PainterB33.trino.R
 import io.github.PainterB33.trino.data.preferences.SettingsStore
 import io.github.PainterB33.trino.data.species.SpeciesCatalog
+import io.github.PainterB33.trino.ui.account.AccountController
 import io.github.PainterB33.trino.ui.album.AlbumController
 import io.github.PainterB33.trino.ui.album.AlbumScreen
 import io.github.PainterB33.trino.ui.album.detail.SpeciesDetailScreen
@@ -84,6 +85,7 @@ class TrinoScreens(
     val albumController: AlbumController,
     val speciesCatalog: SpeciesCatalog,
     val settingsStore: SettingsStore,
+    val accountController: AccountController,
 )
 
 /**
@@ -193,6 +195,7 @@ private fun TrinoNavHost(
         composable(TrinoDestinations.SETTINGS) {
             SettingsScreen(
                 settingsStore = screens.settingsStore,
+                accountController = screens.accountController,
                 onCreditsClick = { navController.navigate(TrinoDestinations.CREDITS) },
             )
         }
