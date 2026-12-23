@@ -7,6 +7,47 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+// The google-services plugin only activates when a real config file is
+// present (the files are git-ignored); CI and fresh clones skip it.
+val googleServicesJsonPresent =
+    listOf("src/debug/google-services.json", "src/release/google-services.json")
+        .map { layout.projectDirectory.file(it) }
+        .any { providers.fileContents(it).asText.orNull != null }
+if (googleServicesJsonPresent) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
+// Release signing reads ~/.trino/keystore.properties (outside the repo,
+// one `key=value` pair per line) or the TRINO_* environment variables;
+// without them the release build stays unsigned.
+val keystorePropertiesFile = File(System.getProperty("user.home"), ".trino/keystore.properties")
+val keystoreProperties =
+    keystorePropertiesFile
+        .takeIf { it.exists() }
+        ?.readLines()
+        .orEmpty()
+        .mapNotNull { raw ->
+            val line = raw.trim()
+            val separator = line.indexOf('=')
+            if (separator > 0 && !line.startsWith("#") && !line.startsWith("!")) {
+                line.substring(0, separator).trim() to line.substring(separator + 1).trim()
+            } else {
+                null
+            }
+        }.toMap()
+
+fun signingValue(
+    propertyKey: String,
+    envKey: String,
+): String? = keystoreProperties[propertyKey] ?: System.getenv(envKey)
+
+val releaseStoreFile = signingValue("storeFile", "TRINO_STORE_FILE")?.let { File(it) }
+val releaseSigningReady =
+    releaseStoreFile != null &&
+        signingValue("storePassword", "TRINO_STORE_PASSWORD") != null &&
+        signingValue("keyAlias", "TRINO_KEY_ALIAS") != null &&
+        signingValue("keyPassword", "TRINO_KEY_PASSWORD") != null
+
 detekt {
     buildUponDefaultConfig = true
     config.setFrom(files("$rootDir/detekt.yml"))
@@ -35,10 +76,27 @@ android {
         error += "MissingTranslation"
     }
 
+    signingConfigs {
+        if (releaseSigningReady) {
+            create("release") {
+                storeFile = releaseStoreFile
+                storePassword = signingValue("storePassword", "TRINO_STORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "TRINO_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "TRINO_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            applicationIdSuffix = ".dev"
+        }
         release {
             optimization {
                 enable = false
+            }
+            if (releaseSigningReady) {
+                signingConfig = signingConfigs.getByName("release")
             }
         }
     }

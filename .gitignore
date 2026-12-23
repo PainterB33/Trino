@@ -30,6 +30,7 @@ keystore*
 *.keystore
 local.properties
 ~/.trino/
+.firebaserc
 
 # Notebooks outputs are stripped by nbstripout anyway
 .ipynb_checkpoints/
