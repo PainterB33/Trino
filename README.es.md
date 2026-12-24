@@ -170,6 +170,19 @@ Documento completo: [docs/MODEL_CARD.md](docs/MODEL_CARD.md) ·
 [docs/MODEL_REPORT.md](docs/MODEL_REPORT.md) ·
 [docs/DATA_CARD.md](docs/DATA_CARD.md)
 
+## Datos y artefactos del modelo
+
+Los datasets públicos se combinan en un único conjunto de entrenamiento
+compacto: ~3 GB de ventanas FLAC de 5 segundos más tablas Parquet,
+versionado en un repositorio privado de datasets de Hugging Face
+(`trino-data`) con un archivo de bloqueo de manifiestos
+(`ml/data_manifests/`). Los entrenamientos, checkpoints, métricas e
+informes de evaluación viven en un segundo repositorio privado
+(`trino-runs`). El `model.onnx` + `model_meta.json` exportados viajan
+dentro de la app vía Git LFS. Todo es reproducible desde una máquina
+limpia: `trino-ml data pull` restaura el dataset bloqueado y el
+entrenamiento usa una semilla fija (42).
+
 ## Limitaciones conocidas
 
 - El álbum cubre **61 especies**; otras aves se responden como "otras aves" o
