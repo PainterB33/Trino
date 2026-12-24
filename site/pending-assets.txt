@@ -1,0 +1,12 @@
+# Local assets referenced by the pages that do not exist yet.
+# The link checker skips these paths; remove each line once the real
+# file is added (the checker prints a reminder when a pending file
+# appears). Screenshots are expected as assets/shot-1..6.webp and the
+# demo video as assets/demo.mp4 (H.264, 720p, <= 15 MB).
+assets/demo.mp4
+assets/shot-1.webp
+assets/shot-2.webp
+assets/shot-3.webp
+assets/shot-4.webp
+assets/shot-5.webp
+assets/shot-6.webp

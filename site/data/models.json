@@ -1,0 +1,38 @@
+{
+  "description": "Final one-shot test metrics per candidate model, copied from ml/results/{run_id}/metrics.json",
+  "n_focal_windows": 1963,
+  "n_field_segments": 1615,
+  "n_negatives": 628,
+  "models": [
+    {
+      "run_id": "baseline-001",
+      "model": "baseline",
+      "top1": 0.3994,
+      "top3": 0.6067,
+      "f1_macro": 0.3703,
+      "field_top3": 0.3622,
+      "false_acceptance": 0.0557,
+      "bird_coverage": 0.2491
+    },
+    {
+      "run_id": "cnn-001",
+      "model": "cnn",
+      "top1": 0.2985,
+      "top3": 0.4855,
+      "f1_macro": 0.2803,
+      "field_top3": 0.3251,
+      "false_acceptance": 0.0478,
+      "bird_coverage": 0.3174
+    },
+    {
+      "run_id": "exp-04",
+      "model": "efficientnet-b0",
+      "top1": 0.8467,
+      "top3": 0.9185,
+      "f1_macro": 0.8342,
+      "field_top3": 0.5981,
+      "false_acceptance": 0.0541,
+      "bird_coverage": 0.9012
+    }
+  ]
+}

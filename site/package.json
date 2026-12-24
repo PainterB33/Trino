@@ -1,0 +1,12 @@
+{
+  "name": "trino-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static public page for Trino",
+  "scripts": {
+    "validate": "html-validate *.html && node scripts/check-links.mjs"
+  },
+  "devDependencies": {
+    "html-validate": "^11.30.0"
+  }
+}
