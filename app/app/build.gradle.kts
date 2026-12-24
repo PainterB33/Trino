@@ -121,8 +121,9 @@ android {
 // APK past the 150 MB budget. x86/x86_64 stay in debug for emulators.
 androidComponents {
     onVariants(selector().withBuildType("release")) { variant ->
-        variant.packaging.jniLibs.excludes.add("**/x86_64/**")
-        variant.packaging.jniLibs.excludes.add("**/x86/**")
+        val jniExcludes = variant.packaging.jniLibs.excludes
+        jniExcludes.add("**/x86_64/**")
+        jniExcludes.add("**/x86/**")
     }
 }
 
