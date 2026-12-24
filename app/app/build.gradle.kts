@@ -92,9 +92,8 @@ android {
             applicationIdSuffix = ".dev"
         }
         release {
-            optimization {
-                enable = false
-            }
+            isMinifyEnabled = true
+            isShrinkResources = true
             if (releaseSigningReady) {
                 signingConfig = signingConfigs.getByName("release")
             }
@@ -114,6 +113,16 @@ android {
 
     ksp {
         arg("room.schemaLocation", "$projectDir/schemas")
+    }
+}
+
+// The release APK ships only the ABIs real devices use (arm64-v8a and
+// armeabi-v7a): the four bundled libonnxruntime.so variants would push the
+// APK past the 150 MB budget. x86/x86_64 stay in debug for emulators.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.add("**/x86_64/**")
+        variant.packaging.jniLibs.excludes.add("**/x86/**")
     }
 }
 
