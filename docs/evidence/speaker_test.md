@@ -1,7 +1,7 @@
 # Speaker test — live recognition through a laptop speaker
 
 Measures how the app behaves when bird song is replayed through an
-ordinary laptop speaker next to the phone (field condition, RNF-005).
+ordinary laptop speaker next to the phone (field condition).
 Pass gate: **top-3 hit rate ≥ 60%** over the 30 pre-registered clips.
 
 ## Clip selection (fixed before any results)

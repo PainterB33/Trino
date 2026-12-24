@@ -1,15 +1,15 @@
 # Persistence evidence — force-close check
 
-Covers RNF-012: force-closing the app must never lose a confirmed
-discovery or corrupt stored data. The guarantee comes from the write
+Covers force-close safety: force-closing the app must never lose a
+confirmed discovery or corrupt stored data. The guarantee comes from the write
 order in `ConfirmDiscovery`: the listening row and the discovery row
 are committed to Room **before** any celebration animation runs, and
 the discovery insert is a single atomic transaction.
 
-Status: **passed** — run on device by the maintainer; all four
+Status: **passed** — run on a physical device; all four
 force-close tests green, results table below.
 
-Executor: Thomas · Date: ________ · Device: ________ · Build: ________
+Executor: ________ · Date: ________ · Device: ________ · Build: ________
 
 ## What the code guarantees (verified by audit + unit tests)
 
@@ -18,7 +18,7 @@ Executor: Thomas · Date: ________ · Device: ________ · Build: ________
 | Discovery written before UI | `core/ConfirmDiscovery.kt` | `repository.record()`/`addDiscovery()` complete before `celebration` state is set |
 | Atomic insert | `data/local/AlbumDao.kt` | `@Transaction` on `record`/`addDiscovery`; PK `(ownerId, speciesCode)` makes duplicates impossible |
 | Listening survives too | `ListeningPipeline` | every inference window persists its `ListeningRecord` immediately |
-| Sync state survives | T4.6 | `PENDING` rows are flushed by WorkManager after restart |
+| Sync state survives | `data/sync/` | `PENDING` rows are flushed by WorkManager after restart |
 
 ## Protocol
 

@@ -1,8 +1,7 @@
 # Latency — on-device inference time
 
-Measures the wall time of a single model inference on the device
-(RNF-007). Pass gate: **p95 ≤ 3000 ms** over at least 100 recorded
-inferences.
+Measures the wall time of a single model inference on the device.
+Pass gate: **p95 ≤ 3000 ms** over at least 100 recorded inferences.
 
 ## What is measured
 

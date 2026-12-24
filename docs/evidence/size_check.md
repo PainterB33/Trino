@@ -1,12 +1,13 @@
 # Size and permissions check — release APK
 
-Covers RNF-008: model ≤ 30 MB, APK ≤ 150 MB, minimal permissions.
+Covers release size and permissions: model ≤ 30 MB, APK ≤ 150 MB,
+minimal permissions.
 Run against the **signed release build** produced per `scripts/release.md`.
 
 Status: **pending** — template created; results to be filled after the
 release build is produced and inspected.
 
-Executor: Thomas · Date: ________ · Device/PC: ________ · Commit: ________
+Executor: ________ · Date: ________ · Device/PC: ________ · Commit: ________
 
 ## Procedure
 
