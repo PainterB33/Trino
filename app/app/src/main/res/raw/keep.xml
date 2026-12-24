@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resource shrinker keep-list: strings read through
+     Resources.getIdentifier() are invisible to static analysis and would be
+     stripped from release builds. `default_web_client_id` is emitted by the
+     google-services plugin and read by name for Google sign-in. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/default_web_client_id" />

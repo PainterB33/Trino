@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trino app</title>
+<meta name="description" content="Trino es una app Android que nombra el ave que canta a tu alrededor, sin internet y en el dispositivo, con un álbum coleccionable. Proyecto de portafolio.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+<svg class="svg-sprite" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="i-bird" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c3-1 4-3 5-6l1-3a5 5 0 0 1 9-1l4 1-4 2c-1 5-4 7-9 7H3Z"/><path d="M8 16c3 0 5-1 6-3m-4 5-1 3m4-3 1 3"/><circle cx="15" cy="8" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 5 7 5 14a5 5 0 0 0 5 5c7 0 10-5 10-15ZM4 21l10-10"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 10h4m10 0h4M3 14h4m10 0h4"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 17H2Z"/><path d="M12 9v4m0 3v.2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1-4-2-6-2m13 5v-3a3 3 0 0 0-1-2c4-.5 6-2 6-6a5 5 0 0 0-1-3 5 5 0 0 0 0-4s-2 0-4 2a13 13 0 0 0-7 0C7 4 5 4 5 4a5 5 0 0 0 0 4 5 5 0 0 0-1 3c0 4 2 5.5 6 6a3 3 0 0 0-1 2v3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="logo-disc"><svg class="icon" width="22" height="22"><use href="#i-bird"/></svg></span>
+      TRINO
+    </a>
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#demo">Demo</a>
+        <a href="#model">Modelo</a>
+        <a href="#data">Datos</a>
+        <a href="#pipeline">Pipeline</a>
+        <a class="nav-cta" href="#download">Descargar</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <a class="lang-btn" href="index.html" hreflang="en">EN</a>
+        <a class="lang-btn" href="es.html" aria-current="true" hreflang="es">ES</a>
+      </div>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
+        <svg class="icon" width="22" height="22"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil">
+    <a href="#demo">Demo</a>
+    <a href="#model">Modelo</a>
+    <a href="#data">Datos</a>
+    <a href="#pipeline">Pipeline</a>
+    <a class="nav-cta" href="#download">Descargar</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <svg class="botanical left" viewBox="0 0 260 325" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M31 321C68 250 137 144 228 11M50 288C35 246 28 221 8 190c1 49 13 72 42 98Zm19-31c33-40 67-42 110-61-32 42-67 61-110 61Zm20-34c-28-40-33-62-33-102 30 33 44 64 33 102Zm19-30c40-40 72-48 118-59-36 40-71 57-118 59Zm21-32c-23-38-26-64-20-101 23 33 32 65 20 101Zm20-29c38-32 69-35 106-39-29 28-63 39-106 39Zm20-30c-17-31-16-56-6-83 15 32 17 56 6 83Zm21-28c24-21 41-24 66-28-17 20-37 27-66 28Zm18-26c-2-19 6-36 20-47 5 18-4 35-20 47Z"/></svg>
+  <svg class="botanical right" viewBox="0 0 260 325" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M31 321C68 250 137 144 228 11M50 288C35 246 28 221 8 190c1 49 13 72 42 98Zm19-31c33-40 67-42 110-61-32 42-67 61-110 61Zm20-34c-28-40-33-62-33-102 30 33 44 64 33 102Zm19-30c40-40 72-48 118-59-36 40-71 57-118 59Zm21-32c-23-38-26-64-20-101 23 33 32 65 20 101Zm20-29c38-32 69-35 106-39-29 28-63 39-106 39Zm20-30c-17-31-16-56-6-83 15 32 17 56 6 83Zm21-28c24-21 41-24 66-28-17 20-37 27-66 28Zm18-26c-2-19 6-36 20-47 5 18-4 35-20 47Z"/></svg>
+
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="hero-eyebrow"><svg class="icon" width="17" height="17"><use href="#i-leaf"/></svg>Un cuaderno para el canto de las aves</p>
+        <h1 class="hero-title" id="hero-title">Trino<span class="dot">.</span></h1>
+        <p class="hero-tagline">Apunta tu teléfono hacia un ave que canta y Trino te dice de qué especie se trata. Sin internet, sin cuenta, y sin que el audio salga nunca de tu dispositivo.</p>
+        <ul class="hero-badges">
+          <li class="badge-leaf"><svg class="icon" width="16" height="16"><use href="#i-leaf"/></svg>100% sin conexión</li>
+          <li class="badge-aqua"><svg class="icon" width="16" height="16"><use href="#i-chip"/></svg>ML en el dispositivo</li>
+          <li class="badge-amber"><svg class="icon" width="16" height="16"><use href="#i-bird"/></svg>no comercial</li>
+        </ul>
+        <a class="btn btn-forest mt-15" href="#demo"><svg class="icon" width="18" height="18"><use href="#i-play"/></svg>Ver la demo</a>
+      </div>
+      <figure class="field-plate">
+        <div class="plate-media">
+          <img src="assets/tanager.webp" alt="Tangara azuleja (Thraupis episcopus), una especie del álbum de Trino" loading="eager">
+          <span class="plate-tag">Lámina de campo 01</span>
+        </div>
+        <figcaption class="plate-caption">
+          <span class="plate-name">Tangara azuleja</span>
+          <em>Ramphastos sulfuratus</em>
+        </figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="page-section" id="demo">
+    <div class="wrap">
+      <p class="eyebrow">01 / Demo de campo</p>
+      <h2 class="section-title">Trino en acción</h2>
+      <p class="section-intro">Capturas reales de la app de Android. Elige una miniatura para verlas de cerca.</p>
+      <div class="section-body">
+        <div class="demo-shell">
+          <div class="demo-dark">
+            <svg class="demo-botanical" viewBox="0 0 260 325" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M31 321C68 250 137 144 228 11M50 288C35 246 28 221 8 190c1 49 13 72 42 98Zm19-31c33-40 67-42 110-61-32 42-67 61-110 61Zm20-34c-28-40-33-62-33-102 30 33 44 64 33 102Zm19-30c40-40 72-48 118-59-36 40-71 57-118 59Zm21-32c-23-38-26-64-20-101 23 33 32 65 20 101Zm20-29c38-32 69-35 106-39-29 28-63 39-106 39Zm20-30c-17-31-16-56-6-83 15 32 17 56 6 83Zm21-28c24-21 41-24 66-28-17 20-37 27-66 28Zm18-26c-2-19 6-36 20-47 5 18-4 35-20 47Z"/></svg>
+            <div class="demo-copy">
+              <p class="demo-eyebrow"><svg class="icon" width="17" height="17"><use href="#i-film"/></svg>Recorrido de la app</p>
+              <h3 class="demo-title" id="demo-title">Del canto a la especie.</h3>
+              <p class="demo-sub" id="demo-sub" aria-live="polite">Una vista interactiva de la app de Android.</p>
+              <button type="button" class="btn btn-paper demo-cycle-btn" id="demo-cycle"><svg class="icon" width="18" height="18"><use href="#i-play"/></svg>Ver recorrido</button>
+            </div>
+            <div class="demo-phone-wrap">
+              <div class="demo-wave wave" aria-hidden="true"></div>
+              <div class="phone">
+                <span class="phone-notch"></span>
+                <div class="phone-screen" id="phone-screen">
+                  <span class="screen-fallback"><svg class="icon" width="30" height="30"><use href="#i-bird"/></svg></span>
+                </div>
+                <span class="phone-home"></span>
+              </div>
+            </div>
+          </div>
+          <p class="demo-hint">Capturas de la app · elige una miniatura para explorar</p>
+          <div class="thumb-grid" id="thumb-grid">
+            <button type="button" class="thumb" data-shot="1" data-en="Listen" data-es="Escuchar" aria-pressed="true">
+              <span class="mini-phone"><span class="mini-notch"></span><span class="mini-screen"><img src="assets/shot-1.webp" alt="" loading="lazy"></span></span>
+              Escuchar
+            </button>
+            <button type="button" class="thumb" data-shot="2" data-en="Match" data-es="Coincidencia" aria-pressed="false">
+              <span class="mini-phone"><span class="mini-notch"></span><span class="mini-screen"><img src="assets/shot-2.webp" alt="" loading="lazy"></span></span>
+              Coincidencia
+            </button>
+            <button type="button" class="thumb" data-shot="3" data-en="Collection" data-es="Colección" aria-pressed="false">
+              <span class="mini-phone"><span class="mini-notch"></span><span class="mini-screen"><img src="assets/shot-3.webp" alt="" loading="lazy"></span></span>
+              Colección
+            </button>
+            <button type="button" class="thumb" data-shot="4" data-en="Field notes" data-es="Notas de campo" aria-pressed="false">
+              <span class="mini-phone"><span class="mini-notch"></span><span class="mini-screen"><img src="assets/shot-4.webp" alt="" loading="lazy"></span></span>
+              Notas de campo
+            </button>
+            <button type="button" class="thumb" data-shot="5" data-en="Settings" data-es="Ajustes" aria-pressed="false">
+              <span class="mini-phone"><span class="mini-notch"></span><span class="mini-screen"><img src="assets/shot-5.webp" alt="" loading="lazy"></span></span>
+              Ajustes
+            </button>
+            <button type="button" class="thumb" data-shot="6" data-en="Upload File" data-es="Subir Archivo" aria-pressed="false">
+              <span class="mini-phone"><span class="mini-notch"></span><span class="mini-screen"><img src="assets/shot-6.webp" alt="" loading="lazy"></span></span>
+              Subir Archivo
+            </button>
+            <button type="button" class="thumb" data-shot="7" data-en="Credits" data-es="Créditos" aria-pressed="false">
+              <span class="mini-phone"><span class="mini-notch"></span><span class="mini-screen"><img src="assets/shot-7.webp" alt="" loading="lazy"></span></span>
+              Créditos
+            </button>
+          </div>
+        </div>
+        <div class="video-panel">
+          <video controls muted loop playsinline preload="metadata" poster="assets/shot-1.webp">
+            Tu navegador no soporta la etiqueta de video.
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="how">
+    <div class="wrap">
+      <p class="eyebrow">02 / Lo esencial</p>
+      <h2 class="section-title">Cómo funciona</h2>
+      <p class="section-intro">Tres pasos desde un canto de ave hasta una ficha en tu álbum, todo en el teléfono.</p>
+      <div class="section-body feature-grid cols-3">
+        <article class="feature">
+          <p class="step-no">01</p>
+          <h3>Escuchar</h3>
+          <p>Un toque y la app graba ventanas de 5 segundos a 32&nbsp;kHz mientras dibuja un espectrograma en vivo.</p>
+        </article>
+        <article class="feature">
+          <p class="step-no">02</p>
+          <h3>Clasificar</h3>
+          <p>Una red neuronal pequeña convierte cada ventana en una imagen de espectrograma y la compara contra 61 especies de aves más una clase interna de «no es ave».</p>
+        </article>
+        <article class="feature">
+          <p class="step-no">03</p>
+          <h3>Coleccionar</h3>
+          <p>Si la confianza supera un umbral calibrado, la especie entra al álbum con su foto, nombres, canto de ejemplo y créditos. Todo queda en el teléfono.</p>
+        </article>
+      </div>
+      <p class="section-intro mt-15">Los sonidos inciertos, la voz, la música y el ruido reciben una respuesta clara de «no estoy seguro» o «no es un ave» en vez de una adivinanza. Ese rechazo está entrenado dentro del modelo, no agregado después.</p>
+    </div>
+  </section>
+
+  <section class="page-section" id="model">
+    <div class="wrap">
+      <p class="eyebrow">03 / Cuaderno del modelo</p>
+      <h2 class="section-title">El modelo</h2>
+      <p class="section-intro">Trino es un proyecto de machine learning que explora cómo redes neuronales pequeñas pueden reconocer el canto de las aves en un teléfono. Se entrenaron y compararon tres candidatos para separar una referencia simple de los enfoques que realmente aprenden patrones en el audio.</p>
+      <p class="section-intro">Dentro del modelo ganador, el audio se convierte en un <strong>espectrograma log-mel</strong>, una imagen de 128 bandas de frecuencia en el tiempo, mediante un front-end fijo integrado en la propia red, así que el preprocesamiento es idéntico en entrenamiento y en el dispositivo. La red produce <strong>62 logits</strong>: 61 especies de aves más una clase <code>no_bird</code>. Una política calibrada aplica softmax con temperatura y acepta la especie ganadora solo si supera el umbral τ.</p>
+      <div class="section-body feature-grid cols-3">
+        <article class="feature">
+          <h3>Línea base</h3>
+          <p>Una referencia clásica de machine learning: estadísticas por banda (media, desviación estándar, percentiles) del mismo espectrograma log-mel alimentando una regresión logística balanceada. La vara que toda red neuronal debe superar.</p>
+        </article>
+        <article class="feature">
+          <h3>CNN</h3>
+          <p>Una red neuronal convolucional compacta (~1,2 M de parámetros) entrenada desde cero sobre las imágenes de espectrograma: de cuatro a cinco bloques Conv-BN-ReLU más una cabeza lineal.</p>
+        </article>
+        <article class="feature">
+          <h3>EfficientNet-B0</h3>
+          <p>Transfer learning: un EfficientNet-B0 preentrenado con ImageNet, adaptado a entrada de un canal y ajustado sobre el dataset de aves. Esta es la configuración que va dentro de la app.</p>
+        </article>
+      </div>
+
+      <h3 class="block-title">Resultados de evaluación</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col">Run</th><th scope="col">Modelo</th>
+              <th scope="col" class="num">Focal top-1</th><th scope="col" class="num">Focal top-3</th>
+              <th scope="col" class="num">F1 macro</th><th scope="col" class="num">Campo top-3</th>
+              <th scope="col" class="num">Falsa acept.</th><th scope="col" class="num">Cobertura</th>
+            </tr>
+          </thead>
+          <tbody id="models-tbody">
+            <tr><td colspan="8">Cargando métricas…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-intro mt-1">Focal = 1.963 ventanas de ave apartadas. Campo = 1.615 segmentos de paisajes sonoros reales. Falsa acept. = proporción de 628 sonidos no-ave aceptados por error. Cobertura = proporción de ventanas de ave aceptadas bajo la política calibrada. Ganador: <code>exp-04</code> (configuración EfficientNet-B0 sin simulación de parlante).</p>
+
+      <dl class="stats">
+        <div class="stat"><dt>focal top-3</dt><dd id="m-top3">…</dd></div>
+        <div class="stat"><dt>campo top-3</dt><dd id="m-field">…</dd></div>
+        <div class="stat"><dt>falsa aceptación</dt><dd id="m-fa">…</dd></div>
+        <div class="stat"><dt>ECE calibración</dt><dd id="m-ece">…</dd></div>
+      </dl>
+
+      <div class="feature-grid cols-2">
+        <article class="feature">
+          <h3>Cómo funciona «no estoy seguro»</h3>
+          <p>El modelo se calibra solo con datos de validación: una temperatura T reescala los logits y un umbral τ se elige como el valor más bajo que mantiene la falsa aceptación ≤5% en los negativos de validación. El conjunto de prueba se evalúa una sola vez; nunca se usa para ajustar nada.</p>
+        </article>
+        <article class="feature">
+          <h3>Limitaciones conocidas</h3>
+          <p>La precisión en campo (59,8%) es mucho menor que la focal (91,8%): los paisajes sonoros reales tienen distancia, viento y especies superpuestas. La voz y la música fuerte aún pueden producir falsas aceptaciones, una limitación conocida que está medida y documentada en vez de escondida.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="data">
+    <div class="wrap">
+      <p class="eyebrow">04 / Material de origen</p>
+      <h2 class="section-title">Conjuntos de datos</h2>
+      <p class="section-intro">Las grabaciones de aves enseñan al modelo qué reconocer. Los demás sonidos le enseñan cuándo no adivinar.</p>
+      <div class="section-body table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Qué es</th><th scope="col">Licencia</th><th scope="col">Uso</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">BirdSet NES</th>
+              <td>Grabaciones focales de xeno-canto de la región Colombia a Costa Rica: una especie objetivo por grabación, con autor, licencia y eventos de canto detectados.</td>
+              <td>CC-BY-NC-4.0 (licencias por grabación; se excluyen las ND y las sin autor)</td>
+              <td>Todas las ventanas de ave de entrenamiento/validación/prueba</td>
+            </tr>
+            <tr>
+              <th scope="row">ESC-50</th>
+              <td>2.000 sonidos ambientales en clips de 5 s (5 folds): insectos, lluvia, motores y clases no-ave como negativos difíciles.</td>
+              <td>CC BY-NC 3.0</td>
+              <td>Negativos <code>no_bird</code> (clases de aves eliminadas)</td>
+            </tr>
+            <tr>
+              <th scope="row">MUSAN</th>
+              <td>Corpus de música y voz (OpenSLR SLR17).</td>
+              <td>CC BY 4.0</td>
+              <td>Negativos <code>no_bird</code>, reportados por separado</td>
+            </tr>
+            <tr>
+              <th scope="row">Soundscapes BirdSet</th>
+              <td>Grabaciones de hábitat reales (<code>test_5s</code>) con varias especies, distancia y ruido.</td>
+              <td>Igual que BirdSet</td>
+              <td>Solo evaluación de campo, nunca entrenamiento</td>
+            </tr>
+            <tr>
+              <th scope="row">Sintéticos</th>
+              <td>Silencio y ruido blanco/rosa/marrón generados por semilla.</td>
+              <td>Generados en el repo</td>
+              <td>Negativos <code>no_bird</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-intro mt-15">El dataset compacto pesa ~3&nbsp;GB de ventanas FLAC de 5 segundos y tablas Parquet, versionado en un repo privado de Hugging Face con archivo de bloqueo de manifiestos, totalmente reproducible desde una máquina limpia.</p>
+    </div>
+  </section>
+
+  <section class="page-section" id="pipeline">
+    <div class="wrap">
+      <p class="eyebrow">05 / Desde el audio original</p>
+      <h2 class="section-title">Pipeline de datos</h2>
+      <p class="section-intro">Un proceso repetible desde las grabaciones hasta el modelo Android. La división se hace primero para que clips relacionados no se mezclen entre los conjuntos de evaluación.</p>
+      <div class="section-body">
+        <ol class="pipeline">
+          <li><span class="step-no">01</span><div><h3>Fetch</h3><p>Descargar los metadatos de la configuración NES de BirdSet (grabaciones, autores, licencias, eventos detectados) al almacenamiento temporal de Colab.</p></div></li>
+          <li><span class="step-no">02</span><div><h3>Manifiesto</h3><p>Construir <code>manifest_raw.parquet</code>, descartar grabaciones con licencia ND o sin autor, contando lo descartado.</p></div></li>
+          <li><span class="step-no">03</span><div><h3>Particiones</h3><p>División sin fuga entre entrenamiento, validación y prueba por grupo autor+lugar+duración (semilla 42, ~70/15/15); una auditoría demuestra cero grabaciones compartidas ni archivos duplicados.</p></div></li>
+          <li><span class="step-no">04</span><div><h3>Ventanas</h3><p>Cortar ventanas FLAC de 5&nbsp;s centradas en los eventos de canto, con topes por grabación/especie para respetar el presupuesto de tamaño.</p></div></li>
+          <li><span class="step-no">05</span><div><h3>Negativos</h3><p>Construir ventanas <code>no_bird</code> desde ESC-50, MUSAN y sintéticos, partidas por archivo/fold.</p></div></li>
+          <li><span class="step-no">06</span><div><h3>Campo</h3><p>Conservar segmentos de paisajes sonoros con ≥1 especie del álbum para el benchmark de campo.</p></div></li>
+          <li><span class="step-no">07</span><div><h3>Fija y recupera</h3><p>Hashear y versionar el dataset compacto; cualquier sesión nueva de Colab lo restaura en minutos y lo verifica contra el lock.</p></div></li>
+          <li><span class="step-no">08</span><div><h3>Entrena, calibra, evalúa y exporta</h3><p>Entrenamiento en GPU con checkpoints por época, calibración solo con validación, evaluación de prueba de una sola vez y exportación ONNX con verificación de paridad PyTorch↔ONNX.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="phone">
+    <div class="wrap">
+      <p class="eyebrow">06 / Android</p>
+      <h2 class="section-title">En el teléfono</h2>
+      <div class="section-body feature-grid cols-2">
+        <article class="feature">
+          <h3>Las mismas matemáticas</h3>
+          <p>El front-end log-mel está compilado <em>dentro</em> del grafo ONNX, así que entrenamiento, evaluación en PC y teléfono calculan exactamente las mismas features. Paridad en 100 clips de referencia: coincidencia top-1 ≥98%.</p>
+        </article>
+        <article class="feature">
+          <h3>Agil en el campo</h3>
+          <p>ONNX Runtime en CPU, una inferencia por segundo sobre los últimos 5&nbsp;s; la latencia p95 medida está muy por debajo del presupuesto de 3&nbsp;s en el dispositivo de prueba.</p>
+        </article>
+        <article class="feature">
+          <h3>Privacidad por diseño</h3>
+          <p>El audio nunca se serializa a la red; no existe camino de subida. La sincronización opcional de cuenta (Firebase) mueve solo metadatos de texto: códigos de especie, fechas y confianza. La app solo pide el permiso de micrófono.</p>
+        </article>
+        <article class="feature">
+          <h3>Android nativo</h3>
+          <p>Kotlin + Jetpack Compose, Room para almacenamiento local, Hilt para inyección de dependencias, WorkManager para sincronización, en una arquitectura en capas limpia con las reglas del álbum aisladas en un módulo Kotlin puro verificado por pruebas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="project">
+    <div class="wrap">
+      <p class="eyebrow">07 / Sobre Trino</p>
+      <h2 class="section-title">Qué es este proyecto</h2>
+      <div class="section-body feature-grid cols-2">
+        <article class="feature">
+          <h3>Un proyecto educativo</h3>
+          <p>Trino es un <strong>proyecto de portafolio / educativo</strong>, no un producto comercial ni un lanzamiento de Play Store. Existe para mostrar un pipeline completo de machine learning a móvil hecho con rigor: datasets reales, evaluación sin fuga, rechazo calibrado, paridad en dispositivo, CI, documentación y evidencias. Licencia: PolyForm Noncommercial 1.0.0.</p>
+        </article>
+        <article class="feature">
+          <h3>Qué demuestra</h3>
+          <p>Dominio de punta a punta: ingeniería de datos en Colab, selección de modelo con métricas reales, ingeniería Android (DSP de audio, UI Compose, Room, sync Firebase), ingeniería de release (R8, firma, CI/CD) y documentación: ficha de datos, ficha de modelo, ADRs y una carpeta de evidencias para cada requisito.</p>
+        </article>
+      </div>
+      <aside class="warning-aside" aria-label="Limitaciones conocidas">
+        <svg class="icon" width="22" height="22"><use href="#i-warning"/></svg>
+        <div>
+          <h3>Limitaciones conocidas</h3>
+          <ul>
+            <li>La cobertura se limita a 61 especies entrenadas del set del álbum Colombia a Costa Rica.</li>
+            <li>La precisión en campo (≈60% top-3) es menor que la focal: la distancia, el viento y los cantos superpuestos son más difíciles.</li>
+            <li>El parlante y la voz fuerte aún pueden producir falsas aceptaciones.</li>
+            <li>Toma las sugerencias como pistas, no como identificaciones verificadas.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="page-section" id="download">
+    <div class="wrap">
+      <p class="eyebrow">08 / Sal al campo</p>
+      <h2 class="section-title">Descarga Trino</h2>
+      <div class="section-body">
+        <div class="download-panel">
+          <div>
+            <a class="btn btn-amber" id="dl-button" href="https://github.com/PainterB33/Trino/releases">Descargar APK</a>
+            <dl class="download-meta">
+              <dt>Versión</dt><dd><code id="dl-version">…</code></dd>
+              <dt>Archivo</dt><dd><code id="dl-file">…</code></dd>
+              <dt>SHA-256</dt><dd><code id="dl-sha">…</code></dd>
+            </dl>
+          </div>
+          <div>
+            <h3>Instalación en Android</h3>
+            <ol class="download-steps">
+              <li>Descarga el APK en tu teléfono Android (Android 8.0+).</li>
+              <li>Ábrelo y permite «instalar desde esta fuente» cuando lo pida. Trino no está en Play Store por diseño.</li>
+              <li>Concede el permiso de micrófono la primera vez que escuches.</li>
+            </ol>
+            <p class="download-repo"><svg class="icon" width="17" height="17"><use href="#i-github"/></svg><a id="repo-link" href="https://github.com/PainterB33/Trino">Código fuente, ficha de modelo, ficha de datos y evidencias en GitHub</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="logo-disc"><svg class="icon" width="22" height="22"><use href="#i-bird"/></svg></span>
+          TRINO
+        </a>
+        <p class="footer-tagline">Un cuaderno para el canto de las aves.<br>Un proyecto de portafolio, solo uso no comercial.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Enlaces del proyecto">
+        <a href="#demo">Demo</a>
+        <a href="#model">Modelo</a>
+        <a href="#data">Datos</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#download">Descargar</a>
+        <a href="https://github.com/PainterB33/Trino">Código fuente</a>
+      </nav>
+    </div>
+    <details class="credits">
+      <summary><svg class="icon" width="16" height="16"><use href="#i-chevron"/></svg>Créditos</summary>
+      <div class="credits-body">
+        <ul>
+          <li>BirdSet NES (DBD-research-group, CC-BY-NC-4.0)</li>
+          <li>ESC-50 (karolpiczak, CC BY-NC 3.0)</li>
+          <li>MUSAN (OpenSLR SLR17, CC BY 4.0)</li>
+          <li>Fotos y cantos de especies de colaboradores de iNaturalist y xeno-canto, licencias por ítem dentro de la app</li>
+          <li>Tipografías: Marcellus y Lato (SIL OFL)</li>
+        </ul>
+        <p class="credits-docs"><a href="https://github.com/PainterB33/Trino/blob/main/docs/MODEL_CARD.md">Ficha del modelo</a>, <a href="https://github.com/PainterB33/Trino/blob/main/docs/DATA_CARD.md">Ficha de datos</a>, <a href="https://github.com/PainterB33/Trino/tree/main/docs/adr">Decisiones de arquitectura</a></p>
+      </div>
+    </details>
+    <p class="legal">Trino, PolyForm Noncommercial 1.0.0. Construido con Kotlin, Jetpack Compose, PyTorch, ONNX Runtime, Firebase y Google Colab. Todas las métricas de esta página se generan desde los archivos de resultados del propio proyecto, nada está estimado.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

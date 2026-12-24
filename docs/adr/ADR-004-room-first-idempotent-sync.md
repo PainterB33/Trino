@@ -5,7 +5,7 @@ Status: accepted
 ## Context
 
 Trino keeps the album and the listening log in Room on the device. An
-optional cloud account (Firebase Auth, T4.5) must let the same account
+optional cloud account (Firebase Auth) must let the same account
 show the same album on a second install, without duplicates, without
 losing offline work, and without ever uploading audio. Firestore rules
 (`app/firebase/firestore.rules`) already restrict every document to
@@ -57,5 +57,6 @@ a background sync engine mirrors Room rows both ways.
   rows are written before any UI work.
 - The rules stay the security boundary: even a buggy client cannot
   read or write another user's subtree.
-- T4.1/T4.2 (history UI, dashboard) were cut from F4, but listening
-  rows still sync so a future history screen gets the full log.
+- A history UI and dashboard were considered and left out of this
+  release, but listening rows still sync so a future history screen
+  gets the full log.

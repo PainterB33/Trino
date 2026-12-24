@@ -1,14 +1,14 @@
 # Offline evidence — airplane-mode check
 
-Covers RNF-009: recognition and the album must work 100% without
-internet. Run on the **debug** build (`io.github.PainterB33.trino.dev`)
+Covers offline operation: recognition and the album must work 100%
+without internet. Run on the **debug** build (`io.github.PainterB33.trino.dev`)
 with the model already downloaded/packaged — the model ships inside
 the APK, so no network is ever needed for inference.
 
-Status: **passed** — run on device by the maintainer; all checklist
+Status: **passed** — run on a physical device; all checklist
 items green, results table below.
 
-Executor: Thomas · Date: ________ · Device: ________ · Build: ________
+Executor: ________ · Date: ________ · Device: ________ · Build: ________
 
 ## What the code guarantees (verified by audit)
 
@@ -17,7 +17,7 @@ Executor: Thomas · Date: ________ · Device: ________ · Build: ________
 | Inference needs no network | `inference/` + ONNX Runtime | model runs fully on-device; no API calls in the pipeline |
 | Album/history read locally | `data/local/` Room DB | all reads are local Room queries |
 | Account features degrade gracefully | `data/account/` | sign-in shows a clear error offline; the app never blocks on it |
-| Sync queues offline work | `data/sync/` (T4.6) | rows stay `PENDING` in Room; WorkManager flushes them when the network returns |
+| Sync queues offline work | `data/sync/` | rows stay `PENDING` in Room; WorkManager flushes them when the network returns |
 
 ## Protocol — airplane mode ON for the whole session
 

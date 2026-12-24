@@ -1,0 +1,10 @@
+{
+  "app_name": "Trino",
+  "version": "1.0.0",
+  "apk_file_name": "app-release.apk",
+  "apk_url": "https://github.com/PainterB33/Trino/releases/download/v1.0.0/app-release.apk",
+  "apk_sha256": "AA34D7C2EEF4604BC11B441054CE55E8F411176070999656B49C70AD1593C5A1",
+  "video_url": "https://github.com/PainterB33/Trino/releases/download/v1.0.0/demo.mp4",
+  "repo_url": "https://github.com/PainterB33/Trino",
+  "min_sdk": 26
+}

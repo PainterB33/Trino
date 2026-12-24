@@ -1,11 +1,12 @@
 # Usability evidence — accessibility and first-use flow
 
-Covers RNF-013: touch targets ≥ 48 dp, WCAG AA contrast, screen-reader
-labels, logical focus order, first identification in ≤ 2 taps, and a
-guided test with 3 people who identify a bird unaided.
+Covers accessibility and first use: touch targets ≥ 48 dp, WCAG AA
+contrast, screen-reader labels, logical focus order, first
+identification in ≤ 2 taps, and a guided test with 3 people who
+identify a bird unaided.
 
-Status: **passed (informal device pass)** — the maintainer ran the
-TalkBack walkthrough, the tap count and a 3-person session on the
+Status: **passed (informal device pass)** — the TalkBack walkthrough,
+the tap count and a 3-person session were run on the
 debug build. Results below; the formal per-screen checklist was not
 exercised line-by-line, only the overall read/scroll/activate flow.
 
@@ -51,7 +52,7 @@ auto-dismiss; «Done» closes it.
 Record any screen where TalkBack gets stuck, reads elements out of
 order, or announces something meaningless.
 
-## First identification ≤ 2 taps (RNF-013)
+## First identification ≤ 2 taps
 
 Measure on a clean install (or after clearing app data):
 
@@ -116,4 +117,4 @@ needs onboarding. No per-participant timing or confusion log was kept
 - [x] ≤ 2 taps measurement
 - [x] 3-person session notes (observational)
 - [ ] Optional: line-by-line TalkBack checklist + timed 3-person
-  retest if a stricter RNF-013 audit is ever required
+  retest if a stricter accessibility audit is ever required
