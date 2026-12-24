@@ -564,8 +564,8 @@ h3.block-title { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  width: 141px;
-  height: 234px;
+  width: 130px;
+  height: 290px;
   padding: 0.65rem;
   border: 4px solid var(--phone-line);
   border-radius: 22px;
@@ -575,7 +575,7 @@ h3.block-title { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
   transform: rotate(7deg);
 }
 @media (min-width: 640px) {
-  .phone { width: 168px; height: 293px; padding: 0.8rem; }
+  .phone { width: 150px; height: 330px; padding: 0.8rem; }
 }
 .phone-notch {
   align-self: center;
@@ -599,7 +599,7 @@ h3.block-title { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
   margin-top: 0.75rem;
   overflow: hidden;
   border-radius: 8px;
-  background: var(--forest);
+  background: var(--phone-bg);
   display: grid;
   place-items: center;
 }
@@ -608,7 +608,7 @@ h3.block-title { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .phone-screen .screen-fallback {
   display: flex;
@@ -659,7 +659,7 @@ h3.block-title { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
   padding: 0.5rem;
 }
 @media (min-width: 640px) {
-  .thumb-grid { grid-template-columns: repeat(6, 1fr); gap: 0.75rem; }
+  .thumb-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
 }
 .thumb {
   display: flex;
@@ -682,8 +682,8 @@ h3.block-title { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
   background: var(--thumb-on-bg);
 }
 .thumb .mini-phone {
-  width: 63px;
-  height: 107px;
+  width: 70px;
+  height: 125px;
   padding: 0.25rem;
   border: 2px solid var(--phone-line);
   border-radius: 10px;
@@ -696,7 +696,7 @@ h3.block-title { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
   flex: 1;
   margin-top: 0.25rem;
   border-radius: 5px;
-  background: var(--forest);
+  background: var(--phone-bg);
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -704,7 +704,7 @@ h3.block-title { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
 .thumb .mini-phone .mini-screen img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .thumb .mini-phone .mini-notch {
   align-self: center;
@@ -723,9 +723,13 @@ h3.block-title { font-size: 1.6rem; margin: 2rem 0 0.75rem; }
   box-shadow: 0 5px 17px rgba(33, 72, 43, 0.05);
 }
 .video-panel video {
-  width: 100%;
-  border-radius: 13px;
   display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: 0 auto;
+  border-radius: 13px;
   background: var(--forest);
 }
 

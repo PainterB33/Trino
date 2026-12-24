@@ -50,6 +50,30 @@ function fillModels(models) {
 }
 
 async function fillDownload(cfg) {
+  const video = document.querySelector(".video-panel video");
+  const remote = cfg?.video_url;
+  if (video) {
+    video.src = remote && remote.startsWith("http") ? remote : "assets/demo.mp4";
+    video.autoplay = true;
+    video.loop = true;
+    video.muted = false;
+    video.defaultMuted = false;
+    video.playsInline = true;
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        const enableAudioAndPlay = () => {
+          video.muted = false;
+          video.play().catch(() => {});
+          document.removeEventListener("click", enableAudioAndPlay);
+          document.removeEventListener("touchstart", enableAudioAndPlay);
+        };
+        document.addEventListener("click", enableAudioAndPlay, { once: true });
+        document.addEventListener("touchstart", enableAudioAndPlay, { once: true });
+      });
+    }
+  }
   if (!cfg) return;
   setText("dl-version", cfg.version ?? "…");
   setText("dl-file", cfg.apk_file_name ?? "…");

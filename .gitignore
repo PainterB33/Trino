@@ -52,3 +52,6 @@ ml/curated/photo_review.jpg
 
 # Local scratch data (sample-song audit FLAC cache, contact sheets)
 ml/tmp_check/
+
+# Demo video ships as a GitHub Release asset (too large for git)
+site/assets/demo.mp4
