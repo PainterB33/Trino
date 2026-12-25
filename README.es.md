@@ -55,26 +55,33 @@ video de demostración.*
 
 Dos módulos Gradle más un pipeline de ML en Python y un sitio estático:
 
-```
-┌────────────────────────────── app/ (Android) ──────────────────────────────┐
-│                                                                            │
-│  :app  (plataforma)             :core  (Kotlin puro/JVM, sin imports       │
-│  ├─ ui/     pantallas Compose   │   de Android)                            │
-│  ├─ audio/   captura, buffer,   ├─ modelos de dominio, RecognitionPolicy,  │
-│  │          remuestreo, espec.  │   ConfirmDiscovery, AlbumSpec            │
-│  ├─ data/   Room, Firestore,    ├─ interfaces de repositorio y clasificador│
-│  │          Auth, sync (WorkMgr)└─ probado en CI sin dispositivo            │
-│  └─ inference/ OrtClassifier (ONNX Runtime, CPU)                           │
-└────────────────────────────────────────────────────────────────────────────┘
-        │ model.onnx + model_meta.json (assets, Git LFS)
-        ▼
-┌────────────────────────────── ml/ (Python) ────────────────────────────────┐
-│  trino-ml: fetch → manifest → splits → windows → negatives → field →      │
-│  lock → pull → train → calibrate → evaluate → export → import-run          │
-└────────────────────────────────────────────────────────────────────────────┘
-        │
-        ▼
-   site/  página estática bilingüe → GitHub Pages (solo despliega desde main)
+```mermaid
+flowchart TB
+    subgraph Android["app/ (Android)"]
+        subgraph App[":app (platform)"]
+            UI["ui/<br/>Compose screens"]
+            Audio["audio/<br/>capture, buffer, resample, spec."]
+            Data["data/<br/>Room, Firestore, Auth, sync"]
+            Inference["inference/<br/>OrtClassifier ONNX Runtime CPU"]
+        end
+        
+        subgraph Core[":core (pure Kotlin/JVM)"]
+            Domain["domain models<br/>RecognitionPolicy, ConfirmDiscovery, AlbumSpec"]
+            Repo["repository and classifier interfaces"]
+            Test["unit-tested in CI without a device"]
+        end
+    end
+    
+    subgraph ML["ml/ (Python)"]
+        TrinoML["trino-ml pipeline<br/>fetch, manifest, splits, windows, negatives,<br/>field, lock, pull, train, calibrate,<br/>evaluate, export, import-run"]
+    end
+    
+    subgraph Site["site/"]
+        Static["static bilingual page<br/>GitHub Pages, deploys from main only"]
+    end
+    
+    Android -- "model.onnx + model_meta.json (assets, Git LFS)" --> ML
+    ML --> Site
 ```
 
 Detalle completo: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
